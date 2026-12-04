@@ -188,14 +188,14 @@
   // Fortschritt
   var bar = el('div', 'position:absolute;left:50%;bottom:clamp(36px,8vh,72px);width:min(360px,64vw);transform:translateX(-50%);display:flex;flex-direction:column;gap:12px;opacity:0', ov);
   bar.setAttribute('aria-hidden', 'true');
-  var meta = el('div', 'display:flex;justify-content:space-between;font-size:11px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:' + C.ice, bar);
+  var meta = el('div', 'display:flex;justify-content:space-between;font-size:12px;font-weight:500;letter-spacing:0.02em;color:' + C.ice, bar);
   var metaL = el('span', '', meta);
   var pct = el('span', 'font-variant-numeric:tabular-nums', meta);
   var track = el('div', 'position:relative;height:1px;background:' + C.dim, bar);
   var fill = el('div', 'position:absolute;inset:0;background:' + C.ivory + ';transform-origin:left;transform:scaleX(0)', track);
   var dot = el('div', 'position:absolute;top:-2px;left:-2.5px;width:5px;height:5px;border-radius:50%;background:' + C.ivory + ';box-shadow:0 0 10px 2px rgba(197,212,228,0.7);will-change:transform', track);
 
-  skip = el('button', 'position:absolute;top:calc(clamp(16px,3vh,28px) + env(safe-area-inset-top));right:clamp(16px,3vw,32px);min-height:44px;padding:0 14px;background:none;border:1px solid ' + C.dim + ';color:' + C.ice + ';font:600 12px "Source Sans 3",sans-serif;letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;border-radius:2px;opacity:0;transition:color 200ms,border-color 200ms', ov);
+  skip = el('button', 'position:absolute;top:calc(clamp(16px,3vh,28px) + env(safe-area-inset-top));right:clamp(16px,3vw,32px);min-height:44px;padding:0 14px;background:none;border:1px solid ' + C.dim + ';color:' + C.ice + ';font:500 13px "Source Sans 3",sans-serif;letter-spacing:0.01em;cursor:pointer;border-radius:2px;opacity:0;transition:color 200ms,border-color 200ms', ov);
   skip.type = 'button'; skip.id = 'aw-intro-skip'; skip.textContent = 'Überspringen';
   skip.setAttribute('aria-label', 'Intro überspringen');
 

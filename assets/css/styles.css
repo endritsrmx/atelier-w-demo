@@ -42,7 +42,7 @@ button{touch-action:manipulation}
 .ph-frame{border-radius:9px;-webkit-clip-path:inset(0 round 9px);clip-path:inset(0 round 9px);isolation:isolate}
 @media (min-width: 768px){.ph-frame{border-radius:12px;-webkit-clip-path:inset(0 round 12px);clip-path:inset(0 round 12px)}}
 .ph-frame > img{transform:scale(1);transition:transform 900ms cubic-bezier(0.22,1,0.36,1)}
-@media (hover: hover) and (pointer: fine){.ph-frame:hover > img{transform:scale(1.035)}}
+@media (hover: hover) and (pointer: fine){.ph-frame:hover > img{transform:none}}
 
 /* ── Ablauf: Linien zeichnen sich beim Sichtbarwerden ── */
 .pline{transform:scaleX(0)}
@@ -247,7 +247,7 @@ html[data-intro="full"] .brand img{opacity:0}
 .sl-frame{position:relative;aspect-ratio:16/9;background:#14283f;overflow:hidden}
 .sl-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.06);transition:transform 7s cubic-bezier(.25,.1,.25,1)}
 .sl-slide.is-active .sl-frame img{transform:scale(1)}
-.sl-badge{position:absolute;top:14px;left:14px;pointer-events:none;padding:5px 9px;background:rgba(16,24,32,0.86);color:#f3f0e8;font-size:12px;font-weight:600;letter-spacing:0.06em}
+.sl-badge{position:absolute;top:14px;left:14px;pointer-events:none;padding:4px 8px;background:rgba(16,24,32,0.86);color:#f3f0e8;font-size:12px;font-weight:600;letter-spacing:0.06em}
 .sl-text{flex:5 1 320px;min-width:0;max-width:520px}
 .sl-text>*{opacity:0;transform:translateY(14px);transition:opacity 700ms ease,transform 700ms cubic-bezier(.2,.7,.2,1)}
 .sl-slide.is-active .sl-text>*{opacity:1;transform:none}
@@ -258,7 +258,7 @@ html[data-intro="full"] .brand img{opacity:0}
 .sl-nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
 .sl-tabs{display:flex;flex:1 1 auto;gap:clamp(12px,2vw,28px);min-width:0}
 .sl-tab{flex:1 1 0;min-width:0;min-height:44px;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:0;background:none;border:0;cursor:pointer;text-align:left;font:inherit;color:#5c6570}
-.sl-tab-l{font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color 250ms}
+.sl-tab-l{font-size:14px;font-weight:500;letter-spacing:0.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color 250ms}
 .sl-tab.is-active .sl-tab-l,.sl-tab:hover .sl-tab-l{color:#1f3a5f}
 .sl-bar{display:block;height:2px;background:rgba(28,30,34,0.14);overflow:hidden;border-radius:2px}
 .sl-bar span{display:block;height:100%;width:100%;background:#1f3a5f;transform:scaleX(0);transform-origin:left}

@@ -20,12 +20,12 @@
   .km-tabs::-webkit-scrollbar{display:none}
   #cfg .km-tabs button{flex:none;min-height:52px;padding:0 1px;border:0;border-bottom:2px solid transparent;background:none;color:#727b84;font:600 15px 'Source Sans 3',sans-serif;transition:color 240ms,border-color 240ms}
   #cfg .km-tabs button[aria-selected=true]{color:#1f3a5f;border-bottom-color:#1f3a5f}
-  #cfg .km-meta{display:block;margin:18px 0 12px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#28496f}
+  #cfg .km-meta{display:block;margin:18px 0 12px;font-size:13px;font-weight:500;letter-spacing:0.01em;color:#28496f}
   #cfg .km-panel{display:none!important}
   #cfg .km-panel.km-active{display:block!important;animation:km-in 240ms ease-out}
   #cfg div.km-panel.km-active{display:flex!important;margin:0 0 18px}
   #cfg fieldset legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  #cfg fieldset > div{flex-wrap:nowrap!important;gap:8px!important;overflow-x:auto;scroll-snap-type:x mandatory;padding:5px 4px 10px;margin:0 -4px;scrollbar-width:thin}
+  #cfg fieldset > div{flex-wrap:nowrap!important;gap:8px!important;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 8px;margin:0 -4px;scrollbar-width:thin}
   #cfg .opt{flex:0 0 78px!important;min-height:93px!important;padding:0 2px!important;border:0!important;gap:10px!important;flex-direction:column;justify-content:flex-start;background:transparent!important;scroll-snap-align:start}
   #cfg .opt > span[aria-hidden]{width:52px!important;height:52px!important;margin:0;outline:2px solid transparent;outline-offset:3px;transition:outline-color 240ms}
   #cfg .opt.is-checked > span[aria-hidden]{outline-color:#1f3a5f}
@@ -45,7 +45,7 @@
 }
 @media(max-width:767px){
   #cfg .km-panel[hidden]{display:none!important}
-  #cfg .opt .opt-sub{font-size:10.5px;line-height:1.2}
+  #cfg .opt .opt-sub{font-size:11px;line-height:1.2}
   #cfg .cfg-price-v{font-size:32px}
   #cfg .stage-inner > div:first-child{justify-content:space-between!important}
   #cfg .stage-inner > div:first-child > p.cfg-price-stage{display:block;font-size:12px!important;text-align:right;max-width:46%}

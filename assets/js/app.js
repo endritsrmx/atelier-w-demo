@@ -563,7 +563,7 @@
     while (container.firstChild) container.removeChild(container.firstChild);
     reviewData().forEach(function (r) {
       var box = mk('div', 'border-top:1px solid rgba(28,30,34,0.25);padding-top:' + (withEdit ? 16 : 14) + 'px;display:flex;flex-direction:column;gap:' + (withEdit ? 12 : 10) + 'px');
-      var h4 = mk('h4', 'margin:0;font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#28496f', r.title);
+      var h4 = mk('h4', 'margin:0;font-size:14px;font-weight:500;letter-spacing:0.01em;color:#28496f', r.title);
       if (withEdit) {
         var head = mk('div', 'display:flex;justify-content:space-between;align-items:center;gap:12px');
         var btn = mk('button', 'min-height:44px;padding:0 6px;background:none;border:0;color:#1f3a5f;font:600 14px \'Source Sans 3\',sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer', 'Bearbeiten');
