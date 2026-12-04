@@ -13,7 +13,7 @@
 .aw-hero .aw-hero-in{min-height:min(78svh,760px)}
 .aw-hero-line{margin:0;padding-top:24px;border-top:1px solid rgba(197,212,228,.24);max-width:52em;font-size:clamp(17px,1.5vw,19px);line-height:1.55;color:#e6edf3;text-wrap:pretty}
 .aw-hero-line span{font-family:'Cormorant Garamond',Palatino,Georgia,serif;font-style:italic;font-size:1.3em;color:#c5d4e4;margin-right:.2em}
-.aw-hero-pause{position:absolute;z-index:2;right:clamp(20px,4.5vw,64px);top:clamp(16px,2.4vw,28px);display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;background:rgba(16,24,32,.55);color:#c5d4e4;border:1px solid rgba(197,212,228,.35);border-radius:2px;font:600 12px 'Source Sans 3',sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:color 200ms,border-color 200ms,background 200ms}
+.aw-hero-pause{position:absolute;z-index:2;right:clamp(20px,4.5vw,64px);top:clamp(16px,2.4vw,28px);display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;background:rgba(16,24,32,.55);color:#c5d4e4;border:1px solid rgba(197,212,228,.35);border-radius:2px;font:500 13px 'Source Sans 3',sans-serif;letter-spacing:0.01em;cursor:pointer;transition:color 200ms,border-color 200ms,background 200ms}
 .aw-hero-pause .i-play{display:none}
 .aw-hero-pause[aria-pressed="true"] .i-play{display:inline}.aw-hero-pause[aria-pressed="true"] .i-pause{display:none}
 .aw-hero-pause:focus-visible{outline:2px solid #f3f0e8;outline-offset:3px}
