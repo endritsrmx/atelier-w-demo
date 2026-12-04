@@ -1,0 +1,260 @@
+<section id="konfigurator" aria-labelledby="konf-h" style="scroll-margin-top:76px;background:#e6edf3">
+  <div style="max-width:1440px;margin:0 auto;padding:clamp(64px,9vw,128px) clamp(20px,4.5vw,64px)">
+    <div style="max-width:1280px;margin:0 auto clamp(32px,4vw,56px);display:flex;flex-wrap:wrap;gap:24px 64px;align-items:end">
+      <div style="flex:1 1 420px;min-width:0">
+        <p style="margin:0 0 16px;font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#28496f">Konfigurator</p>
+        <h2 id="konf-h" style="margin:0;font-family:'Cormorant Garamond',Palatino,Georgia,serif;font-weight:500;font-size:clamp(2.25rem,4.6vw,4.4rem);line-height:1.06">Gestalte deine Uhr</h2>
+      </div>
+      <p style="flex:1 1 360px;min-width:0;margin:0;font-size:18px;line-height:1.55;color:#5c6570;max-width:32em;text-wrap:pretty">Wählt Gehäuse, Zifferblatt, Zeiger und Band. Setzt ein kurzes Zeichen auf das Zifferblatt und eine Zeile auf den Boden. Mit «Konfiguration anfragen» übernehmt ihr eure Gestaltung ins Formular.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;border:1px solid rgba(28,30,34,0.14)">
+      <div data-dark="" style="flex:7 1 460px;min-width:0;position:relative;background:linear-gradient(160deg,#2c587f,#1a3354 55%,#132743);color:#f3f0e8">
+        <span aria-hidden="true" style="position:absolute;top:14px;left:14px;width:12px;height:12px;border-top:1px solid rgba(197,212,228,0.5);border-left:1px solid rgba(197,212,228,0.5)"></span>
+        <span aria-hidden="true" style="position:absolute;top:14px;right:14px;width:12px;height:12px;border-top:1px solid rgba(197,212,228,0.5);border-right:1px solid rgba(197,212,228,0.5)"></span>
+        <span aria-hidden="true" style="position:absolute;bottom:14px;left:14px;width:12px;height:12px;border-bottom:1px solid rgba(197,212,228,0.5);border-left:1px solid rgba(197,212,228,0.5)"></span>
+        <span aria-hidden="true" style="position:absolute;bottom:14px;right:14px;width:12px;height:12px;border-bottom:1px solid rgba(197,212,228,0.5);border-right:1px solid rgba(197,212,228,0.5)"></span>
+        <div style="position:{{ stagePos }};top:{{ stageTop }};padding:clamp(20px,3vw,40px);display:flex;flex-direction:column;gap:20px">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+          <div role="group" aria-label="Ansicht" style="display:flex;border:1px solid rgba(197,212,228,0.5);border-radius:2px">
+            <button type="button" aria-pressed="{{ isFront }}" onClick="{{ showFront }}" style="min-height:44px;padding:0 18px;border:0;border-radius:1px;cursor:pointer;font:600 14px 'Source Sans 3',sans-serif;background:{{ vbtn.fBg }};color:{{ vbtn.fFg }};transition:background 200ms,color 200ms">Zifferblatt</button>
+            <button type="button" aria-pressed="{{ isBack }}" onClick="{{ showBack }}" style="min-height:44px;padding:0 18px;border:0;border-radius:1px;cursor:pointer;font:600 14px 'Source Sans 3',sans-serif;background:{{ vbtn.bBg }};color:{{ vbtn.bFg }};transition:background 200ms,color 200ms">Gehäuseboden</button>
+          </div>
+          <p style="margin:0;font-size:14px;color:#c5d4e4">Ansicht: <strong style="color:#f3f0e8;font-weight:600">{{ viewLabel }}</strong></p>
+        </div>
+        <div role="img" aria-label="{{ desc }}" style="display:flex;justify-content:center;padding:8px 0">
+          <div ref="{{ stageRef }}" style="position:relative;width:{{ stageW }};aspect-ratio:7/10;perspective:1800px">
+            <div style="position:absolute;inset:0;transform-style:preserve-3d;transform:{{ flipT }};transition:transform 620ms cubic-bezier(0.22,1,0.36,1)">
+              <div onMouseEnter="{{ glowEnter }}" onMouseMove="{{ glowMove }}" onMouseLeave="{{ glowLeave }}" style="position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;visibility:{{ faceF }};transition:visibility 0s linear 300ms">
+                <svg viewBox="0 0 420 600" width="100%" height="100%" aria-hidden="true" style="display:block;overflow:visible">
+                  <defs>
+                    <linearGradient id="aw-case-poliert" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdfefe"></stop><stop offset="0.32" stop-color="#aab5be"></stop><stop offset="0.5" stop-color="#f7f9fa"></stop><stop offset="0.72" stop-color="#7f8b96"></stop><stop offset="1" stop-color="#e9eef1"></stop></linearGradient>
+                    <linearGradient id="aw-case-gebuerstet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7ecef"></stop><stop offset="0.4" stop-color="#c5ced6"></stop><stop offset="0.75" stop-color="#9aa6b0"></stop><stop offset="1" stop-color="#dfe5ea"></stop></linearGradient>
+                    <linearGradient id="aw-case-pvd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#555a61"></stop><stop offset="0.4" stop-color="#26292e"></stop><stop offset="0.75" stop-color="#141619"></stop><stop offset="1" stop-color="#3a3e44"></stop></linearGradient>
+                    <pattern id="aw-brush" width="6" height="2.4" patternUnits="userSpaceOnUse"><rect width="6" height="1" fill="#ffffff" opacity="0.18"></rect></pattern>
+                    <radialGradient id="aw-dial-blau" cx="0.38" cy="0.3" r="0.85"><stop offset="0" stop-color="#8eb0d2"></stop><stop offset="0.35" stop-color="#3d6fa3"></stop><stop offset="0.7" stop-color="#1e4d7c"></stop><stop offset="1" stop-color="#10283f"></stop></radialGradient>
+                    <radialGradient id="aw-dial-silber" cx="0.38" cy="0.3" r="0.85"><stop offset="0" stop-color="#f6f8f9"></stop><stop offset="0.4" stop-color="#d8dee3"></stop><stop offset="0.75" stop-color="#b9c2ca"></stop><stop offset="1" stop-color="#8f9aa4"></stop></radialGradient>
+                    <radialGradient id="aw-dial-graphit" cx="0.38" cy="0.3" r="0.85"><stop offset="0" stop-color="#727981"></stop><stop offset="0.38" stop-color="#43484f"></stop><stop offset="0.72" stop-color="#2a2e33"></stop><stop offset="1" stop-color="#15181b"></stop></radialGradient>
+                    <radialGradient id="aw-dial-elfenbein" cx="0.38" cy="0.3" r="0.85"><stop offset="0" stop-color="#fdfbf5"></stop><stop offset="0.45" stop-color="#f0eadc"></stop><stop offset="0.8" stop-color="#ddd4c0"></stop><stop offset="1" stop-color="#bdb299"></stop></radialGradient>
+                    <linearGradient id="aw-steel-c" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9aa6b0"></stop><stop offset="0.3" stop-color="#e7ecef"></stop><stop offset="0.7" stop-color="#c5ced6"></stop><stop offset="1" stop-color="#8d99a3"></stop></linearGradient>
+                    <linearGradient id="aw-steel-s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d99a3"></stop><stop offset="0.5" stop-color="#d4dbe0"></stop><stop offset="1" stop-color="#a7b2bb"></stop></linearGradient>
+                    <linearGradient id="aw-l-braun" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4f3523"></stop><stop offset="0.5" stop-color="#7a5539"></stop><stop offset="1" stop-color="#4f3523"></stop></linearGradient>
+                    <linearGradient id="aw-l-schwarz" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#141416"></stop><stop offset="0.5" stop-color="#2e2e32"></stop><stop offset="1" stop-color="#141416"></stop></linearGradient>
+                    <linearGradient id="aw-rubber" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#18304c"></stop><stop offset="0.5" stop-color="#25456a"></stop><stop offset="1" stop-color="#18304c"></stop></linearGradient>
+                    <radialGradient id="aw-glass" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffffff" stop-opacity="0.22"></stop><stop offset="1" stop-color="#ffffff" stop-opacity="0"></stop></radialGradient>
+                    <radialGradient id="aw-glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffffff" stop-opacity="0.2"></stop><stop offset="1" stop-color="#ffffff" stop-opacity="0"></stop></radialGradient>
+                    <radialGradient id="aw-shadow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#000000" stop-opacity="0.35"></stop><stop offset="1" stop-color="#000000" stop-opacity="0"></stop></radialGradient>
+                    <clipPath id="aw-dialclip"><circle cx="210" cy="300" r="126"></circle></clipPath>
+                  </defs>
+                  <ellipse cx="214" cy="312" rx="168" ry="168" fill="url(#aw-shadow)"></ellipse>
+                  <g id="aw-strapall">
+                    <g style="opacity:{{ st.stahl }};transition:opacity 320ms cubic-bezier(0.22,1,0.36,1)">
+                      <sc-for list="{{ links }}" as="l" hint-placeholder-count="0">
+                        <g>
+                          <rect x="181" y="{{ l.y }}" width="58" height="21" rx="1.5" fill="url(#aw-steel-c)" stroke="#6f7b86" stroke-width="0.6"></rect>
+                          <rect x="153" y="{{ l.ys }}" width="27" height="21" rx="1.5" fill="url(#aw-steel-s)" stroke="#6f7b86" stroke-width="0.6"></rect>
+                          <rect x="240" y="{{ l.ys }}" width="27" height="21" rx="1.5" fill="url(#aw-steel-s)" stroke="#6f7b86" stroke-width="0.6"></rect>
+                        </g>
+                      </sc-for>
+                    </g>
+                    <g style="opacity:{{ st.braun }};transition:opacity 320ms cubic-bezier(0.22,1,0.36,1)">
+                      <path d="M154 -10 H266 L264 200 H156 Z M156 400 H264 L266 610 H154 Z" fill="url(#aw-l-braun)"></path>
+                      <path d="M163 -10 L164 190 M257 -10 L256 190 M164 410 L163 610 M256 410 L257 610" stroke="#d9c3a5" stroke-width="1.1" stroke-dasharray="6 5" opacity="0.7" fill="none"></path>
+                      <rect x="150" y="478" width="120" height="16" rx="1" fill="#5c3e29" stroke="#3a2617" stroke-width="0.6"></rect>
+                    </g>
+                    <g style="opacity:{{ st.schwarz }};transition:opacity 320ms cubic-bezier(0.22,1,0.36,1)">
+                      <path d="M154 -10 H266 L264 200 H156 Z M156 400 H264 L266 610 H154 Z" fill="url(#aw-l-schwarz)"></path>
+                      <path d="M163 -10 L164 190 M257 -10 L256 190 M164 410 L163 610 M256 410 L257 610" stroke="#8a8f96" stroke-width="1.1" stroke-dasharray="6 5" opacity="0.7" fill="none"></path>
+                      <rect x="150" y="478" width="120" height="16" rx="1" fill="#1d1d20" stroke="#000" stroke-width="0.6"></rect>
+                    </g>
+                    <g style="opacity:{{ st.kautschuk }};transition:opacity 320ms cubic-bezier(0.22,1,0.36,1)">
+                      <path d="M152 -10 H268 L266 200 H154 Z M154 400 H266 L268 610 H152 Z" fill="url(#aw-rubber)"></path>
+                      <sc-for list="{{ grooves }}" as="g" hint-placeholder-count="0">
+                        <line x1="166" x2="254" y1="{{ g.y }}" y2="{{ g.y }}" stroke="#0f2034" stroke-width="3" stroke-linecap="round" opacity="0.55"></line>
+                      </sc-for>
+                    </g>
+                  </g>
+                  <g id="aw-casegroup">
+                    <sc-for list="{{ caseLayers }}" as="c" hint-placeholder-count="3">
+                      <g style="opacity:{{ c.op }};transition:opacity 320ms cubic-bezier(0.22,1,0.36,1)">
+                        <path d="M136 116 H158 L166 210 H124 Z M262 116 H284 L296 210 H254 Z M136 484 H158 L166 390 H124 Z M262 484 H284 L296 390 H254 Z" fill="{{ c.fill }}" stroke="rgba(0,0,0,0.25)" stroke-width="0.8"></path>
+                        <rect x="354" y="282" width="18" height="36" rx="3" fill="{{ c.fill }}" stroke="rgba(0,0,0,0.3)" stroke-width="0.8"></rect>
+                        <path d="M358 286 V314 M362 286 V314 M366 286 V314" stroke="rgba(0,0,0,0.22)" stroke-width="1"></path>
+                        <circle cx="210" cy="300" r="150" fill="{{ c.fill }}" stroke="rgba(0,0,0,0.3)" stroke-width="1"></circle>
+                        <circle cx="210" cy="300" r="150" fill="{{ c.overlay }}"></circle>
+                        <circle cx="210" cy="300" r="140" fill="none" stroke="{{ c.bevel }}" stroke-width="2"></circle>
+                      </g>
+                    </sc-for>
+                  </g>
+                  <circle cx="210" cy="300" r="133" fill="#101820" opacity="0.85"></circle>
+                  <g>
+                    <sc-for list="{{ dialLayers }}" as="d" hint-placeholder-count="4">
+                      <circle cx="210" cy="300" r="126" fill="{{ d.fill }}" style="opacity:{{ d.op }};transition:opacity 320ms cubic-bezier(0.22,1,0.36,1)"></circle>
+                    </sc-for>
+                    <path d="{{ sunrays }}" stroke="{{ sunStroke }}" stroke-width="0.7" style="opacity:{{ sunOp }};transition:opacity 320ms"></path>
+                  </g>
+                  <g style="fill:{{ idxColor }};stroke:{{ idxColor }};transition:fill 320ms,stroke 320ms">
+                    <sc-for list="{{ ticks }}" as="t" hint-placeholder-count="0">
+                      <line x1="210" y1="177" x2="210" y2="182" stroke-width="0.9" transform="{{ t }}"></line>
+                    </sc-for>
+                    <sc-for list="{{ idx }}" as="i" hint-placeholder-count="0">
+                      <rect x="{{ i.x }}" y="188" width="{{ i.w }}" height="{{ i.h }}" rx="0.8" transform="{{ i.t }}" stroke="none"></rect>
+                    </sc-for>
+                  </g>
+                  <image href="assets/logo/atelier-w-logo-white.svg" x="185" y="214" width="50" height="34" style="opacity:{{ logoW }};transition:opacity 320ms"></image>
+                  <image href="assets/logo/atelier-w-logo.svg" x="185" y="214" width="50" height="34" style="opacity:{{ logoB }};transition:opacity 320ms"></image>
+                  <text x="210" y="374" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-weight="600" font-size="{{ dialFs }}" letter-spacing="1.4" style="fill:{{ dialTextColor }};transition:fill 320ms">{{ dialUpper }}</text>
+                  <g style="transition:fill 320ms">
+                    <sc-for list="{{ handLayers }}" as="h" hint-placeholder-count="3">
+                      <g style="opacity:{{ h.op }};transition:opacity 300ms cubic-bezier(0.2,0.8,0.2,1)">
+                        <g transform="rotate(305 210 300)"><path d="{{ h.hl }}" style="fill:{{ handA }};transition:fill 320ms"></path><path d="{{ h.hr }}" style="fill:{{ handB }};transition:fill 320ms"></path></g>
+                        <g transform="rotate(60 210 300)"><path d="{{ h.ml }}" style="fill:{{ handA }};transition:fill 320ms"></path><path d="{{ h.mr }}" style="fill:{{ handB }};transition:fill 320ms"></path></g>
+                      </g>
+                    </sc-for>
+                  </g>
+                  <circle cx="210" cy="300" r="6" style="fill:{{ handA }};transition:fill 320ms"></circle>
+                  <g ref="{{ secRef }}" style="transform-origin:210px 300px;transform:rotate(36deg);transition:transform 160ms cubic-bezier(0.2,0.8,0.2,1)">
+                    <line x1="210" y1="330" x2="210" y2="184" stroke-width="1.3" style="stroke:{{ secColor }}"></line>
+                    <circle cx="210" cy="300" r="3" style="fill:{{ secColor }}"></circle>
+                  </g>
+                  <g clip-path="url(#aw-dialclip)" style="pointer-events:none">
+                    <ellipse cx="168" cy="226" rx="120" ry="72" fill="url(#aw-glass)" transform="rotate(-24 168 226)"></ellipse>
+                    <circle ref="{{ glowRef }}" cx="210" cy="300" r="90" fill="url(#aw-glow)" style="opacity:0;transition:opacity 300ms"></circle>
+                  </g>
+                </svg>
+              </div>
+              <div style="position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateY(180deg);visibility:{{ faceB }};transition:visibility 0s linear 300ms">
+                <svg viewBox="0 0 420 600" width="100%" height="100%" aria-hidden="true" style="display:block;overflow:visible">
+                  <ellipse cx="206" cy="312" rx="168" ry="168" fill="url(#aw-shadow)"></ellipse>
+                  <g>
+                    <g style="opacity:{{ st.stahl }};transition:opacity 320ms cubic-bezier(0.22,1,0.36,1)">
+                      <sc-for list="{{ links }}" as="l" hint-placeholder-count="0">
+                        <g>
+                          <rect x="181" y="{{ l.y }}" width="58" height="21" rx="1.5" fill="url(#aw-steel-c)" stroke="#6f7b86" stroke-width="0.6"></rect>
+                          <rect x="153" y="{{ l.ys }}" width="27" height="21" rx="1.5" fill="url(#aw-steel-s)" stroke="#6f7b86" stroke-width="0.6"></rect>
+                          <rect x="240" y="{{ l.ys }}" width="27" height="21" rx="1.5" fill="url(#aw-steel-s)" stroke="#6f7b86" stroke-width="0.6"></rect>
+                        </g>
+                      </sc-for>
+                    </g>
+                    <g style="opacity:{{ st.braun }};transition:opacity 320ms cubic-bezier(0.22,1,0.36,1)">
+                      <path d="M154 -10 H266 L264 200 H156 Z M156 400 H264 L266 610 H154 Z" fill="url(#aw-l-braun)"></path>
+                      <path d="M163 -10 L164 190 M257 -10 L256 190 M164 410 L163 610 M256 410 L257 610" stroke="#d9c3a5" stroke-width="1.1" stroke-dasharray="6 5" opacity="0.7" fill="none"></path>
+                      <rect x="150" y="478" width="120" height="16" rx="1" fill="#5c3e29" stroke="#3a2617" stroke-width="0.6"></rect>
+                    </g>
+                    <g style="opacity:{{ st.schwarz }};transition:opacity 320ms cubic-bezier(0.22,1,0.36,1)">
+                      <path d="M154 -10 H266 L264 200 H156 Z M156 400 H264 L266 610 H154 Z" fill="url(#aw-l-schwarz)"></path>
+                      <path d="M163 -10 L164 190 M257 -10 L256 190 M164 410 L163 610 M256 410 L257 610" stroke="#8a8f96" stroke-width="1.1" stroke-dasharray="6 5" opacity="0.7" fill="none"></path>
+                      <rect x="150" y="478" width="120" height="16" rx="1" fill="#1d1d20" stroke="#000" stroke-width="0.6"></rect>
+                    </g>
+                    <g style="opacity:{{ st.kautschuk }};transition:opacity 320ms cubic-bezier(0.22,1,0.36,1)">
+                      <path d="M152 -10 H268 L266 200 H154 Z M154 400 H266 L268 610 H152 Z" fill="url(#aw-rubber)"></path>
+                      <sc-for list="{{ grooves }}" as="g" hint-placeholder-count="0">
+                        <line x1="166" x2="254" y1="{{ g.y }}" y2="{{ g.y }}" stroke="#0f2034" stroke-width="3" stroke-linecap="round" opacity="0.55"></line>
+                      </sc-for>
+                    </g>
+                  </g>
+                  <g transform="matrix(-1 0 0 1 420 0)">
+                    <sc-for list="{{ caseLayers }}" as="c" hint-placeholder-count="3">
+                      <g style="opacity:{{ c.op }};transition:opacity 320ms cubic-bezier(0.22,1,0.36,1)">
+                        <path d="M136 116 H158 L166 210 H124 Z M262 116 H284 L296 210 H254 Z M136 484 H158 L166 390 H124 Z M262 484 H284 L296 390 H254 Z" fill="{{ c.fill }}" stroke="rgba(0,0,0,0.25)" stroke-width="0.8"></path>
+                        <rect x="354" y="282" width="18" height="36" rx="3" fill="{{ c.fill }}" stroke="rgba(0,0,0,0.3)" stroke-width="0.8"></rect>
+                        <path d="M358 286 V314 M362 286 V314 M366 286 V314" stroke="rgba(0,0,0,0.22)" stroke-width="1"></path>
+                        <circle cx="210" cy="300" r="150" fill="{{ c.fill }}" stroke="rgba(0,0,0,0.3)" stroke-width="1"></circle>
+                        <circle cx="210" cy="300" r="150" fill="{{ c.overlay }}"></circle>
+                        <circle cx="210" cy="300" r="140" fill="none" stroke="{{ c.bevel }}" stroke-width="2"></circle>
+                      </g>
+                    </sc-for>
+                  </g>
+                  <circle cx="210" cy="300" r="128" fill="none" stroke="rgba(0,0,0,0.28)" stroke-width="1"></circle>
+                  <circle cx="210" cy="300" r="127" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1" transform="translate(0.8 0.8)"></circle>
+                  <circle cx="210" cy="300" r="110" fill="rgba(0,0,0,0.05)" stroke="rgba(0,0,0,0.22)" stroke-width="0.8"></circle>
+                  <sc-for list="{{ screws }}" as="s" hint-placeholder-count="0">
+                    <g>
+                      <circle cx="{{ s.x }}" cy="{{ s.y }}" r="5.5" fill="rgba(0,0,0,0.18)" stroke="rgba(0,0,0,0.35)" stroke-width="0.6"></circle>
+                      <line x1="{{ s.x1 }}" y1="{{ s.y1 }}" x2="{{ s.x2 }}" y2="{{ s.y2 }}" stroke="rgba(0,0,0,0.5)" stroke-width="1.1"></line>
+                    </g>
+                  </sc-for>
+                  <sc-if value="{{ engEmpty }}" hint-placeholder-val="{{ true }}">
+                    <text x="210" y="306" text-anchor="middle" font-family="'Cormorant Garamond',Georgia,serif" font-style="italic" font-size="22" style="fill:{{ engColor }};opacity:0.45">Eure Gravur</text>
+                  </sc-if>
+                  <sc-for list="{{ engLines }}" as="e" hint-placeholder-count="0">
+                    <g>
+                      <text x="210.7" y="{{ e.y1 }}" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-weight="500" font-size="{{ engFs }}" letter-spacing="1" style="fill:{{ engHi }}">{{ e.t }}</text>
+                      <text x="210" y="{{ e.y }}" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-weight="500" font-size="{{ engFs }}" letter-spacing="1" style="fill:{{ engColor }}">{{ e.t }}</text>
+                    </g>
+                  </sc-for>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;border-top:1px solid rgba(197,212,228,0.24);padding-top:16px">
+          <p style="margin:0;font-size:14px;color:#f3f0e8"><span style="color:#c5d4e4">Eure Gestaltung:</span> {{ cfgLine }}</p>
+          <p style="margin:0;font-size:13px;line-height:1.5;color:#c5d4e4">Skizze, kein Produktfoto. Farbe und Proportion sind angenähert.</p>
+          <p style="margin:0;font-size:13px;line-height:1.5;color:#c5d4e4">Gestaltungsstudie. Materialien, technische Ausführung, Mindestmenge und Termin werden mit dem Atelier geklärt.</p>
+        </div>
+        <p aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">{{ announce }}</p>
+        </div>
+      </div>
+
+      <div style="flex:5 1 340px;min-width:0;background:#fbfaf6;padding:clamp(24px,3.5vw,48px);display:flex;flex-direction:column;gap:32px">
+        <sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+          <fieldset id="{{ g.fid }}" style="margin:0;padding:0;border:0;min-width:0;scroll-margin-top:100px">
+            <legend style="padding:0;margin-bottom:12px;font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#28496f">{{ g.legend }}</legend>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="3">
+                <label style="position:relative;flex:1 1 128px;min-width:0;display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 14px;border:1px solid {{ o.bd }};background:{{ o.bg }};border-radius:2px;cursor:pointer;transition:border-color 200ms,background 200ms" style-hover="border-color:#1c1e22">
+                  <input type="radio" id="{{ o.domId }}" name="{{ g.name }}" value="{{ o.id }}" checked="{{ o.checked }}" onChange="{{ o.pick }}" style="position:absolute;inset:0;width:100%;height:100%;margin:0;appearance:none;-webkit-appearance:none;background:transparent;border:0;border-radius:2px;cursor:pointer">
+                  <sc-if value="{{ o.sw }}" hint-placeholder-val="{{ true }}">
+                    <span aria-hidden="true" style="flex:none;width:22px;height:22px;border-radius:50%;background:{{ o.sw }};box-shadow:inset 0 0 0 1px rgba(28,30,34,0.25)"></span>
+                  </sc-if>
+                  <sc-if value="{{ o.hand }}" hint-placeholder-val="{{ false }}">
+                    <svg aria-hidden="true" width="10" height="28" viewBox="0 0 12 40" style="flex:none;fill:#28496f"><path d="{{ o.hand }}"></path></svg>
+                  </sc-if>
+                  <span style="font-size:15px;font-weight:{{ o.fw }};line-height:1.25;color:#1c1e22">{{ o.label }}</span>
+                  <sc-if value="{{ o.checked }}" hint-placeholder-val="{{ false }}">
+                    <svg aria-hidden="true" width="14" height="10" viewBox="0 0 14 10" fill="none" stroke="#1f3a5f" stroke-width="1.5" style="margin-left:auto;flex:none"><path d="M1 5l4 4 8-8"></path></svg>
+                  </sc-if>
+                </label>
+              </sc-for>
+            </div>
+          </fieldset>
+        </sc-for>
+
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
+            <label for="cfg-dialtext" style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#28496f">Zeichen auf dem Zifferblatt</label>
+            <span aria-hidden="true" style="font-size:13px;color:#5c6570;font-variant-numeric:tabular-nums">{{ dialCount }}</span>
+          </div>
+          <input id="cfg-dialtext" type="text" maxLength="20" value="{{ dialText }}" onChange="{{ onDialText }}" placeholder="z. B. FC SEE" aria-describedby="cfg-dialtext-hint" autoComplete="off" style="width:100%;min-height:48px;padding:12px 14px;font:400 17px 'Source Sans 3',sans-serif;color:#1c1e22;background:#ffffff;border:1px solid #7d848c;border-radius:2px">
+          <p id="cfg-dialtext-hint" style="margin:0;font-size:14px;line-height:1.5;color:#5c6570">Bis 20 Zeichen, über der Sechs. Ein Logo berücksichtigen wir anhand eurer Datei im Entwurf. <a href="#anfrage" onClick="{{ toLogo }}" style="color:#1f3a5f;font-weight:600">Logo im Entwurf berücksichtigen</a></p>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
+            <label for="cfg-engraving" style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#28496f">Gravur auf dem Boden</label>
+            <span aria-hidden="true" style="font-size:13px;color:#5c6570;font-variant-numeric:tabular-nums">{{ engCount }}</span>
+          </div>
+          <input id="cfg-engraving" type="text" maxLength="42" value="{{ engraving }}" onChange="{{ onEngraving }}" onFocus="{{ engFocus }}" placeholder="z. B. L + M 14.06.2026" aria-describedby="cfg-engraving-hint" autoComplete="off" style="width:100%;min-height:48px;padding:12px 14px;font:400 17px 'Source Sans 3',sans-serif;color:#1c1e22;background:#ffffff;border:1px solid #7d848c;border-radius:2px">
+          <p id="cfg-engraving-hint" style="margin:0;font-size:14px;line-height:1.5;color:#5c6570">Bis 42 Zeichen. Die Ansicht «Gehäuseboden» zeigt eure Zeile.</p>
+          <sc-if value="{{ offerBack }}" hint-placeholder-val="{{ false }}">
+            <button type="button" onClick="{{ viewEngraving }}" style="align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;background:transparent;border:1px solid #1f3a5f;color:#1f3a5f;border-radius:2px;font:600 14px 'Source Sans 3',sans-serif;cursor:pointer" style-hover="background:#e6edf3">Gravur ansehen<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"></path></svg></button>
+          </sc-if>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:16px;border-top:1px solid rgba(28,30,34,0.14);padding-top:24px">
+          <button type="button" onClick="{{ adopt }}" style="display:inline-flex;justify-content:center;align-items:center;gap:12px;min-height:54px;padding:0 24px;background:#1f3a5f;color:#f3f0e8;border:0;border-radius:2px;font:600 16px 'Source Sans 3',sans-serif;cursor:pointer;transition:background 200ms,gap 200ms" style-hover="background:#28496f;gap:16px">Konfiguration anfragen<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"></path></svg></button>
+          <sc-if value="{{ confirmReset }}" hint-placeholder-val="{{ false }}">
+            <div role="alertdialog" aria-labelledby="reset-q" style="border:1px solid #1c1e22;padding:20px;display:flex;flex-direction:column;gap:14px">
+              <p id="reset-q" style="margin:0;font-size:15px;line-height:1.5">Zifferblatt-Text und Gravur werden gelöscht, alle Optionen auf die Startwerte gesetzt. Zurücksetzen?</p>
+              <div style="display:flex;flex-wrap:wrap;gap:10px">
+                <button type="button" ref="{{ resetYesRef }}" onClick="{{ doReset }}" style="min-height:44px;padding:0 18px;background:#1c1e22;color:#fbfaf6;border:0;border-radius:2px;font:600 14px 'Source Sans 3',sans-serif;cursor:pointer">Ja, zurücksetzen</button>
+                <button type="button" onClick="{{ cancelReset }}" style="min-height:44px;padding:0 18px;background:transparent;color:#1c1e22;border:1px solid #7d848c;border-radius:2px;font:600 14px 'Source Sans 3',sans-serif;cursor:pointer">Abbrechen</button>
+              </div>
+            </div>
+          </sc-if>
+          <button type="button" ref="{{ resetBtnRef }}" onClick="{{ askReset }}" style="align-self:center;min-height:44px;padding:0 12px;background:none;border:0;color:#5c6570;font:600 14px 'Source Sans 3',sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer" style-hover="color:#1c1e22">Zurücksetzen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,22 @@
+Modell 4 – Eishockey Rot/Weiss
+Referenzbild: 4-eishockey-rot-referenz.png
+
+=== A · Komplett-Prompt (Referenzbild anhängen) ===
+
+Use the attached reference photo as the exact reference for the watch. Keep the watch case 100% identical to the reference: same shape, proportions, bezel, crown and crown guard, lugs, case finish, hands and strap or bracelet. Do not redesign, restyle or simplify any part of the case. Only the dial design changes.
+
+Watch: black round case, black strap.
+
+New dial: Red and white ice hockey theme in Swiss alpine hockey colors: textured red sunburst dial, white Arabic numerals, and a subtle tone-on-tone engraving of two crossed hockey sticks and a puck in the lower half of the dial. Keep the hands as in the reference.
+
+No real club logos, no brand names, no text other than what is described.
+
+Photography: professional studio product photography, shot on Sony A7C with a 90mm macro lens, f/8, ISO 100, tack-sharp focus across the whole watch. The watch is mounted on an elegant matte white acrylic C-shaped watch stand, slightly angled 3/4 front view. Pure seamless white background. Soft studio lighting with large softboxes from the left and right, a top strip light, gentle soft shadow beneath the stand, crisp natural highlights on the metal, no harsh glare on the crystal, realistic sapphire crystal reflections. High-end luxury watch catalog look, photorealistic, 4K, square 1:1 format.
+
+=== B · Nur Zifferblatt (Bild aus A öffnen, nur das Zifferblatt maskieren) ===
+
+Edit only the dial (the masked area). Keep everything outside the mask pixel-identical: case, bezel, crown, hands, strap, stand, background and lighting.
+
+New dial: Red and white ice hockey theme in Swiss alpine hockey colors: textured red sunburst dial, white Arabic numerals, and a subtle tone-on-tone engraving of two crossed hockey sticks and a puck in the lower half of the dial. Keep the hands as in the reference.
+
+Match the existing lighting, perspective and sapphire crystal reflections. Photorealistic. No real club logos, no brand names, no text other than what is described.

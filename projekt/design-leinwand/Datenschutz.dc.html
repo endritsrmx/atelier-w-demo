@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Datenschutz – Atelier W</title>
+<meta name="description" content="Datenschutzerklärung der Website-Demonstration von Atelier W. Angaben zu verantwortlicher Stelle und Hosting sind Platzhalter.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/logo/atelier-w-logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Source+Sans+3:wght@400;500;600&amp;display=swap">
+<style>
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#f3f0e8;color:#1c1e22;font-family:"Source Sans 3","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+*,*::before,*::after{box-sizing:border-box}
+a{color:#1f3a5f;text-underline-offset:3px}
+a:hover{color:#2e5a88}
+::selection{background:#c5d4e4;color:#101820}
+:focus-visible{outline:2px solid #1f3a5f;outline-offset:3px}
+[data-dark] :focus-visible{outline-color:#f3f0e8}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{transition-duration:1ms!important;transition-delay:0ms!important;animation:none!important}}
+/* ── Header: Metallblau mit Stahlkante ── */
+:root{--hd:84px}
+@media (max-width: 1119px){:root{--hd:72px}}
+.hd{position:sticky;top:0;z-index:50;height:var(--hd);
+  background:linear-gradient(100deg,rgba(255,255,255,0) 18%,rgba(255,255,255,0.055) 42%,rgba(255,255,255,0) 66%),linear-gradient(180deg,#27496f 0%,#1f3a5f 55%,#183352 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.08),0 8px 22px rgba(5,10,16,0.22)}
+.hd-in{position:relative;max-width:1280px;height:100%;margin:0 auto;padding:0 clamp(20px,4.5vw,64px);display:flex;align-items:center;justify-content:space-between;gap:40px}
+.hd .brand{display:flex;align-items:center;flex:none;padding:6px 0}
+.hd .brand img{display:block;height:54px;width:auto}
+@media (max-width: 1119px){.hd .brand img{height:46px}}
+.hd-nav{align-items:center;gap:40px}
+.hd-links{display:flex;gap:32px;list-style:none;margin:0;padding:0}
+.hd-links a{position:relative;display:block;padding:12px 0;color:#dfe7ef;text-decoration:none;font-size:14px;font-weight:600;letter-spacing:0.05em;transition:color 200ms}
+.hd-links a[aria-current="true"]{color:#ffffff}
+.hd .nav-line{position:absolute;left:0;right:0;bottom:5px;height:1px;background:linear-gradient(90deg,#9aa6b0,#f4f6f8 45%,#c5ced6);transform-origin:left;transform:scaleX(0);transition:transform 260ms cubic-bezier(0.22,1,0.36,1)}
+.hd-links a[aria-current="true"] .nav-line{transform:scaleX(1)}
+/* Stahl-Button: seitlich gebürstetes Licht, feine Querstruktur */
+.hd-cta{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 22px;color:#14283f;text-decoration:none;font-size:14px;font-weight:600;letter-spacing:0.02em;border-radius:2px;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,0.10) 0 1px,rgba(120,134,148,0.05) 1px 2px),linear-gradient(90deg,#b7c1ca 0%,#e9eef1 22%,#f9fbfc 38%,#d3dae0 58%,#eef2f5 78%,#bcc6ce 100%);
+  border:1px solid #8d99a3;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.85),inset 0 -1px 0 rgba(78,89,101,0.30),0 1px 2px rgba(5,10,16,0.40)}
+.hd-cta:hover,.hd-cta:active,.hd-cta:focus{color:#14283f}
+.hd-cta::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0.55) 45%,rgba(255,255,255,0) 90%);opacity:0;transition:opacity 260ms}
+.hd-cta span,.hd-cta svg{position:relative;z-index:1}
+.hd-cta svg,.hd-back svg{transition:transform 220ms cubic-bezier(0.22,1,0.36,1)}
+/* Gebürstete Stahlkante unten: dunkle Fase, Stahl, dunkle Fase */
+.hd-edge{position:absolute;left:0;right:0;bottom:0;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,#3e4954 0%,#7d8a97 8%,#c5ced6 18%,#f4f6f8 28%,#aab5c0 40%,#dfe5ea 55%,#f8fafb 63%,#9aa6b0 76%,#6f7c89 90%,#3e4954 100%);
+  box-shadow:0 -1px 0 rgba(5,10,16,0.55),0 1px 0 rgba(5,10,16,0.5)}
+.hd-menu{align-items:center;gap:10px;min-height:44px;padding:0 4px;background:none;border:0;color:#f3f0e8;font:600 14px "Source Sans 3",sans-serif;letter-spacing:0.05em;cursor:pointer}
+.hd-back{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 4px;color:#dfe7ef;text-decoration:none;font-size:14px;font-weight:600;letter-spacing:0.05em;transition:color 200ms}
+@media (hover: hover) and (pointer: fine){
+  .hd-links a:hover,.hd-back:hover{color:#ffffff}
+  .hd-links a:hover .nav-line{transform:scaleX(1)}
+  .hd-cta:hover::after{opacity:1}
+  .hd-cta:hover svg{transform:translateX(4px)}
+  .hd-back:hover svg{transform:translateX(-4px)}
+}
+@media (hover: none), (pointer: coarse){
+  .hd-cta:active::after{opacity:1}
+  .hd-back:active{color:#ffffff}
+}
+</style>
+</helmet>
+<a href="#inhalt" style="position:fixed;left:16px;top:-80px;z-index:100;background:#f3f0e8;color:#14283f;padding:12px 16px;font-weight:600;transition:top 160ms" style-focus="top:12px">Zum Inhalt</a>
+
+<header class="hd" data-dark="">
+  <div class="hd-in">
+    <a class="brand" href="Atelier W.dc.html" aria-label="Atelier W – zur Website">
+      <img src="assets/logo/atelier-w-logo-white.svg" alt="Atelier W" width="80" height="54">
+    </a>
+    <a class="hd-back" href="Atelier W.dc.html"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M16 5H2M6 1L2 5l4 4"></path></svg>Zur Website</a>
+  </div>
+  <span class="hd-edge" aria-hidden="true"></span>
+</header>
+
+<main id="inhalt" tabIndex="-1" style="scroll-margin-top:var(--hd);outline:none;background:#f3f0e8">
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,8vw,120px) clamp(20px,4.5vw,64px) clamp(64px,9vw,136px);display:flex;flex-wrap:wrap;gap:40px clamp(40px,6vw,96px)">
+    <div style="flex:4 1 280px;min-width:0;display:flex;flex-direction:column;gap:24px">
+      <p style="margin:0;font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#28496f">Rechtliches</p>
+      <h1 style="margin:0;font-family:'Cormorant Garamond',Palatino,'Palatino Linotype',Georgia,serif;font-weight:500;font-size:clamp(2.75rem,5.6vw,5rem);line-height:1.02;letter-spacing:-0.01em">Datenschutz</h1>
+      <p role="note" style="margin:0;max-width:30em;padding:14px 16px;border:1px solid #1f3a5f;font-size:16px;line-height:1.55;color:#14283f;text-wrap:pretty">Diese Erklärung beschreibt die vorliegende Website-Demonstration. Angaben zur verantwortlichen Stelle und zum Hosting sind vor einem Livebetrieb zu vervollständigen.</p>
+    </div>
+
+    <div style="flex:7 1 460px;min-width:0;max-width:46em;display:flex;flex-direction:column;gap:40px">
+      <section aria-labelledby="h-stelle" style="border-top:1px solid #1c1e22;padding-top:24px;display:flex;flex-direction:column;gap:12px">
+        <h2 id="h-stelle" style="margin:0;font-family:'Cormorant Garamond',Palatino,Georgia,serif;font-weight:500;font-size:clamp(1.65rem,2.4vw,2.1rem);line-height:1.12">Verantwortliche Stelle</h2>
+        <p style="margin:0;font-size:17px;line-height:1.6;overflow-wrap:anywhere;text-wrap:pretty">Atelier W, [[RECHTSFORM]], [[STRASSE UND HAUSNUMMER]], [[PLZ UND ORT]], Schweiz. Datenschutzkontakt: [[DATENSCHUTZKONTAKT]]. Nicht ergänzte Angaben sind Platzhalter.</p>
+      </section>
+
+      <section aria-labelledby="h-aufruf" style="border-top:1px solid #1c1e22;padding-top:24px;display:flex;flex-direction:column;gap:12px">
+        <h2 id="h-aufruf" style="margin:0;font-family:'Cormorant Garamond',Palatino,Georgia,serif;font-weight:500;font-size:clamp(1.65rem,2.4vw,2.1rem);line-height:1.12">Aufruf der Website</h2>
+        <p style="margin:0;font-size:17px;line-height:1.6;overflow-wrap:anywhere;text-wrap:pretty">Beim Aufruf werden technisch notwendige Verbindungsdaten an den Hostinganbieter übermittelt, insbesondere IP-Adresse, Zeitpunkt und angeforderte Datei. Hostinganbieter und Bearbeitungsland: [[HOSTINGANBIETER UND LAND]]. Zweck und Aufbewahrung von Verbindungsprotokollen: [[HOSTING-LOGS: ZWECK UND AUFBEWAHRUNG]]. Diese Angaben müssen anhand des tatsächlichen Hostings ergänzt werden.</p>
+      </section>
+
+      <section aria-labelledby="h-schriften" style="border-top:1px solid #1c1e22;padding-top:24px;display:flex;flex-direction:column;gap:12px">
+        <h2 id="h-schriften" style="margin:0;font-family:'Cormorant Garamond',Palatino,Georgia,serif;font-weight:500;font-size:clamp(1.65rem,2.4vw,2.1rem);line-height:1.12">Schriften, Bilder und Analyse</h2>
+        <p style="margin:0;font-size:17px;line-height:1.6;text-wrap:pretty">Bilder werden von derselben Website geladen. Die Schriften Cormorant Garamond und Source Sans 3 werden in dieser Demonstration über Google Fonts (fonts.googleapis.com, fonts.gstatic.com) eingebunden; dabei übermittelt der Browser technische Verbindungsdaten wie die IP-Adresse an Google. Für einen Livebetrieb ist vorgesehen, die Schriften lokal von derselben Website auszuliefern.</p>
+        <p style="margin:0;font-size:17px;line-height:1.6;text-wrap:pretty">Die Demo verwendet kein Analytics, kein Werbetracking, keine eingebetteten Kartendienste und keine nicht notwendigen Cookies. Es gibt kein Benutzerkonto und keinen Warenkorb.</p>
+      </section>
+
+      <section aria-labelledby="h-konfigurator" style="border-top:1px solid #1c1e22;padding-top:24px;display:flex;flex-direction:column;gap:12px">
+        <h2 id="h-konfigurator" style="margin:0;font-family:'Cormorant Garamond',Palatino,Georgia,serif;font-weight:500;font-size:clamp(1.65rem,2.4vw,2.1rem);line-height:1.12">Konfigurator</h2>
+        <p style="margin:0;font-size:17px;line-height:1.6;text-wrap:pretty">Die Auswahl von Gehäuse, Zifferblatt, Zeigern und Band sowie eingegebene Texte werden nur innerhalb der geöffneten Seite verarbeitet. Sie dienen der Vorschau und, nach Übernahme, der Anfragezusammenfassung. Es erfolgt kein Versand an Atelier W und keine absichtliche dauerhafte Speicherung durch die Website.</p>
+      </section>
+
+      <section aria-labelledby="h-formular" style="border-top:1px solid #1c1e22;padding-top:24px;display:flex;flex-direction:column;gap:12px">
+        <h2 id="h-formular" style="margin:0;font-family:'Cormorant Garamond',Palatino,Georgia,serif;font-weight:500;font-size:clamp(1.65rem,2.4vw,2.1rem);line-height:1.12">Formular und Logo-Datei</h2>
+        <p style="margin:0;font-size:17px;line-height:1.6;text-wrap:pretty">Die Formularangaben bleiben im Arbeitsspeicher der geöffneten Seite. Die Website sendet sie nicht an einen Empfänger und schreibt sie nicht in eine Datenbank, Cookies oder localStorage. Bei einer gewählten Logo-Datei wird nur der vom Browser bereitgestellte Dateiname angezeigt; der Dateiinhalt wird nicht gelesen und nicht hochgeladen. Die Bestätigung auf dem Bildschirm ist keine Eingangsbestätigung von Atelier W.</p>
+      </section>
+
+      <section aria-labelledby="h-dauer" style="border-top:1px solid #1c1e22;padding-top:24px;display:flex;flex-direction:column;gap:12px">
+        <h2 id="h-dauer" style="margin:0;font-family:'Cormorant Garamond',Palatino,Georgia,serif;font-weight:500;font-size:clamp(1.65rem,2.4vw,2.1rem);line-height:1.12">Dauer und spätere Liveversion</h2>
+        <p style="margin:0;font-size:17px;line-height:1.6;text-wrap:pretty">Mit einem Neuladen oder Schliessen der Seite wird der von der Website gehaltene Formular- und Konfiguratorzustand verworfen. Browser können unabhängig davon eigene Autofill-Funktionen anbieten. Für einen späteren echten Formularversand müssen Empfänger, Dienstleister, Zweck, Aufbewahrung, gegebenenfalls Auslandbekanntgaben und weitere tatsächlich stattfindende Bearbeitungen ergänzt werden.</p>
+      </section>
+
+      <section aria-labelledby="h-rechte" style="border-top:1px solid #1c1e22;padding-top:24px;display:flex;flex-direction:column;gap:12px">
+        <h2 id="h-rechte" style="margin:0;font-family:'Cormorant Garamond',Palatino,Georgia,serif;font-weight:500;font-size:clamp(1.65rem,2.4vw,2.1rem);line-height:1.12">Rechte und Kontakt</h2>
+        <p style="margin:0;font-size:17px;line-height:1.6;overflow-wrap:anywhere;text-wrap:pretty">Nach dem schweizerischen Datenschutzgesetz bestehen je nach Voraussetzungen Rechte, insbesondere auf Auskunft und Berichtigung sowie weitere gesetzliche Ansprüche. Für Datenschutzanliegen ist die verantwortliche Stelle zuständig: [[DATENSCHUTZKONTAKT]]. Die technischen Verbindungsdaten des Hostings sind von den nur lokal gehaltenen Demo-Eingaben zu unterscheiden.</p>
+      </section>
+
+      <section aria-labelledby="h-stand" style="border-top:1px solid #1c1e22;padding-top:24px;display:flex;flex-direction:column;gap:12px">
+        <h2 id="h-stand" style="margin:0;font-family:'Cormorant Garamond',Palatino,Georgia,serif;font-weight:500;font-size:clamp(1.65rem,2.4vw,2.1rem);line-height:1.12">Stand</h2>
+        <p style="margin:0;font-size:17px;line-height:1.6;overflow-wrap:anywhere">[[STAND DER DATENSCHUTZERKLÄRUNG]].</p>
+      </section>
+
+      <div style="border-top:1px solid rgba(28,30,34,0.25);padding-top:24px;display:flex;flex-wrap:wrap;gap:12px 24px">
+        <a href="Impressum.dc.html" style="display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 22px;background:#1f3a5f;color:#f3f0e8;text-decoration:none;font-weight:600;font-size:15px;border-radius:2px;transition:background 200ms,gap 200ms" style-hover="background:#28496f;gap:16px;color:#f3f0e8">Zum Impressum<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"></path></svg></a>
+        <a href="Atelier W.dc.html" style="display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 4px;color:#1f3a5f;text-decoration:none;font-weight:600;font-size:15px;transition:gap 200ms" style-hover="gap:14px;color:#1f3a5f"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M16 5H2M6 1L2 5l4 4"></path></svg>Zur Website</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer data-dark="" style="background:#101820;color:#f3f0e8">
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,7vw,96px) clamp(20px,4.5vw,64px) calc(32px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:48px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:40px">
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <img src="assets/logo/atelier-w-logo-white.svg" alt="Atelier W" width="104" height="70" style="display:block;height:70px;width:auto;align-self:flex-start">
+        <p style="margin:0;font-size:15px;line-height:1.6;color:#c5d4e4;max-width:24em">Personalisierte Uhren für Vereine, Unternehmen und private Anlässe. Kein Shop – der erste Schritt ist eine Anfrage.</p>
+      </div>
+      <div>
+        <p style="margin:0 0 14px;font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#c5d4e4">Kontakt</p>
+        <address style="font-style:normal;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.5;overflow-wrap:anywhere">
+          <span>[[E-MAIL]]</span><span>[[TELEFON]]</span><span>[[STRASSE UND HAUSNUMMER]]</span><span>[[PLZ UND ORT]]</span><span>Schweiz</span>
+        </address>
+      </div>
+      <nav aria-label="Rechtliches">
+        <p style="margin:0 0 14px;font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#c5d4e4">Rechtliches</p>
+        <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px">
+          <li><a href="Atelier W.dc.html" style="display:inline-block;padding:6px 0;color:#f3f0e8;font-size:15px" style-hover="color:#c5d4e4">Zur Website</a></li>
+          <li><a href="Impressum.dc.html" style="display:inline-block;padding:6px 0;color:#f3f0e8;font-size:15px" style-hover="color:#c5d4e4">Impressum</a></li>
+          <li><a href="Datenschutz.dc.html" aria-current="page" style="display:inline-block;padding:6px 0;color:#f3f0e8;font-size:15px;font-weight:600" style-hover="color:#c5d4e4">Datenschutz</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div style="border-top:1px solid rgba(197,212,228,0.2);padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;line-height:1.5;color:#c5d4e4">
+      <span>© {{ year }} Atelier W</span>
+      <span style="max-width:52em">Website-Demonstration. Kontakt- und Firmendaten sind Platzhalter. Fotografien: Beispielbilder, keine Kundenaufträge.</span>
+    </div>
+  </div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    return { year: new Date().getFullYear() };
+  }
+}
+</script>
+</body>
+</html>
