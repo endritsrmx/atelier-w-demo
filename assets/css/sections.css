@@ -94,3 +94,46 @@
 @media (prefers-reduced-motion:reduce){.w-rotor,.w-sec{animation:none}}
 .w-fade{transition:opacity 320ms}
 .lg-grid-2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));max-width:900px}
+/* Projekte: zwei Tourbillon-Fotos nebeneinander (mobil untereinander) */
+.prj-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
+.prj-pair figure{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+.prj-pair figcaption{font-size:13px;color:#c5d4e4}
+@media (max-width:639px){.prj-pair{grid-template-columns:1fr}}
+.prj-list li span:last-child{text-align:right}
+/* Zubehör: Produktkarten mit Bildern */
+.zb-grid-3{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.zb-grid-3 .zb-card{gap:14px}
+.zb-fig{margin:0 0 4px;display:flex;flex-direction:column;gap:8px}
+.zb-ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:#e7e2d6}
+.zb-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 900ms cubic-bezier(.22,1,.36,1)}
+.zb-cap,.zb-thumbs figcaption,.zb-variants figcaption,.zb-detail figcaption{font-size:13px;line-height:1.4;color:#5c6570}
+.zb-thumbs,.zb-variants{list-style:none;margin:0;padding:0;display:flex;gap:12px}
+.zb-thumbs figure,.zb-variants figure,.zb-detail{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.zb-th{width:96px;aspect-ratio:1/1;overflow:hidden;background:#e7e2d6;border:1px solid rgba(31,58,95,.1)}
+.zb-th img{width:100%;height:100%;object-fit:cover;display:block}
+.zb-th-light{background:#ffffff}.zb-th-light img{object-fit:contain;padding:6px}
+.zb-th-wide{width:160px;aspect-ratio:2/1}
+.zb-variants{margin-bottom:4px}
+.zb-variants li{flex:1 1 0;min-width:0}
+.zb-v{aspect-ratio:3/4;background:#ffffff;border:1px solid rgba(31,58,95,.1);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.zb-v img{width:100%;height:100%;object-fit:contain;display:block;transition:transform 600ms cubic-bezier(.22,1,.36,1)}
+.zb-prices,.zb-spec{list-style:none;margin:2px 0 0;padding:0;border-top:1px solid rgba(28,30,34,.14)}
+.zb-prices li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(28,30,34,.1);font-size:15px}
+.zb-prices li span:first-child{color:#5c6570}
+.zb-spec li{padding:9px 0;border-bottom:1px solid rgba(28,30,34,.1);font-size:15px;line-height:1.45}
+.zb-more{font-size:15px}
+.zb-card .zb-p{font-family:'Cormorant Garamond',Palatino,Georgia,serif;font-size:26px;font-weight:500;color:#1f3a5f}
+@media (hover:hover) and (pointer:fine){.zb-card:hover .zb-ph img{transform:scale(1.035)}.zb-v:hover img{transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.zb-ph img,.zb-v img{transition:none}}
+/* Modelle: vier Karten, Titel, Materialien, Galerie «Aus dem Atelier» */
+.ph-h-mod em{font-style:italic;color:#c5d4e4}
+@media (min-width:640px){.mod-grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1200px){.mod-grid-4{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}.mod-grid-4 .mod-spec>div{grid-template-columns:6.2em 1fr;font-size:14.5px}.mod-grid-4 .mod-t{font-size:2rem}}
+.mod-x{margin:0;font-size:15px;font-weight:600;color:#1f3a5f}
+.mod-ph .bb{z-index:1}
+.mat-grid{grid-template-columns:1fr}
+@media (min-width:640px){.mat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1000px){.mat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.atl-grid{grid-template-columns:1fr}
+@media (min-width:640px){.atl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1080px){.atl-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}

@@ -52,3 +52,9 @@
   #cfg .stage-inner > div:first-child .vbtn{padding:0 12px!important;font-size:13px!important}
   #cfg .opt{flex:0 0 84px!important}
 }
+/* Mehrere Auswahlgruppen pro Schritt (z. B. Zifferblatt: Farbe, Ausführung, Indizes): Gruppentitel mobil sichtbar */
+@media(max-width:767px){
+  #cfg fieldset.km-panel.km-active{margin-bottom:10px}
+  #cfg fieldset legend{position:static!important;width:auto!important;height:auto!important;overflow:visible!important;clip-path:none!important;margin:6px 0 2px;font-size:11px}
+  #cfg .opt > span.opt-img{width:52px!important;height:52px!important}
+}
