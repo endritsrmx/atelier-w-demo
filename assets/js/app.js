@@ -16,23 +16,42 @@
 
 
   /* ───────────── Daten (laut Datenblättern Atelier AW) ───────────── */
+  /* PERSONALISIERUNG: Felder «Zeichen auf dem Zifferblatt» und «Gravur auf dem Boden» sind vorerst ausgeblendet
+     (Wunsch Atelier AW: «Am Anfang Konfigurator ohne diese Positionen»). Auf true setzen, um sie wieder zu zeigen;
+     Zusammenfassung und Anfrageformular übernehmen sie dann automatisch. */
+  var SHOW_PERSONALISATION = false;
+  window.AW_SHOW_PERSONALISATION = SHOW_PERSONALISATION;
+
+  /* Zifferblattfarben: bisherige Farben je Modell plus die neuen Farben aus den Referenzbildern (für alle Modelle) */
+  var DIALS_NEW = [{ id: 'hellblau', label: 'Hellblau', c: '#8fbbe0', light: true }, { id: 'koenigsblau', label: 'Königsblau', c: '#2343a6' }, { id: 'tuerkis', label: 'Türkis', c: '#1f9aa8' },
+    { id: 'gruen', label: 'Grün', c: '#1f8a3e' }, { id: 'rot', label: 'Rot', c: '#b0241d' }, { id: 'schwarz', label: 'Schwarz', c: '#17181b' },
+    { id: 'creme', label: 'Creme', c: '#eee6d3', light: true }, { id: 'gold', label: 'Gold', c: '#cfae62', light: true }, { id: 'rosegold', label: 'Roségold', c: '#d9a48a', light: true }];
+  function withNew(list) { return list.concat(DIALS_NEW.filter(function (n) { return !list.some(function (o) { return o.id === n.id; }); })); }
   var MODELS = {
-    classico: { label: 'Classico Titanio', metal: 'Titan', sizes: [{ id: '36', label: '36 mm', sub: 'Zifferblatt 28,5 mm', r: 135, dr: 107 }, { id: '39', label: '39 mm', sub: 'Zifferblatt 33,5 mm', r: 146, dr: 126 }],
-      dials: [{ id: 'eisblau', label: 'Eisblau', c: '#a8d4ec', light: true }, { id: 'nachtblau', label: 'Nachtblau', c: '#1c2f6e' }, { id: 'violett', label: 'Violett', c: '#7a2a9e' }, { id: 'gruen', label: 'Tannengrün', c: '#1d6a46' }, { id: 'braun', label: 'Mokka', c: '#6a4a36' }, { id: 'schwarz', label: 'Schwarz', c: '#1a1b1e' }],
+    classicostahl: { label: 'AW-Classico', metal: 'Edelstahl', sizes: [{ id: '36', label: '36 mm', sub: 'Zifferblatt 28,5 mm', strapW: 20, r: 135, dr: 107 }, { id: '40', label: '40 mm', sub: 'Zifferblatt 33,5 mm', strapW: 22, r: 148, dr: 126 }],
+      dials: withNew([{ id: 'silber', label: 'Silber', c: '#c9ccd0', light: true }, { id: 'nachtblau', label: 'Nachtblau', c: '#1c2f6e' }]),
+      straps: ['kautschuk', 'leder', 'stoff', 'stahl'], back: 'Edelstahl' },
+    classico: { label: 'AW-Classico Titanio', metal: 'Titan', sizes: [{ id: '36', label: '36 mm', sub: 'Zifferblatt 28,5 mm', strapW: 20, r: 135, dr: 107 }, { id: '39', label: '39 mm', sub: 'Zifferblatt 33,5 mm', strapW: 20, r: 146, dr: 126 }],
+      dials: withNew([{ id: 'eisblau', label: 'Eisblau', c: '#a8d4ec', light: true }, { id: 'nachtblau', label: 'Nachtblau', c: '#1c2f6e' }, { id: 'violett', label: 'Violett', c: '#7a2a9e' }, { id: 'gruen', label: 'Tannengrün', c: '#1d6a46' }, { id: 'braun', label: 'Mokka', c: '#6a4a36' }, { id: 'schwarz', label: 'Schwarz', c: '#1a1b1e' }]),
       straps: ['kautschuk', 'leder', 'stoff'], back: 'Titan' },
-    wsport: { label: 'W-Sport', metal: 'Stahl', sizes: [{ id: '40', label: '40 mm', sub: 'Zifferblatt 28,5 mm', r: 150, dr: 104 }],
-      dials: [{ id: 'schwarz', label: 'Schwarz', c: '#17181b' }, { id: 'silber', label: 'Silber', c: '#c9ccd0', light: true }, { id: 'azur', label: 'Azurblau', c: '#1d8cc6' }, { id: 'koenigsblau', label: 'Königsblau', c: '#2343a6' }, { id: 'smaragd', label: 'Smaragd', c: '#0f6b54' }, { id: 'rot', label: 'Rot', c: '#b0241d' }],
-      straps: ['stahl', 'kautschuk'], back: 'Stahl' }
+    wsport: { label: 'AW-Sport', metal: 'Stahl', sizes: [{ id: '40', label: '40 mm', sub: 'Zifferblatt 28,5 mm', strapW: 20, r: 150, dr: 104 }],
+      dials: withNew([{ id: 'schwarz', label: 'Schwarz', c: '#17181b' }, { id: 'silber', label: 'Silber', c: '#c9ccd0', light: true }, { id: 'azur', label: 'Azurblau', c: '#1d8cc6' }, { id: 'koenigsblau', label: 'Königsblau', c: '#2343a6' }, { id: 'smaragd', label: 'Smaragd', c: '#0f6b54' }, { id: 'rot', label: 'Rot', c: '#b0241d' }]),
+      straps: ['stahl'], back: 'Stahl' }
   };
-  var MODEL_OPTS = [{ id: 'classico', label: 'Classico Titanio', sub: 'Titan T2 · 36 / 39 mm' }, { id: 'wsport', label: 'W-Sport', sub: 'Stahl · 40 mm · Lünette' }];
+  var MODEL_OPTS = [{ id: 'classicostahl', label: 'AW-Classico', sub: 'Edelstahl · 36 / 40 mm' }, { id: 'classico', label: 'AW-Classico Titanio', sub: 'Titan T2 · 36 / 39 mm' }, { id: 'wsport', label: 'AW-Sport', sub: 'Stahl oder PVD · 40 mm · Lünette' }];
+  var KASE = [{ id: 'stahl', label: 'Stahl', sub: 'gebürstet und poliert' }, { id: 'pvd', label: 'Schwarz PVD', sub: 'beschichtet' }]; // nur AW-Sport
   var BEZEL = [{ id: 'alu', label: 'Aluminium', sub: 'matt' }, { id: 'keramik', label: 'Keramik', sub: 'glänzend' }];
+  var FINISH = [{ id: 'sonnenschliff', label: 'Sonnenschliff', img: 'finish-sonnenschliff' }, { id: 'struktur', label: 'Struktur', sub: 'gehämmert', img: 'finish-struktur' }];
+  var IDX = [{ id: 'rund', label: 'Rund', img: 'index-rund' }, { id: 'rechteckig', label: 'Rechteckig', img: 'index-rechteckig' }, { id: 'roemisch', label: 'Römische Ziffern', img: 'index-roemisch' }];
+  var HCOL = [{ id: 'silber', label: 'Silber', c: '#e6eaee', s: '#8f9aa5' }, { id: 'gold', label: 'Gold', c: '#d6b06a', s: '#8a6a32' }, { id: 'schwarz', label: 'Schwarz', c: '#1b1d20', s: '#c5ced6' }];
+  var HSHAPE = [{ id: 'stab', label: 'Stab' }, { id: 'dauphine', label: 'Dauphine' }, { id: 'schwert', label: 'Schwert' }]; // Namen als Vorschlag
   var STRAPS = { kautschuk: { label: 'Kautschuk', c: '#1f2429' }, leder: { label: 'Leder', c: '#6b4630' }, stoff: { label: 'Stoff', c: '#33445a' }, stahl: { label: 'Stahl', c: '#b8c2ca' } };
   var BACK = [{ id: 'glas', label: 'Glasboden', sub: 'Werk sichtbar' }, { id: 'zu', label: 'Geschlossen', sub: 'Platz für Gravur' }];
   var ROTOR = [{ id: 'standard', label: 'Standard', sub: 'inklusive' }, { id: 'farbig', label: 'Farbig', sub: '+CHF 35.–' }];
   var RCOL = [{ id: 'blau', label: 'Blau', c: '#2d5e92' }, { id: 'gold', label: 'Gold', c: '#cfa65a' }, { id: 'rose', label: 'Roségold', c: '#d9a48a' }, { id: 'schwarz', label: 'Schwarz', c: '#2a2c30' }];
-  var BASE = 395, ROTOR_ADD = 35;
-  var DEFAULT = { model: 'classico', size: '39', bezel: 'keramik', dial: 'eisblau', strap: 'kautschuk', back: 'glas', rotor: 'standard', rcol: 'blau', view: 'front', dialText: '', engraving: '' };
-  var STEPS = ['Euer Anlass', 'Gestaltung & Wünsche', 'Kontakt', 'Prüfen'];
+  var BASE = 495, ROTOR_ADD = 35;
+  var DEFAULT = { model: 'classicostahl', size: '40', kase: 'stahl', bezel: 'keramik', dial: 'koenigsblau', finish: 'sonnenschliff', idx: 'rechteckig', hcol: 'silber', hshape: 'dauphine', strap: 'leder', back: 'glas', rotor: 'standard', rcol: 'blau', view: 'front', dialText: '', engraving: '' };
+  var STEPS = ['Dein Anlass', 'Gestaltung & Wünsche', 'Kontakt', 'Prüfen'];
   var NAV = ['modelle', 'anlaesse', 'konfigurator', 'sofort', 'projekte', 'zubehoer', 'ablauf', 'atelier', 'materialien', 'beispiele'];
   function byId(arr, id) { for (var i = 0; i < arr.length; i++) if (arr[i].id === id) return arr[i]; return arr[0]; }
   function assign(a, b) { var o = {}, k; for (k in a) o[k] = a[k]; for (k in b) o[k] = b[k]; return o; }
@@ -106,6 +125,7 @@
   var annT = null, noticeT = null;
   var dialInput = d.getElementById('cfg-dialtext'), engInput = d.getElementById('cfg-engraving');
   var watchImg = d.getElementById('watch-img');
+  $$('[data-personalisation]').forEach(function (el) { el.hidden = !SHOW_PERSONALISATION; });
   var svgF = d.getElementById('svg-front'), svgB = d.getElementById('svg-back');
   var CX = 210, CY = 300;
 
@@ -113,20 +133,25 @@
   function size() { return byId(M().sizes, cfg.size); }
   function dial() { return byId(M().dials, cfg.dial); }
   function price() { return BASE + (cfg.rotor === 'farbig' ? ROTOR_ADD : 0); }
-  function caseLabel() { return M().metal + ' ' + size().label + (cfg.model === 'wsport' ? ', Lünette ' + byId(BEZEL, cfg.bezel).label : ''); }
+  function isPvd() { return cfg.model === 'wsport' && cfg.kase === 'pvd'; }
+  function caseLabel() { return (isPvd() ? 'Stahl, schwarz PVD' : M().metal) + ' ' + size().label + (cfg.model === 'wsport' ? ', Lünette ' + byId(BEZEL, cfg.bezel).label : ''); }
+  function strapLabel() { return STRAPS[cfg.strap].label + ', ' + size().strapW + ' mm'; }
+  function dialLabel() { return dial().label + ', ' + byId(FINISH, cfg.finish).label; }
+  function handsLabel() { return byId(HCOL, cfg.hcol).label + ', ' + byId(HSHAPE, cfg.hshape).label; }
   function rotorLabel() { return cfg.rotor === 'farbig' ? 'Farbig, ' + byId(RCOL, cfg.rcol).label + ' (+CHF 35.–)' : 'Standard'; }
   function backLabel() { return cfg.back === 'glas' ? 'Glasboden' : 'Geschlossen (' + M().back + ')'; }
   function cfgSentence() {
-    return M().label + ', ' + caseLabel() + ', Zifferblatt ' + dial().label + ', Armband ' + STRAPS[cfg.strap].label + ', ' + backLabel() + ', Rotor ' + rotorLabel();
+    return M().label + ', ' + caseLabel() + ', Zifferblatt ' + dialLabel() + ', Indizes ' + byId(IDX, cfg.idx).label + ', Zeiger ' + handsLabel() + ', Armband ' + strapLabel() + ', ' + backLabel() + ', Rotor ' + rotorLabel();
   }
   function cfgRows() {
-    return [
-      { k: 'Modell', v: M().label }, { k: 'Gehäuse', v: caseLabel() }, { k: 'Zifferblatt', v: dial().label + ' (' + size().sub.replace('Zifferblatt ', '') + ')' },
-      { k: 'Armband', v: STRAPS[cfg.strap].label + ', 20 mm' }, { k: 'Boden', v: backLabel() }, { k: 'Rotor', v: rotorLabel() },
-      { k: 'Zifferblatt-Text', v: cfg.dialText.trim() ? cfg.dialText : 'kein Text' },
-      { k: 'Gravur Boden', v: cfg.engraving.trim() ? cfg.engraving : 'keine Gravur' },
-      { k: 'Richtpreis', v: chf(price()) + ' pro Uhr' }
+    var rows = [
+      { k: 'Modell', v: M().label }, { k: 'Gehäuse', v: caseLabel() }, { k: 'Zifferblatt', v: dialLabel() + ' (' + size().sub.replace('Zifferblatt ', '') + ')' },
+      { k: 'Indizes', v: byId(IDX, cfg.idx).label }, { k: 'Zeiger', v: handsLabel() },
+      { k: 'Armband', v: strapLabel() }, { k: 'Boden', v: backLabel() }, { k: 'Rotor', v: rotorLabel() }
     ];
+    if (SHOW_PERSONALISATION) rows.push({ k: 'Zifferblatt-Text', v: cfg.dialText.trim() ? cfg.dialText : 'kein Text' }, { k: 'Gravur Boden', v: cfg.engraving.trim() ? cfg.engraving : 'keine Gravur' });
+    rows.push({ k: 'Richtpreis', v: chf(price()) + ' pro Uhr' });
+    return rows;
   }
 
   /* Optionen (abhängig vom Modell) */
@@ -137,6 +162,11 @@
       (swatch || '') + '<span class="opt-t" style="font-size:15px;line-height:1.25;color:#1c1e22">' + o.label + (o.sub ? '<span class="opt-sub">' + o.sub + '</span>' : '') + '</span>' +
       '<svg class="opt-ck" aria-hidden="true" width="14" height="10" viewBox="0 0 14 10" fill="none" stroke="#1f3a5f" stroke-width="1.5" style="margin-left:auto;flex:none"><path d="M1 5l4 4 8-8"></path></svg></label>';
   }
+  function imgSw(name) { return '<span aria-hidden="true" class="opt-img" style="flex:none;width:40px;height:40px;border-radius:50%;background:#1c1e22 url(assets/img/konfigurator/' + name + '.webp) center/cover no-repeat;box-shadow:inset 0 0 0 1px rgba(28,30,34,0.25)"></span>'; }
+  function handSw(id) {
+    var p = id === 'stab' ? 'M10 20V4.5a1 1 0 0 1 2 0V20z' : id === 'dauphine' ? 'M11 2 13.2 18 11 21 8.8 18z' : 'M11 1.5 12.8 5 12.4 18H9.6L9.2 5z';
+    return '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" style="flex:none"><circle cx="11" cy="11" r="10.5" fill="#1f3a5f"/><path d="' + p + '" fill="#e6eaee"/></svg>';
+  }
   function dialSw(c) { return 'radial-gradient(circle at 35% 30%,' + shade(c, 0.45) + ',' + c + ' 55%,' + shade(c, -0.45) + ')'; }
   var lastModel = null;
   function renderOptions() {
@@ -144,7 +174,12 @@
     function fill(key, list, swf) { $('[data-opts="' + key + '"]', cfgEl).innerHTML = list.map(function (o) { return optHtml(key, o, swf ? swf(o) : ''); }).join(''); }
     if (lastModel !== cfg.model) {
       fill('model', MODEL_OPTS, function (o) { return sw(o.id === 'classico' ? 'linear-gradient(135deg,#c9c6c0,#8d8a85 55%,#b9b6b0)' : 'linear-gradient(135deg,#eef2f5,#9aa6b0 50%,#d8dee3)'); });
-      fill('size', m.sizes.map(function (s) { return { id: s.id, label: m.metal + ' ' + s.label, sub: s.sub }; }), function () { return sw(cfg.model === 'classico' ? 'linear-gradient(135deg,#c9c6c0,#8d8a85)' : 'linear-gradient(135deg,#eef2f5,#9aa6b0)'); });
+      fill('size', m.sizes.map(function (s) { return { id: s.id, label: m.metal + ' ' + s.label, sub: s.sub + ', Armband ' + s.strapW + ' mm' }; }), function () { return sw(cfg.model === 'classico' ? 'linear-gradient(135deg,#c9c6c0,#8d8a85)' : 'linear-gradient(135deg,#eef2f5,#9aa6b0)'); });
+      fill('kase', KASE, function (o) { return sw(o.id === 'pvd' ? 'linear-gradient(135deg,#4a4f56,#16181b 55%,#2b2f34)' : 'linear-gradient(135deg,#eef2f5,#9aa6b0 50%,#d8dee3)'); });
+      fill('finish', FINISH, function (o) { return imgSw(o.img); });
+      fill('idx', IDX, function (o) { return imgSw(o.img); });
+      fill('hcol', HCOL, function (o) { return sw('linear-gradient(135deg,' + shade(o.c, 0.35) + ',' + o.c + ' 55%,' + o.s + ')'); });
+      fill('hshape', HSHAPE, function (o) { return handSw(o.id); });
       fill('bezel', BEZEL, function (o) { return sw(o.id === 'alu' ? 'linear-gradient(135deg,#3a4350,#1d232b)' : 'radial-gradient(circle at 30% 25%,#5d6670,#0d0f12 60%)'); });
       fill('dial', m.dials, function (o) { return sw(dialSw(o.c)); });
       fill('strap', m.straps.map(function (id) { return { id: id, label: STRAPS[id].label }; }), function (o) { return sw(o.id === 'stahl' ? 'linear-gradient(135deg,#eef2f5,#9aa6b0 50%,#d8dee3)' : STRAPS[o.id].c); });
@@ -153,12 +188,14 @@
       fill('rcol', RCOL, function (o) { return sw('linear-gradient(135deg,' + shade(o.c, 0.3) + ',' + o.c + ' 60%,' + shade(o.c, -0.3) + ')'); });
       lastModel = cfg.model;
     }
-    ['model', 'size', 'bezel', 'dial', 'strap', 'back', 'rotor', 'rcol'].forEach(function (name) {
+    ['model', 'size', 'kase', 'bezel', 'dial', 'finish', 'idx', 'hcol', 'hshape', 'strap', 'back', 'rotor', 'rcol'].forEach(function (name) {
       $$('input[name="' + name + '"]', cfgEl).forEach(function (inp) {
         var on = inp.value === cfg[name]; inp.checked = on; inp.parentNode.classList.toggle('is-checked', on);
       });
     });
     d.getElementById('grp-bezel').hidden = cfg.model !== 'wsport';
+    d.getElementById('grp-kase').hidden = cfg.model !== 'wsport';
+    setT('strapLegend', 'Armband, ' + size().strapW + ' mm');
     d.getElementById('grp-rcol').hidden = cfg.rotor !== 'farbig';
     setIf('rotorHint', cfg.back !== 'glas');
   }
@@ -175,6 +212,7 @@
     if (!m.sizes.some(function (s) { return s.id === cfg.size; })) p.size = m.sizes[m.sizes.length - 1].id;
     if (!m.dials.some(function (x) { return x.id === cfg.dial; })) p.dial = m.dials[0].id;
     if (m.straps.indexOf(cfg.strap) < 0) p.strap = m.straps[0];
+    if (!byId(KASE, cfg.kase) || KASE.every(function (k) { return k.id !== cfg.kase; })) p.kase = 'stahl';
     return p;
   }
 
@@ -190,7 +228,7 @@
   function f1(n) { return n.toFixed(1); }
 
   function metalDefs(id, ti) {
-    var s = ti ? ['#d4d1cb', '#8f8b85', '#c3bfb8', '#6f6c67', '#b5b1aa'] : ['#f4f7f9', '#a7b2bc', '#eef2f5', '#7d8995', '#dfe5ea'];
+    var s = ti === 'pvd' ? ['#5a6068', '#16181b', '#3d4249', '#0b0c0e', '#2b2f34'] : ti ? ['#d4d1cb', '#8f8b85', '#c3bfb8', '#6f6c67', '#b5b1aa'] : ['#f4f7f9', '#a7b2bc', '#eef2f5', '#7d8995', '#dfe5ea'];
     return '<linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1">' + s.map(function (c, i) { return '<stop offset="' + (i / 4) + '" stop-color="' + c + '"/>'; }).join('') + '</linearGradient>';
   }
   function strapSvg(back) {
@@ -254,9 +292,9 @@
   }
   function dialSvg() {
     var dr = size().dr, dl = dial(), light = !!dl.light, o = '';
-    var ink = light ? '#24303c' : '#f2f5f7', idx = cfg.model === 'classico' ? 'url(#g-steel)' : '#f2f5f7';
+    var ink = light ? '#24303c' : '#f2f5f7', hc0 = byId(HCOL, cfg.hcol), idx = cfg.hcol === 'gold' ? hc0.c : (light ? 'url(#g-steel)' : '#eef1f4');
     o += '<circle cx="' + CX + '" cy="' + CY + '" r="' + dr + '" fill="url(#g-dial)"/>';
-    if (cfg.model === 'classico') {
+    if (cfg.finish === 'struktur') {
       // gehämmerte Struktur
       var seed = 7; function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
       for (var i = 0; i < 150; i++) {
@@ -269,14 +307,21 @@
     o += '<circle cx="' + CX + '" cy="' + CY + '" r="' + dr + '" fill="url(#g-dialshine)"/>';
     // Minuterie
     for (var mm = 0; mm < 60; mm++) { if (mm % 5 === 0) continue; var a = polar(dr - 3, mm * 6), b = polar(dr - 8, mm * 6); o += '<line x1="' + f1(a[0]) + '" y1="' + f1(a[1]) + '" x2="' + f1(b[0]) + '" y2="' + f1(b[1]) + '" stroke="' + ink + '" stroke-opacity="0.55" stroke-width="1"/>'; }
-    // Indexe
-    var len = dr * 0.17;
+    // Indizes: rund, rechteckig oder römische Ziffern
+    var len = dr * 0.17, ROM = ['XII', 'I', 'II', 'III', 'IIII', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
     for (var h = 0; h < 12; h++) {
       if (h === 3) continue;
-      var ang = h * 30, w = h === 0 ? 4.5 : 3.2;
-      if (cfg.model === 'wsport' && h % 3 !== 0) { var c = polar(dr - 18, ang); o += '<circle cx="' + f1(c[0]) + '" cy="' + f1(c[1]) + '" r="6.5" fill="#eef3ea" stroke="#9aa6b0" stroke-width="1.4"/>'; continue; }
-      var g = '<rect x="' + f1(CX - w) + '" y="' + f1(CY - dr + 10) + '" width="' + (w * 2) + '" height="' + f1(len) + '" rx="1" fill="' + idx + '" stroke="rgba(0,0,0,0.35)" stroke-width="0.6" transform="rotate(' + ang + ' ' + CX + ' ' + CY + ')"/>';
-      if (h === 0) g = '<rect x="' + f1(CX - 9) + '" y="' + f1(CY - dr + 10) + '" width="7" height="' + f1(len) + '" rx="1" fill="' + idx + '" stroke="rgba(0,0,0,0.35)" stroke-width="0.6"/><rect x="' + f1(CX + 2) + '" y="' + f1(CY - dr + 10) + '" width="7" height="' + f1(len) + '" rx="1" fill="' + idx + '" stroke="rgba(0,0,0,0.35)" stroke-width="0.6"/>';
+      var ang = h * 30, w = h === 0 ? 4.5 : 3.2, g;
+      if (cfg.idx === 'roemisch') {
+        var rp = polar(dr - 24, ang), rs = h === 0 ? dr * 0.2 : dr * 0.16;
+        g = '<text x="' + f1(rp[0]) + '" y="' + f1(rp[1]) + '" text-anchor="middle" dominant-baseline="central" transform="rotate(' + ang + ' ' + f1(rp[0]) + ' ' + f1(rp[1]) + ')" font-family="\'Cormorant Garamond\',Georgia,serif" font-weight="600" font-size="' + f1(rs) + '" fill="' + idx + '" stroke="rgba(0,0,0,0.25)" stroke-width="0.4">' + ROM[h] + '</text>';
+      } else if (cfg.idx === 'rund') {
+        if (h === 0) { var t0 = polar(dr - 12, 0), t1 = polar(dr - 32, -7), t2 = polar(dr - 32, 7); g = '<path d="M' + f1(t0[0]) + ' ' + f1(t0[1]) + ' L' + f1(t1[0]) + ' ' + f1(t1[1]) + ' L' + f1(t2[0]) + ' ' + f1(t2[1]) + 'Z" fill="#eef3ea" stroke="' + (cfg.hcol === 'gold' ? '#b08a45' : '#9aa6b0') + '" stroke-width="1.4"/>'; }
+        else { var c = polar(dr - 19, ang); g = '<circle cx="' + f1(c[0]) + '" cy="' + f1(c[1]) + '" r="' + (h % 3 === 0 ? 7.5 : 6.2) + '" fill="#eef3ea" stroke="' + (cfg.hcol === 'gold' ? '#b08a45' : '#9aa6b0') + '" stroke-width="1.4"/>'; }
+      } else {
+        g = '<rect x="' + f1(CX - w) + '" y="' + f1(CY - dr + 10) + '" width="' + (w * 2) + '" height="' + f1(len) + '" rx="1" fill="' + idx + '" stroke="rgba(0,0,0,0.35)" stroke-width="0.6" transform="rotate(' + ang + ' ' + CX + ' ' + CY + ')"/>';
+        if (h === 0) g = '<rect x="' + f1(CX - 9) + '" y="' + f1(CY - dr + 10) + '" width="7" height="' + f1(len) + '" rx="1" fill="' + idx + '" stroke="rgba(0,0,0,0.35)" stroke-width="0.6"/><rect x="' + f1(CX + 2) + '" y="' + f1(CY - dr + 10) + '" width="7" height="' + f1(len) + '" rx="1" fill="' + idx + '" stroke="rgba(0,0,0,0.35)" stroke-width="0.6"/>';
+      }
       o += g;
     }
     // Datum bei 3
@@ -285,16 +330,24 @@
     // Zifferblatt-Text auf Bogen über der Sechs
     var tr = dr * 0.52;
     o += '<path id="dt-arc" d="M' + f1(CX - tr) + ' ' + CY + ' A' + f1(tr) + ' ' + f1(tr) + ' 0 0 0 ' + f1(CX + tr) + ' ' + CY + '" fill="none"/>';
-    var up = cfg.dialText.toLocaleUpperCase('de-CH');
+    var up = SHOW_PERSONALISATION ? cfg.dialText.toLocaleUpperCase('de-CH') : '';
     if (up) o += '<text font-family="\'Source Sans 3\',sans-serif" font-weight="600" letter-spacing="1.5" font-size="' + f1(Math.max(8, Math.min(13, (tr * 2.2) / Math.max(1, up.length) / 0.7))) + '" fill="' + ink + '"><textPath href="#dt-arc" startOffset="50%" text-anchor="middle">' + esc(up) + '</textPath></text>';
     // Signet
     o += '<text x="' + CX + '" y="' + f1(CY - dr * 0.42) + '" text-anchor="middle" font-family="\'Cormorant Garamond\',Georgia,serif" font-weight="600" font-size="' + f1(dr * 0.2) + '" fill="' + ink + '" opacity="0.9">W</text>';
     o += '<text x="' + CX + '" y="' + f1(CY - dr * 0.28) + '" text-anchor="middle" font-family="\'Source Sans 3\',sans-serif" font-weight="600" letter-spacing="2" font-size="' + f1(dr * 0.06) + '" fill="' + ink + '" opacity="0.75">AUTOMATIC</text>';
-    // Zeiger 10:09
-    var hc = light ? '#2b3540' : '#f1f4f6', hs = 'rgba(0,0,0,0.45)';
-    function hand(ang, L, W, tail) { return '<path d="M' + (CX - W) + ' ' + (CY + tail) + ' L' + (CX - W * 0.8) + ' ' + (CY - L + 8) + ' L' + CX + ' ' + (CY - L) + ' L' + (CX + W * 0.8) + ' ' + (CY - L + 8) + ' L' + (CX + W) + ' ' + (CY + tail) + 'Z" fill="' + hc + '" stroke="' + hs + '" stroke-width="0.7" transform="rotate(' + ang + ' ' + CX + ' ' + CY + ')"/><path d="M' + CX + ' ' + (CY - 14) + 'V' + (CY - L + 12) + '" stroke="' + (light ? '#6c7a88' : '#c9d3dc') + '" stroke-width="' + (W * 0.7) + '" transform="rotate(' + ang + ' ' + CX + ' ' + CY + ')" opacity="0.6"/>'; }
+    // Zeiger 10:09 – Farbe (Silber, Gold, Schwarz) und Form (Stab, Dauphine, Schwert)
+    var HC = byId(HCOL, cfg.hcol), hc = HC.c, hs = cfg.hcol === 'schwarz' ? 'rgba(230,234,238,0.75)' : 'rgba(0,0,0,0.45)';
+    function hand(ang, L, W, tail) {
+      var p;
+      if (cfg.hshape === 'stab') p = 'M' + (CX - W * 0.7) + ' ' + (CY + tail) + ' L' + (CX - W * 0.7) + ' ' + (CY - L + 3) + ' Q' + CX + ' ' + (CY - L - 2) + ' ' + (CX + W * 0.7) + ' ' + (CY - L + 3) + ' L' + (CX + W * 0.7) + ' ' + (CY + tail) + 'Z';
+      else if (cfg.hshape === 'schwert') p = 'M' + (CX - W * 0.45) + ' ' + (CY + tail) + ' L' + (CX - W * 1.05) + ' ' + (CY - L * 0.72) + ' L' + CX + ' ' + (CY - L) + ' L' + (CX + W * 1.05) + ' ' + (CY - L * 0.72) + ' L' + (CX + W * 0.45) + ' ' + (CY + tail) + 'Z';
+      else p = 'M' + (CX - W) + ' ' + (CY + tail) + ' L' + (CX - W * 0.8) + ' ' + (CY - L + 8) + ' L' + CX + ' ' + (CY - L) + ' L' + (CX + W * 0.8) + ' ' + (CY - L + 8) + ' L' + (CX + W) + ' ' + (CY + tail) + 'Z';
+      var lume = cfg.hshape === 'dauphine' ? '' : '<path d="M' + CX + ' ' + (CY - 16) + 'V' + (CY - L * (cfg.hshape === 'schwert' ? 0.74 : 0.95)) + '" stroke="#eef3ea" stroke-width="' + f1(W * 0.7) + '" stroke-linecap="round" transform="rotate(' + ang + ' ' + CX + ' ' + CY + ')" opacity="0.85"/>';
+      return '<path d="' + p + '" fill="' + hc + '" stroke="' + hs + '" stroke-width="0.7" transform="rotate(' + ang + ' ' + CX + ' ' + CY + ')"/>' + lume +
+        (cfg.hshape === 'dauphine' ? '<path d="M' + CX + ' ' + (CY - 14) + 'V' + (CY - L + 12) + '" stroke="' + HC.s + '" stroke-width="' + f1(W * 0.5) + '" transform="rotate(' + ang + ' ' + CX + ' ' + CY + ')" opacity="0.55"/>' : '');
+    }
     o += hand(304.5, dr * 0.56, 5, 12) + hand(54, dr * 0.84, 3.8, 14);
-    o += '<g class="w-sec"><line x1="' + CX + '" y1="' + (CY + 24) + '" x2="' + CX + '" y2="' + f1(CY - dr + 8) + '" stroke="' + (cfg.model === 'wsport' ? '#c8102e' : hc) + '" stroke-width="1.4"/></g>';
+    o += '<g class="w-sec"><line x1="' + CX + '" y1="' + (CY + 24) + '" x2="' + CX + '" y2="' + f1(CY - dr + 8) + '" stroke="' + (cfg.model === 'wsport' ? '#c8102e' : (cfg.hcol === 'schwarz' && !light ? '#e6eaee' : hc)) + '" stroke-width="1.4"/></g>';
     o += '<circle cx="' + CX + '" cy="' + CY + '" r="5" fill="url(#g-steel)" stroke="rgba(0,0,0,0.4)" stroke-width="0.6"/>';
     // Glas
     o += '<ellipse cx="' + (CX - 40) + '" cy="' + (CY - 60) + '" rx="' + f1(dr * 0.95) + '" ry="' + f1(dr * 0.5) + '" fill="url(#g-glass)" transform="rotate(-28 ' + (CX - 40) + ' ' + (CY - 60) + ')" clip-path="url(#c-dial)"/>';
@@ -302,10 +355,11 @@
     return o;
   }
   function defs() {
-    var dl = dial(), ti = cfg.model === 'classico', cer = cfg.bezel === 'keramik';
+    var dl = dial(), ti = isPvd() ? 'pvd' : cfg.model === 'classico', cer = cfg.bezel === 'keramik';
     var rc = cfg.rotor === 'farbig' ? byId(RCOL, cfg.rcol).c : '#c3cbd2';
     return '<defs>' + metalDefs('g-case', ti) +
-      '<linearGradient id="g-case2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + (ti ? '#8d8a85' : '#7d8995') + '"/><stop offset="0.35" stop-color="' + (ti ? '#e0ddd7' : '#f7f9fa') + '"/><stop offset="1" stop-color="' + (ti ? '#9b978f' : '#b9c3cc') + '"/></linearGradient>' +
+      (ti === 'pvd' ? '<linearGradient id="g-case2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e0f11"/><stop offset="0.35" stop-color="#4a4f56"/><stop offset="1" stop-color="#1c1f23"/></linearGradient>' :
+      '<linearGradient id="g-case2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + (ti ? '#8d8a85' : '#7d8995') + '"/><stop offset="0.35" stop-color="' + (ti ? '#e0ddd7' : '#f7f9fa') + '"/><stop offset="1" stop-color="' + (ti ? '#9b978f' : '#b9c3cc') + '"/></linearGradient>') +
       metalDefs('g-steel', false) + '<linearGradient id="g-steel2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9aa6b0"/><stop offset="0.5" stop-color="#f4f7f9"/><stop offset="1" stop-color="#9aa6b0"/></linearGradient>' +
       '<linearGradient id="g-bezel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + (cer ? '#3d4550' : '#2f3945') + '"/><stop offset="0.5" stop-color="' + (cer ? '#0b0d10' : '#1b222b') + '"/><stop offset="1" stop-color="' + (cer ? '#2a3038' : '#27303b') + '"/></linearGradient>' +
       '<radialGradient id="g-dial" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="' + shade(dl.c, 0.28) + '"/><stop offset="0.6" stop-color="' + dl.c + '"/><stop offset="1" stop-color="' + shade(dl.c, -0.4) + '"/></radialGradient>' +
@@ -325,7 +379,7 @@
     var r = size().r, o = '', glas = cfg.back === 'glas', ir = glas ? Math.round(r * 0.66) : 0;
     o += '<circle cx="' + CX + '" cy="' + CY + '" r="' + (r - 8) + '" fill="url(#g-case2)" stroke="rgba(0,0,0,0.3)" stroke-width="1"/>';
     for (var k = 0; k < 6; k++) { var a = polar(r - 13, k * 60 + 30); o += '<rect x="' + f1(a[0] - 6) + '" y="' + f1(a[1] - 3) + '" width="12" height="6" rx="1" fill="rgba(0,0,0,0.28)" transform="rotate(' + (k * 60 + 30) + ' ' + f1(a[0]) + ' ' + f1(a[1]) + ')"/>'; }
-    var eng = cfg.engraving.trim();
+    var eng = SHOW_PERSONALISATION ? cfg.engraving.trim() : '';
     if (glas) {
       o += '<circle cx="' + CX + '" cy="' + CY + '" r="' + (ir + 3) + '" fill="#2a3138" stroke="rgba(255,255,255,0.4)" stroke-width="1.2"/>';
       o += '<circle cx="' + CX + '" cy="' + CY + '" r="' + ir + '" fill="url(#g-mvt)"/>';
@@ -343,19 +397,19 @@
       var gr = (r - 8 + ir + 3) / 2;
       o += '<path id="eng-arc" d="M' + f1(CX - gr) + ' ' + CY + ' A' + f1(gr) + ' ' + f1(gr) + ' 0 0 1 ' + f1(CX + gr) + ' ' + CY + '" fill="none"/>';
       o += '<path id="eng-arc2" d="M' + f1(CX - gr) + ' ' + CY + ' A' + f1(gr) + ' ' + f1(gr) + ' 0 0 0 ' + f1(CX + gr) + ' ' + CY + '" fill="none"/>';
-      var meta = (cfg.model === 'wsport' ? 'STAHL' : 'TITAN') + ' · SAPHIRGLAS · NH35 AUTOMATIC';
+      var meta = M().back.toLocaleUpperCase('de-CH') + ' · SAPHIRGLAS · NH35 AUTOMATIC';
       o += '<text font-family="\'Source Sans 3\',sans-serif" font-weight="600" font-size="9.5" letter-spacing="1.6" fill="#3b444d" opacity="0.8" dominant-baseline="central"><textPath href="#eng-arc2" startOffset="50%" text-anchor="middle">' + meta + '</textPath></text>';
-      o += '<text font-family="\'Source Sans 3\',sans-serif" font-weight="600" font-size="' + f1(Math.max(9, Math.min(14, (gr * 2.6) / Math.max(1, eng.length) / 0.62))) + '" letter-spacing="1.2" fill="' + (eng ? '#29323a' : 'rgba(41,50,58,0.45)') + '" dominant-baseline="central"><textPath href="#eng-arc" startOffset="50%" text-anchor="middle">' + esc(eng ? eng.toLocaleUpperCase('de-CH') : 'EURE GRAVUR') + '</textPath></text>';
+      o += '<text font-family="\'Source Sans 3\',sans-serif" font-weight="600" font-size="' + f1(Math.max(9, Math.min(14, (gr * 2.6) / Math.max(1, eng.length) / 0.62))) + '" letter-spacing="1.2" fill="' + (eng ? '#29323a' : 'rgba(41,50,58,0.45)') + '" dominant-baseline="central"><textPath href="#eng-arc" startOffset="50%" text-anchor="middle">' + esc(eng ? eng.toLocaleUpperCase('de-CH') : (SHOW_PERSONALISATION ? 'DEINE GRAVUR' : '')) + '</textPath></text>';
     } else {
       for (var c = 1; c < 5; c++) o += '<circle cx="' + CX + '" cy="' + CY + '" r="' + f1((r - 8) * (0.4 + c * 0.13)) + '" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="0.8"/>';
-      var lines = wrapEngraving(cfg.engraving), longest = Math.max.apply(null, [1].concat(lines.map(function (l) { return l.length; })));
+      var lines = wrapEngraving(SHOW_PERSONALISATION ? cfg.engraving : ''), longest = Math.max.apply(null, [1].concat(lines.map(function (l) { return l.length; })));
       var fs = Math.max(10, Math.min(20, 150 / (longest * 0.6))), lh = fs * 1.4, y0 = CY - (lines.length - 1) * lh / 2 + fs * 0.35;
-      if (!lines.length) o += '<text x="' + CX + '" y="' + (CY + 5) + '" text-anchor="middle" font-family="\'Source Sans 3\',sans-serif" font-weight="500" font-size="15" letter-spacing="1" fill="#29323a" opacity="0.45">Eure Gravur</text>';
+      if (!lines.length && SHOW_PERSONALISATION) o += '<text x="' + CX + '" y="' + (CY + 5) + '" text-anchor="middle" font-family="\'Source Sans 3\',sans-serif" font-weight="500" font-size="15" letter-spacing="1" fill="#29323a" opacity="0.45">Deine Gravur</text>';
       lines.forEach(function (t, i) {
         var base = ' text-anchor="middle" font-family="\'Source Sans 3\',sans-serif" font-weight="500" font-size="' + f1(fs) + '" letter-spacing="1"';
         o += '<text x="' + (CX + 0.7) + '" y="' + f1(y0 + i * lh + 0.8) + '"' + base + ' fill="rgba(255,255,255,0.75)">' + esc(t) + '</text><text x="' + CX + '" y="' + f1(y0 + i * lh) + '"' + base + ' fill="#29323a">' + esc(t) + '</text>';
       });
-      o += '<text x="' + CX + '" y="' + f1(CY + r * 0.62) + '" text-anchor="middle" font-family="\'Source Sans 3\',sans-serif" font-weight="600" font-size="9.5" letter-spacing="1.6" fill="#3b444d" opacity="0.75">' + (cfg.model === 'wsport' ? 'STAHL' : 'TITAN') + ' · NH35 AUTOMATIC</text>';
+      o += '<text x="' + CX + '" y="' + f1(CY + r * 0.62) + '" text-anchor="middle" font-family="\'Source Sans 3\',sans-serif" font-weight="600" font-size="9.5" letter-spacing="1.6" fill="#3b444d" opacity="0.75">' + M().back.toLocaleUpperCase('de-CH') + ' · NH35 AUTOMATIC</text>';
     }
     return o;
   }
@@ -392,9 +446,9 @@
     setIf('offerBack', engFocused && front);
     setT('modelName', M().label);
     setT('price', chf(price()));
-    setT('priceDetail', cfg.rotor === 'farbig' ? 'Grundpreis CHF 395.– und farbiger Rotor +CHF 35.–' : 'Grundpreis CHF 395.–, Standard-Rotor');
-    watchImg.setAttribute('aria-label', 'Skizze der Uhr, Ansicht ' + (front ? 'Zifferblatt' : 'Gehäuseboden') + ': ' + cfgSentence() + '. Zifferblatt-Text: ' + (cfg.dialText.trim() || 'kein Text') + '. Gravur: ' + (cfg.engraving.trim() || 'keine Gravur') + '. Richtpreis ' + chf(price()) + '.');
-    setT('cfgLine', [M().label, size().label, dial().label, STRAPS[cfg.strap].label, cfg.back === 'glas' ? 'Glasboden' : 'Boden geschlossen', cfg.rotor === 'farbig' ? 'Rotor ' + byId(RCOL, cfg.rcol).label : 'Rotor Standard'].join(' · '));
+    setT('priceDetail', cfg.rotor === 'farbig' ? 'Grundpreis CHF ' + BASE + '.– und farbiger Rotor +CHF ' + ROTOR_ADD + '.–' : 'Grundpreis CHF ' + BASE + '.–, Standard-Rotor');
+    watchImg.setAttribute('aria-label', 'Skizze der Uhr, Ansicht ' + (front ? 'Zifferblatt' : 'Gehäuseboden') + ': ' + cfgSentence() + (SHOW_PERSONALISATION ? '. Zifferblatt-Text: ' + (cfg.dialText.trim() || 'kein Text') + '. Gravur: ' + (cfg.engraving.trim() || 'keine Gravur') : '') + '. Richtpreis ' + chf(price()) + '.');
+    setT('cfgLine', [M().label, (isPvd() ? 'PVD ' : '') + size().label, dial().label + ' ' + byId(FINISH, cfg.finish).label, byId(IDX, cfg.idx).label, 'Zeiger ' + handsLabel(), strapLabel(), cfg.back === 'glas' ? 'Glasboden' : 'Boden geschlossen', cfg.rotor === 'farbig' ? 'Rotor ' + byId(RCOL, cfg.rcol).label : 'Rotor Standard'].join(' · '));
   }
   var lastPrice = null;
   function setCfg(patch) {
@@ -448,7 +502,7 @@
   }
 
   // Zustand der Sitzung wiederherstellen, Modell aus ?modell= vorwählen
-  try { var saved = JSON.parse(sessionStorage.getItem('aw-cfg-state') || 'null'); if (saved && MODELS[saved.model]) { cfg = assign(cfg, saved); cfg.view = 'front'; dialInput.value = cfg.dialText || ''; engInput.value = cfg.engraving || ''; } } catch (e) {}
+  try { var saved = JSON.parse(sessionStorage.getItem('aw-cfg-state') || 'null'); if (saved && MODELS[saved.model]) { cfg = assign(cfg, saved); cfg = assign(cfg, modelPatch(cfg.model)); cfg.view = 'front'; dialInput.value = cfg.dialText || ''; engInput.value = cfg.engraving || ''; } } catch (e) {}
   var qm = new URLSearchParams(location.search).get('modell');
   if (qm && MODELS[qm]) cfg = assign(cfg, modelPatch(qm));
   function persist() { try { sessionStorage.setItem('aw-cfg-state', JSON.stringify(cfg)); } catch (e) {} }
@@ -456,7 +510,7 @@
   // Übergabe an kontakt.html
   d.getElementById('adopt').addEventListener('click', function () {
     persist();
-    var data = { rows: cfgRows(), mini: { strap: STRAPS[cfg.strap].c, kase: cfg.model === 'classico' ? '#a9a6a0' : '#c5ced6', bezel: cfg.model === 'wsport' ? (cfg.bezel === 'keramik' ? '#0e1013' : '#26303b') : '#b9b6b0', dial: dial().c, light: !!dial().light } };
+    var data = { rows: cfgRows(), mini: { strap: STRAPS[cfg.strap].c, kase: isPvd() ? '#2b2f34' : cfg.model === 'classico' ? '#a9a6a0' : '#c5ced6', bezel: cfg.model === 'wsport' ? (cfg.bezel === 'keramik' ? '#0e1013' : '#26303b') : '#b9b6b0', dial: dial().c, light: !!dial().light, hands: byId(HCOL, cfg.hcol).c } };
     try { sessionStorage.setItem('aw-cfg', JSON.stringify(data)); } catch (e) {}
     showNotice('Konfiguration übernommen');
     location.href = 'kontakt.html?konfig=1#anfrage';
@@ -489,7 +543,7 @@
       if (!/^\d+$/.test(n) || +n < 1 || +n > 9999) e.stueck = 'Bitte eine ganze Zahl zwischen 1 und 9999 eingeben.';
     }
     if (step === 3) {
-      if (!F.name.value.trim()) e.name = 'Bitte euren Namen angeben.';
+      if (!F.name.value.trim()) e.name = 'Bitte deinen Namen angeben.';
       if (!F.email.value.trim()) e.email = 'Bitte eine E-Mail-Adresse angeben.';
       else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(F.email.value.trim())) e.email = 'Bitte eine gültige E-Mail-Adresse angeben, z. B. name@beispiel.ch.';
     }
@@ -498,7 +552,7 @@
   function dash(v) { return (v && String(v).trim()) ? v : 'keine Angabe'; }
   function reviewData() {
     return [
-      { title: 'Euer Anlass', step: 1, rows: [{ k: 'Anlass', v: dash(F.anlass.value) }, { k: 'Kundentyp', v: dash(F.kundentyp.value) }, { k: 'Stückzahl', v: dash(F.stueck.value) }, { k: 'Wunschtermin', v: dash(F.termin.value) }] },
+      { title: 'Dein Anlass', step: 1, rows: [{ k: 'Anlass', v: dash(F.anlass.value) }, { k: 'Kundentyp', v: dash(F.kundentyp.value) }, { k: 'Stückzahl', v: dash(F.stueck.value) }, { k: 'Wunschtermin', v: dash(F.termin.value) }] },
       { title: 'Gestaltung & Wünsche', step: 2, rows: (adopted ? cfgRows() : [{ k: 'Konfiguration', v: 'Keine Konfiguration übernommen' }]).concat([
         { k: 'Logo-Datei', v: st.file ? st.file.name + ' (nicht übertragen)' : 'Keine Datei gewählt' }, { k: 'Nachricht', v: dash(F.nachricht.value) }]) },
       { title: 'Kontakt', step: 3, rows: [{ k: 'Name', v: dash(F.name.value) }, { k: 'E-Mail', v: dash(F.email.value) }, { k: 'Telefon', v: dash(F.tel.value) }] }
@@ -534,7 +588,7 @@
     d.getElementById('mini-case').setAttribute('fill', mi.kase || '#c5ced6');
     d.getElementById('mini-bezel').setAttribute('stroke', mi.bezel || '#b9b6b0');
     d.getElementById('mini-dial').setAttribute('fill', mi.dial || '#2e5a88');
-    $$('.mini-hand').forEach(function (l) { l.setAttribute('stroke', mi.light ? '#1c1e22' : '#f3f0e8'); });
+    $$('.mini-hand').forEach(function (l) { l.setAttribute('stroke', mi.hands || (mi.light ? '#1c1e22' : '#f3f0e8')); });
     var dl = d.getElementById('cfg-rows');
     while (dl.firstChild) dl.removeChild(dl.firstChild);
     cfgRows().forEach(function (w) {

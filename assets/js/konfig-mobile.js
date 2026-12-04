@@ -6,7 +6,10 @@
   var mq = matchMedia('(max-width: 767px)');
   var preview = cfg.children[0], options = cfg.children[1];
   preview.classList.add('km-preview'); options.classList.add('km-options');
-  var names = ['Modell', 'Gehäuse', 'Zifferblatt', 'Armband', 'Boden & Rotor', 'Gravur'], N = names.length;
+  // Schritte; «Gravur» nur, wenn die Personalisierung im Konfigurator eingeschaltet ist (SHOW_PERSONALISATION in app.js)
+  var names = ['Modell', 'Gehäuse', 'Zifferblatt', 'Zeiger', 'Armband', 'Boden & Rotor'];
+  if (window.AW_SHOW_PERSONALISATION) names.push('Gravur');
+  var N = names.length, BACK_STEP = 5;
   var panels = Array.from(options.querySelectorAll('[data-km-step]'));
   panels.forEach(function (p) { p.classList.add('km-panel'); });
   var actions = options.querySelector('.km-actions-wrap');
@@ -31,7 +34,7 @@
     meta.textContent = '0' + (i + 1) + ' / 0' + N + ' · ' + names[i];
     next.textContent = 'Weiter: ' + names[Math.min(i + 1, N - 1)] + ' →';
     if (mq.matches) {
-      if (i === 4) document.getElementById('view-back').click(); else if (i !== 5) document.getElementById('view-front').click();
+      if (i === BACK_STEP) document.getElementById('view-back').click(); else if (i < BACK_STEP) document.getElementById('view-front').click();
       var b = buttons[i]; tabs.scrollTo({ left: Math.max(0, b.offsetLeft - tabs.offsetLeft - 14), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }
   }
