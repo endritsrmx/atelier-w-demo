@@ -1,0 +1,18 @@
+# nur lokal: internes Briefing und Original-Fotos
+privat/
+
+# Zwischenstände der Video-Skripte (lassen sich neu erzeugen)
+__pycache__/
+*.part.mp4
+projekt/videos/*/models/
+projekt/videos/*/up/
+projekt/videos/*/cut/
+projekt/videos/*/cut2/
+projekt/videos/*/out/
+projekt/videos/*/in2/
+projekt/videos/hero-loop-quelle/assets/
+projekt/videos/hero-loop-quelle/pack/
+projekt/videos/promo-quelle/assets/*.npy
+projekt/videos/promo-quelle/assets/p2-*
+
+.DS_Store

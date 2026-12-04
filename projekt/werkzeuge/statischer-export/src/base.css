@@ -1,0 +1,95 @@
+/* Atelier W – Stylesheet
+   Die meisten Gestaltungswerte stehen direkt im HTML (wie im Design-Projekt). Hier: Schriften, Grundlagen,
+   Zustände (Menü, Konfigurator, Formular, FAQ), Fotos, Intro sowie automatisch erzeugte Hover-Regeln (unten). */
+
+/* ── Schriften (lokal, SIL Open Font License – siehe assets/fonts/OFL-*.txt) ── */
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url("../fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url("../fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500;font-display:swap;src:url("../fonts/cormorant-garamond-latin-500-italic.woff2") format("woff2")}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/source-sans-3-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:500;font-display:swap;src:url("../fonts/source-sans-3-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:600;font-display:swap;src:url("../fonts/source-sans-3-latin-600-normal.woff2") format("woff2")}
+
+/* ── Grundlagen ── */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;scrollbar-gutter:stable}
+body{margin:0;background:#f3f0e8;color:#1c1e22;font-family:"Source Sans 3","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+a{color:#1f3a5f;text-underline-offset:3px}
+@media (hover: hover) and (pointer: fine){a:hover{color:#2e5a88}}
+::selection{background:#c5d4e4;color:#101820}
+:focus-visible{outline:2px solid #1f3a5f;outline-offset:3px}
+[data-dark] :focus-visible{outline-color:#f3f0e8}
+button,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:1ms!important;transition-delay:0ms!important;animation:none!important}
+}
+
+/* ── Header und Menü ── */
+.nav-wide{display:none}
+.nav-narrow{display:flex}
+@media (min-width: 1120px){
+  .nav-wide{display:flex}
+  .nav-narrow{display:none}
+  #aw-menu{display:none!important}
+}
+.nav-line{transform:scaleX(0)}
+[aria-current="true"] > .nav-line{transform:scaleX(1)}
+
+/* ── Fotos: leicht gerundet, Hover-Zoom innerhalb der Rundung ── */
+.ph-frame{border-radius:9px;-webkit-clip-path:inset(0 round 9px);clip-path:inset(0 round 9px);isolation:isolate}
+@media (min-width: 768px){.ph-frame{border-radius:12px;-webkit-clip-path:inset(0 round 12px);clip-path:inset(0 round 12px)}}
+.ph-frame > img{transform:scale(1);transition:transform 900ms cubic-bezier(0.22,1,0.36,1)}
+@media (hover: hover) and (pointer: fine){.ph-frame:hover > img{transform:scale(1.035)}}
+
+/* ── Ablauf: Linien zeichnen sich beim Sichtbarwerden ── */
+.pline{transform:scaleX(0)}
+.is-on .pline{transform:scaleX(1)}
+
+/* ── Konfigurator ── */
+.watch-box{width:min(100%,420px,calc(58vh * 0.7));width:min(100%,420px,calc(58svh * 0.7))}
+@media (min-width: 900px){
+  .stage-inner{position:-webkit-sticky;position:sticky;top:var(--hd)}
+  .watch-box{width:min(100%,420px,max(240px,calc((100vh - 388px) * 0.7)));width:min(100%,420px,max(240px,calc((100svh - 388px) * 0.7)))}
+}
+.flip{transform:rotateY(0deg)}
+#cfg[data-view="back"] .flip{transform:rotateY(180deg)}
+.face-front{visibility:visible}
+.face-back{visibility:hidden}
+#cfg[data-view="back"] .face-front{visibility:hidden}
+#cfg[data-view="back"] .face-back{visibility:visible}
+.vbtn{background:transparent;color:#f3f0e8}
+.vbtn[aria-pressed="true"]{background:#f3f0e8;color:#14283f}
+#glow{opacity:0;transition:opacity 300ms}
+.opt{border-color:rgba(28,30,34,0.22);background:transparent}
+.opt.is-checked{border-color:#1c1e22;background:#ffffff}
+.opt-t{font-weight:400}
+.opt.is-checked .opt-t{font-weight:600}
+.opt-ck{display:none}
+.opt.is-checked .opt-ck{display:block}
+
+/* ── Anfrage ── */
+[aria-invalid="true"]{border-color:#a13a2a!important}
+.step-li{font-weight:400;color:#5c6570}
+.step-li[aria-current="step"]{font-weight:600;color:#1c1e22}
+@media (min-width: 1120px){.cfg-aside{position:-webkit-sticky;position:sticky;top:calc(var(--hd) + 24px)}}
+
+/* ── FAQ: Inhalt blendet weich ein (nur Transform/Opacity) ── */
+.js .faq-panel{display:none}
+.js .faq-panel.is-shown{display:block}
+.js .faq-inner{opacity:0;transform:translateY(-6px);transition:opacity 300ms cubic-bezier(0.22,1,0.36,1),transform 300ms cubic-bezier(0.22,1,0.36,1)}
+.js .faq-panel.is-open .faq-inner{opacity:1;transform:none}
+.faq-vert{transform:scaleY(1)}
+[aria-expanded="true"] .faq-vert{transform:scaleY(0)}
+
+/* ── Intro (Ablauf und Zeiten: assets/js/intro.js) ── */
+#aw-intro{display:none;position:fixed;inset:0;z-index:2147483000;color:#f3f0e8;overflow:hidden;align-items:center;justify-content:center;font-family:"Source Sans 3",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;touch-action:none}
+html[data-intro="full"] #aw-intro,html[data-intro="short"] #aw-intro{display:flex}
+/* Scrollen sperren; der reservierte Scrollbalken-Rand (scrollbar-gutter) bleibt dunkel → kein Sprung am Ende */
+html[data-intro="full"],html[data-intro="short"]{overflow:hidden;background:#101820}
+html[data-intro="full"] .brand img{opacity:0}
+.intro-bg{position:absolute;inset:0;background:radial-gradient(110% 85% at 50% 45%,#14283f 0%,#101820 72%)}
+#aw-intro-skip:focus-visible{outline:2px solid #f3f0e8;outline-offset:3px}
+@media (hover: hover) and (pointer: fine){#aw-intro-skip:hover{color:#f3f0e8!important;border-color:rgba(197,212,228,0.55)!important}}

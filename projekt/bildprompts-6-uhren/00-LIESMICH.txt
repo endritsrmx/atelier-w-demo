@@ -1,0 +1,22 @@
+Atelier W – sechs Uhrenmodelle: Referenzbilder und Prompts
+
+Pro Modell gibt es ein Referenzbild (aus deinem Bild ausgeschnitten, 3-fach vergrössert)
+und eine Textdatei mit zwei Prompts (Englisch):
+
+  A · Komplett-Prompt: Referenzbild anhängen, Prompt einfügen → Studiofoto auf weissem Ständer.
+  B · Nur Zifferblatt: Das Ergebnis aus A in einem Editor mit Maske/«Bereich bearbeiten» öffnen,
+      nur das Zifferblatt markieren, Prompt B einfügen. So bleibt das Gehäuse sicher unverändert.
+
+Tipps
+- Ein Bild pro Durchgang erzeugen, nicht alle sechs auf einmal.
+- Hast du die Originalfotos in höherer Auflösung, nimm die statt der Ausschnitte – die Vorlage ist recht klein.
+- «100 % identisches Gehäuse» und «neue 3/4-Ansicht auf einem Ständer» widersprechen sich etwas:
+  Jede neue Perspektive zeichnet das Gehäuse neu. Darum der Zwei-Schritt-Weg A → B.
+- Auf der Website als «Beispielbild» kennzeichnen.
+
+Vor der Veröffentlichung prüfen (keine Rechtsberatung)
+- Modelle 1 und 3 erinnern stark an bekannte, geschützte Gehäuseformen grosser Marken
+  (Kissengehäuse mit Kronenschutzbügel; achteckige Lünette mit Schrauben und integriertem Band).
+  Euer Briefing schliesst geschützte Designs aus – lieber eigene Gehäuseformen zeigen.
+- Modell 6: Das Schweizerkreuz auf einem Zifferblatt gilt als Herkunftsangabe und ist an die
+  Swissness-Regeln gebunden. Euer Briefing verzichtet bewusst auf «Swiss Made».

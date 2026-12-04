@@ -1,0 +1,147 @@
+Modell 1 – Monogramm «E.S.»
+Referenzbild: 1-monogramm-es-referenz.png
+
+=== A · Komplett-Prompt (Referenzbild anhängen) ===
+
+Use the attached reference photo as the exact reference for the watch. Keep the watch case 100% identical to the reference: same shape, proportions, bezel, crown and crown guard, lugs, case finish, hands and strap or bracelet. Do not redesign, restyle or simplify any part of the case. Only the dial design changes.
+
+Watch: polished stainless steel cushion-shaped case with the crown protection exactly as in the reference, black leather strap.
+
+New dial: Midnight black dial with a very fine grain. Keep the white Arabic numerals in the same positions, size and style as in the reference. Add an engraved monogram "E.S." in elegant silver script, placed between the center and the numeral 6 so that it touches neither the 6 nor the hands. If the reference has a date window, keep it unchanged.
+
+No real club logos, no brand names, no text other than what is described.
+
+Photography: professional studio product photography, shot on Sony A7C with a 90mm macro lens, f/8, ISO 100, tack-sharp focus across the whole watch. The watch is mounted on an elegant matte white acrylic C-shaped watch stand, slightly angled 3/4 front view. Pure seamless white background. Soft studio lighting with large softboxes from the left and right, a top strip light, gentle soft shadow beneath the stand, crisp natural highlights on the metal, no harsh glare on the crystal, realistic sapphire crystal reflections. High-end luxury watch catalog look, photorealistic, 4K, square 1:1 format.
+
+=== B · Nur Zifferblatt (Bild aus A öffnen, nur das Zifferblatt maskieren) ===
+
+Edit only the dial (the masked area). Keep everything outside the mask pixel-identical: case, bezel, crown, hands, strap, stand, background and lighting.
+
+New dial: Midnight black dial with a very fine grain. Keep the white Arabic numerals in the same positions, size and style as in the reference. Add an engraved monogram "E.S." in elegant silver script, placed between the center and the numeral 6 so that it touches neither the 6 nor the hands. If the reference has a date window, keep it unchanged.
+
+Match the existing lighting, perspective and sapphire crystal reflections. Photorealistic. No real club logos, no brand names, no text other than what is described.
+
+──────────────────────────────────────────────────────────────────────
+
+Modell 2 – Matterhorn mit Tourbillon
+Referenzbild: 2-matterhorn-tourbillon-referenz.png
+
+=== A · Komplett-Prompt (Referenzbild anhängen) ===
+
+Use the attached reference photo as the exact reference for the watch. Keep the watch case 100% identical to the reference: same shape, proportions, bezel, crown and crown guard, lugs, case finish, hands and strap or bracelet. Do not redesign, restyle or simplify any part of the case. Only the dial design changes.
+
+Watch: polished stainless steel cushion-shaped case with crown guard, central open tourbillon, black leather strap.
+
+New dial: Deep blue dial. A hand-engraved panorama of the Matterhorn and the surrounding Swiss Alps in silver relief, running as a ring around the central tourbillon opening. The tourbillon cage stays fully visible and unchanged. Keep the hour numerals and markers in the same positions as in the reference.
+
+No real club logos, no brand names, no text other than what is described.
+
+Photography: professional studio product photography, shot on Sony A7C with a 90mm macro lens, f/8, ISO 100, tack-sharp focus across the whole watch. The watch is mounted on an elegant matte white acrylic C-shaped watch stand, slightly angled 3/4 front view. Pure seamless white background. Soft studio lighting with large softboxes from the left and right, a top strip light, gentle soft shadow beneath the stand, crisp natural highlights on the metal, no harsh glare on the crystal, realistic sapphire crystal reflections. High-end luxury watch catalog look, photorealistic, 4K, square 1:1 format.
+
+=== B · Nur Zifferblatt (Bild aus A öffnen, nur das Zifferblatt maskieren) ===
+
+Edit only the dial (the masked area). Keep everything outside the mask pixel-identical: case, bezel, crown, hands, strap, stand, background and lighting.
+
+New dial: Deep blue dial. A hand-engraved panorama of the Matterhorn and the surrounding Swiss Alps in silver relief, running as a ring around the central tourbillon opening. The tourbillon cage stays fully visible and unchanged. Keep the hour numerals and markers in the same positions as in the reference.
+
+Match the existing lighting, perspective and sapphire crystal reflections. Photorealistic. No real club logos, no brand names, no text other than what is described.
+
+──────────────────────────────────────────────────────────────────────
+
+Modell 3 – Eishockey Blau/Weiss
+Referenzbild: 3-eishockey-blau-referenz.png
+
+=== A · Komplett-Prompt (Referenzbild anhängen) ===
+
+Use the attached reference photo as the exact reference for the watch. Keep the watch case 100% identical to the reference: same shape, proportions, bezel, crown and crown guard, lugs, case finish, hands and strap or bracelet. Do not redesign, restyle or simplify any part of the case. Only the dial design changes.
+
+Watch: blue octagonal case with integrated bracelet and screwed bezel.
+
+New dial: Blue and white ice hockey theme: frosted pale ice-blue dial with a realistic ice texture and a fine pattern of thin, curved skate scratches. Crisp white applied baton indices with a thin dark-blue edge so they stay legible. Keep the hands as in the reference.
+
+No real club logos, no brand names, no text other than what is described.
+
+Photography: professional studio product photography, shot on Sony A7C with a 90mm macro lens, f/8, ISO 100, tack-sharp focus across the whole watch. The watch is mounted on an elegant matte white acrylic C-shaped watch stand, slightly angled 3/4 front view. Pure seamless white background. Soft studio lighting with large softboxes from the left and right, a top strip light, gentle soft shadow beneath the stand, crisp natural highlights on the metal, no harsh glare on the crystal, realistic sapphire crystal reflections. High-end luxury watch catalog look, photorealistic, 4K, square 1:1 format.
+
+=== B · Nur Zifferblatt (Bild aus A öffnen, nur das Zifferblatt maskieren) ===
+
+Edit only the dial (the masked area). Keep everything outside the mask pixel-identical: case, bezel, crown, hands, strap, stand, background and lighting.
+
+New dial: Blue and white ice hockey theme: frosted pale ice-blue dial with a realistic ice texture and a fine pattern of thin, curved skate scratches. Crisp white applied baton indices with a thin dark-blue edge so they stay legible. Keep the hands as in the reference.
+
+Match the existing lighting, perspective and sapphire crystal reflections. Photorealistic. No real club logos, no brand names, no text other than what is described.
+
+──────────────────────────────────────────────────────────────────────
+
+Modell 4 – Eishockey Rot/Weiss
+Referenzbild: 4-eishockey-rot-referenz.png
+
+=== A · Komplett-Prompt (Referenzbild anhängen) ===
+
+Use the attached reference photo as the exact reference for the watch. Keep the watch case 100% identical to the reference: same shape, proportions, bezel, crown and crown guard, lugs, case finish, hands and strap or bracelet. Do not redesign, restyle or simplify any part of the case. Only the dial design changes.
+
+Watch: black round case, black strap.
+
+New dial: Red and white ice hockey theme in Swiss alpine hockey colors: textured red sunburst dial, white Arabic numerals, and a subtle tone-on-tone engraving of two crossed hockey sticks and a puck in the lower half of the dial. Keep the hands as in the reference.
+
+No real club logos, no brand names, no text other than what is described.
+
+Photography: professional studio product photography, shot on Sony A7C with a 90mm macro lens, f/8, ISO 100, tack-sharp focus across the whole watch. The watch is mounted on an elegant matte white acrylic C-shaped watch stand, slightly angled 3/4 front view. Pure seamless white background. Soft studio lighting with large softboxes from the left and right, a top strip light, gentle soft shadow beneath the stand, crisp natural highlights on the metal, no harsh glare on the crystal, realistic sapphire crystal reflections. High-end luxury watch catalog look, photorealistic, 4K, square 1:1 format.
+
+=== B · Nur Zifferblatt (Bild aus A öffnen, nur das Zifferblatt maskieren) ===
+
+Edit only the dial (the masked area). Keep everything outside the mask pixel-identical: case, bezel, crown, hands, strap, stand, background and lighting.
+
+New dial: Red and white ice hockey theme in Swiss alpine hockey colors: textured red sunburst dial, white Arabic numerals, and a subtle tone-on-tone engraving of two crossed hockey sticks and a puck in the lower half of the dial. Keep the hands as in the reference.
+
+Match the existing lighting, perspective and sapphire crystal reflections. Photorealistic. No real club logos, no brand names, no text other than what is described.
+
+──────────────────────────────────────────────────────────────────────
+
+Modell 5 – Eishockey Gelb/Schwarz (Chronograph)
+Referenzbild: 5-eishockey-gelb-chrono-referenz.png
+
+=== A · Komplett-Prompt (Referenzbild anhängen) ===
+
+Use the attached reference photo as the exact reference for the watch. Keep the watch case 100% identical to the reference: same shape, proportions, bezel, crown and crown guard, lugs, case finish, hands and strap or bracelet. Do not redesign, restyle or simplify any part of the case. Only the dial design changes.
+
+Watch: black chronograph case with pushers, black strap with orange accent.
+
+New dial: Yellow and black ice hockey theme: yellow guilloché dial, black outer chapter ring, black subdials in exactly the same positions and sizes as in the reference, numerals in black on the yellow area. A small embossed generic hockey helmet motif (no logo, no stickers, no lettering) in the upper half of the dial between the center and 12. Keep the hands as in the reference.
+
+No real club logos, no brand names, no text other than what is described.
+
+Photography: professional studio product photography, shot on Sony A7C with a 90mm macro lens, f/8, ISO 100, tack-sharp focus across the whole watch. The watch is mounted on an elegant matte white acrylic C-shaped watch stand, slightly angled 3/4 front view. Pure seamless white background. Soft studio lighting with large softboxes from the left and right, a top strip light, gentle soft shadow beneath the stand, crisp natural highlights on the metal, no harsh glare on the crystal, realistic sapphire crystal reflections. High-end luxury watch catalog look, photorealistic, 4K, square 1:1 format.
+
+=== B · Nur Zifferblatt (Bild aus A öffnen, nur das Zifferblatt maskieren) ===
+
+Edit only the dial (the masked area). Keep everything outside the mask pixel-identical: case, bezel, crown, hands, strap, stand, background and lighting.
+
+New dial: Yellow and black ice hockey theme: yellow guilloché dial, black outer chapter ring, black subdials in exactly the same positions and sizes as in the reference, numerals in black on the yellow area. A small embossed generic hockey helmet motif (no logo, no stickers, no lettering) in the upper half of the dial between the center and 12. Keep the hands as in the reference.
+
+Match the existing lighting, perspective and sapphire crystal reflections. Photorealistic. No real club logos, no brand names, no text other than what is described.
+
+──────────────────────────────────────────────────────────────────────
+
+Modell 6 – Schweizer Flagge
+Referenzbild: 6-schweizerkreuz-referenz.png
+
+=== A · Komplett-Prompt (Referenzbild anhängen) ===
+
+Use the attached reference photo as the exact reference for the watch. Keep the watch case 100% identical to the reference: same shape, proportions, bezel, crown and crown guard, lugs, case finish, hands and strap or bracelet. Do not redesign, restyle or simplify any part of the case. Only the dial design changes.
+
+Watch: dark gunmetal round case with integrated metal bracelet.
+
+New dial: Swiss flag theme: deep red glossy enamel dial with a polished white Swiss cross at the center (correct proportions: four equal arms, each arm one sixth longer than it is wide). Keep the hour markers in the same positions as in the reference, in white. Keep the hands as in the reference.
+
+No real club logos, no brand names, no text other than what is described.
+
+Photography: professional studio product photography, shot on Sony A7C with a 90mm macro lens, f/8, ISO 100, tack-sharp focus across the whole watch. The watch is mounted on an elegant matte white acrylic C-shaped watch stand, slightly angled 3/4 front view. Pure seamless white background. Soft studio lighting with large softboxes from the left and right, a top strip light, gentle soft shadow beneath the stand, crisp natural highlights on the metal, no harsh glare on the crystal, realistic sapphire crystal reflections. High-end luxury watch catalog look, photorealistic, 4K, square 1:1 format.
+
+=== B · Nur Zifferblatt (Bild aus A öffnen, nur das Zifferblatt maskieren) ===
+
+Edit only the dial (the masked area). Keep everything outside the mask pixel-identical: case, bezel, crown, hands, strap, stand, background and lighting.
+
+New dial: Swiss flag theme: deep red glossy enamel dial with a polished white Swiss cross at the center (correct proportions: four equal arms, each arm one sixth longer than it is wide). Keep the hour markers in the same positions as in the reference, in white. Keep the hands as in the reference.
+
+Match the existing lighting, perspective and sapphire crystal reflections. Photorealistic. No real club logos, no brand names, no text other than what is described.

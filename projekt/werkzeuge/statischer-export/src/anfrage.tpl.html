@@ -1,0 +1,206 @@
+<section id="anfrage" aria-labelledby="anfrage-h" style="scroll-margin-top:76px;background:#e7e2d6">
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(64px,9vw,136px) clamp(20px,4.5vw,64px);display:flex;flex-direction:column;gap:clamp(32px,4vw,56px)">
+    <div style="display:flex;flex-wrap:wrap;gap:24px 64px;align-items:end">
+      <div style="flex:1 1 420px;min-width:0">
+        <p style="margin:0 0 16px;font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#28496f">Anfrage</p>
+        <h2 id="anfrage-h" tabIndex="-1" style="margin:0;font-family:'Cormorant Garamond',Palatino,Georgia,serif;font-weight:500;font-size:clamp(2.25rem,4.6vw,4.4rem);line-height:1.06;outline:none">Uhr anfragen</h2>
+      </div>
+      <p style="flex:1 1 360px;min-width:0;margin:0;font-size:18px;line-height:1.55;color:#5c6570;max-width:32em;text-wrap:pretty">Erzählt uns vom Anlass. Eure Konfiguration wird übernommen, wenn ihr «Konfiguration anfragen» wählt. Ihr könnt auch ohne Gestaltung beginnen.</p>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:clamp(24px,3vw,40px)">
+      <div style="flex:7 1 480px;min-width:0;background:#fbfaf6;border:1px solid rgba(28,30,34,0.14);padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:28px">
+        <p role="note" style="margin:0;padding:14px 16px;border:1px solid #1f3a5f;font-size:15px;line-height:1.5;color:#14283f;display:flex;gap:12px;align-items:flex-start"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" style="flex:none;margin-top:2px"><circle cx="9" cy="9" r="8"></circle><path d="M9 8v5M9 5v.5"></path></svg><span><strong style="font-weight:600">Demonstration:</strong> Diese Anfrage wird nicht versendet. Angaben und Dateien werden nicht an das Atelier übertragen.</span></p>
+
+        <sc-if value="{{ notDone }}" hint-placeholder-val="{{ true }}">
+          <form noValidate="{{ true }}" onSubmit="{{ preventSubmit }}" aria-labelledby="{{ stepHeadId }}" style="display:flex;flex-direction:column;gap:28px">
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <p style="margin:0;font-size:14px;font-weight:600;color:#28496f;font-variant-numeric:tabular-nums">{{ stepOf }}</p>
+              <div aria-hidden="true" style="height:2px;background:rgba(28,30,34,0.12);position:relative;overflow:hidden"><span style="position:absolute;inset:0;background:#1f3a5f;transform-origin:left;transform:{{ progressT }};transition:transform 500ms cubic-bezier(0.22,1,0.36,1)"></span></div>
+              <ol style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 20px">
+                <sc-for list="{{ stepNames }}" as="s" hint-placeholder-count="4">
+                  <li aria-current="{{ s.cur }}" style="font-size:14px;font-weight:{{ s.fw }};color:{{ s.col }}">{{ s.n }}. {{ s.t }}</li>
+                </sc-for>
+              </ol>
+            </div>
+
+            <sc-if value="{{ showErrSummary }}" hint-placeholder-val="{{ false }}">
+              <div id="err-summary" tabIndex="-1" role="alert" style="padding:14px 16px;border:1px solid #a13a2a;border-left-width:1px;color:#a13a2a;font-size:15px;font-weight:600">Bitte die markierten Felder prüfen.</div>
+            </sc-if>
+
+            <div hidden="{{ hide.s1 }}" style="flex-direction:column;gap:24px;display:{{ disp.s1 }}">
+              <h3 id="step-h-1" tabIndex="-1" style="margin:0;font-family:'Cormorant Garamond',Palatino,Georgia,serif;font-weight:500;font-size:clamp(1.65rem,2.5vw,2.25rem);outline:none">Euer Anlass</h3>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <label for="f-anlass" style="font-size:15px;font-weight:600">Anlass <span style="font-weight:400;color:#5c6570">(Pflicht)</span></label>
+                <select id="f-anlass" value="{{ f.anlass }}" onChange="{{ on.anlass }}" aria-invalid="{{ inv.anlass }}" aria-describedby="{{ db.anlass }}" aria-required="true" style="width:100%;min-height:50px;padding:12px 14px;font:400 17px 'Source Sans 3',sans-serif;color:#1c1e22;background:#ffffff;border:1px solid {{ bd.anlass }};border-radius:2px">
+                  <option value="">Bitte wählen</option>
+                  <option>Vereinsjubiläum</option><option>Meisterschaft oder Saison</option><option>Firmenjubiläum</option><option>Mitarbeitergeschenk</option><option>Kundengeschenk</option><option>Hochzeit</option><option>Geburt</option><option>Persönliches Jubiläum</option><option>Anderer Anlass</option>
+                </select>
+                <sc-if value="{{ er.anlass }}" hint-placeholder-val="{{ false }}"><p id="e-anlass" style="margin:0;font-size:14px;font-weight:600;color:#a13a2a">Fehler: {{ er.anlass }}</p></sc-if>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <label for="f-kundentyp" style="font-size:15px;font-weight:600">Kundentyp <span style="font-weight:400;color:#5c6570">(Pflicht)</span></label>
+                <select id="f-kundentyp" value="{{ f.kundentyp }}" onChange="{{ on.kundentyp }}" aria-invalid="{{ inv.kundentyp }}" aria-describedby="{{ db.kundentyp }}" aria-required="true" style="width:100%;min-height:50px;padding:12px 14px;font:400 17px 'Source Sans 3',sans-serif;color:#1c1e22;background:#ffffff;border:1px solid {{ bd.kundentyp }};border-radius:2px">
+                  <option value="">Bitte wählen</option>
+                  <option>Verein oder Club</option><option>Unternehmen</option><option>Privatperson</option>
+                </select>
+                <sc-if value="{{ er.kundentyp }}" hint-placeholder-val="{{ false }}"><p id="e-kundentyp" style="margin:0;font-size:14px;font-weight:600;color:#a13a2a">Fehler: {{ er.kundentyp }}</p></sc-if>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:24px">
+                <div style="flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:8px">
+                  <label for="f-stueck" style="font-size:15px;font-weight:600">Stückzahl <span style="font-weight:400;color:#5c6570">(Pflicht)</span></label>
+                  <input id="f-stueck" type="number" inputMode="numeric" min="1" max="9999" step="1" value="{{ f.stueck }}" onChange="{{ on.stueck }}" aria-invalid="{{ inv.stueck }}" aria-describedby="{{ db.stueck }}" aria-required="true" style="width:100%;min-height:50px;padding:12px 14px;font:400 17px 'Source Sans 3',sans-serif;color:#1c1e22;background:#ffffff;border:1px solid {{ bd.stueck }};border-radius:2px;font-variant-numeric:tabular-nums">
+                  <p id="h-stueck" style="margin:0;font-size:14px;line-height:1.5;color:#5c6570">Wunschstückzahl – die mögliche Mindestmenge wird persönlich geklärt.</p>
+                  <sc-if value="{{ er.stueck }}" hint-placeholder-val="{{ false }}"><p id="e-stueck" style="margin:0;font-size:14px;font-weight:600;color:#a13a2a">Fehler: {{ er.stueck }}</p></sc-if>
+                </div>
+                <div style="flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:8px">
+                  <label for="f-termin" style="font-size:15px;font-weight:600">Wunschtermin <span style="font-weight:400;color:#5c6570">(optional)</span></label>
+                  <input id="f-termin" type="text" maxLength="80" value="{{ f.termin }}" onChange="{{ on.termin }}" placeholder="z. B. Juni 2027" style="width:100%;min-height:50px;padding:12px 14px;font:400 17px 'Source Sans 3',sans-serif;color:#1c1e22;background:#ffffff;border:1px solid #7d848c;border-radius:2px">
+                </div>
+              </div>
+            </div>
+
+            <div hidden="{{ hide.s2 }}" style="flex-direction:column;gap:24px;display:{{ disp.s2 }}">
+              <h3 id="step-h-2" tabIndex="-1" style="margin:0;font-family:'Cormorant Garamond',Palatino,Georgia,serif;font-weight:500;font-size:clamp(1.65rem,2.5vw,2.25rem);outline:none">Gestaltung &amp; Wünsche</h3>
+              <div style="border:1px solid rgba(28,30,34,0.14);padding:20px;display:flex;flex-direction:column;gap:12px">
+                <p style="margin:0;font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#28496f">Konfiguration</p>
+                <sc-if value="{{ adopted }}" hint-placeholder-val="{{ false }}">
+                  <p style="margin:0;font-size:16px;line-height:1.5;overflow-wrap:anywhere">{{ cfgFull }}</p>
+                  <a href="#konfigurator" style="align-self:flex-start;font-weight:600;font-size:15px">Konfiguration bearbeiten</a>
+                </sc-if>
+                <sc-if value="{{ notAdopted }}" hint-placeholder-val="{{ true }}">
+                  <p style="margin:0;font-size:16px;line-height:1.5;color:#5c6570">Noch keine Konfiguration übernommen. Ihr könnt eure Wünsche auch ohne Skizze beschreiben.</p>
+                  <a href="#konfigurator" style="align-self:flex-start;font-weight:600;font-size:15px">Zum Konfigurator</a>
+                </sc-if>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <label for="f-budget" style="font-size:15px;font-weight:600">Budgetrahmen <span style="font-weight:400;color:#5c6570">(optional)</span></label>
+                <select id="f-budget" value="{{ f.budget }}" onChange="{{ on.budget }}" aria-describedby="h-budget" style="width:100%;min-height:50px;padding:12px 14px;font:400 17px 'Source Sans 3',sans-serif;color:#1c1e22;background:#ffffff;border:1px solid #7d848c;border-radius:2px">
+                  <option>Noch offen</option><option>Bis 5'000 CHF</option><option>5'000–15'000 CHF</option><option>15'000–40'000 CHF</option><option>Über 40'000 CHF</option>
+                </select>
+                <p id="h-budget" style="margin:0;font-size:14px;line-height:1.5;color:#5c6570">Optionaler Rahmen für das gesamte Vorhaben, keine Preisangabe oder Offerte.</p>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <span id="l-logo" style="font-size:15px;font-weight:600">Logo-Datei <span style="font-weight:400;color:#5c6570">(optional)</span></span>
+                <input ref="{{ fileRef }}" id="f-logo-input" type="file" accept=".svg,.pdf,.png,image/svg+xml,application/pdf,image/png" onChange="{{ onFile }}" tabIndex="-1" aria-hidden="true" style="display:none">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px">
+                  <button type="button" id="f-logo" onClick="{{ pickFile }}" aria-labelledby="l-logo f-logo" aria-describedby="h-logo f-logo-status" style="min-height:48px;padding:0 18px;background:transparent;border:1px solid #1f3a5f;color:#1f3a5f;border-radius:2px;font:600 15px 'Source Sans 3',sans-serif;cursor:pointer" style-hover="background:#e6edf3">Datei wählen</button>
+                  <span id="f-logo-status" style="font-size:15px;min-width:0;overflow-wrap:anywhere">{{ fileStatus }}</span>
+                  <sc-if value="{{ hasFile }}" hint-placeholder-val="{{ false }}">
+                    <button type="button" onClick="{{ removeFile }}" style="min-height:44px;padding:0 6px;background:none;border:0;color:#5c6570;font:600 14px 'Source Sans 3',sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer">Datei entfernen</button>
+                  </sc-if>
+                </div>
+                <p id="h-logo" style="margin:0;font-size:14px;line-height:1.5;color:#5c6570">SVG, PDF oder PNG, bis 10 MB (Demo-Grenze). In dieser Demo wird nur der Dateiname angezeigt. Die Datei wird nicht gelesen und nicht übertragen. Die Platzierung eures Logos erfolgt im persönlichen Entwurf.</p>
+                <sc-if value="{{ fileErr }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:0;font-size:14px;font-weight:600;color:#a13a2a">Fehler: {{ fileErr }}</p></sc-if>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline">
+                  <label for="f-nachricht" style="font-size:15px;font-weight:600">Nachricht <span style="font-weight:400;color:#5c6570">(optional)</span></label>
+                  <span aria-hidden="true" style="font-size:13px;color:#5c6570;font-variant-numeric:tabular-nums">{{ msgCount }}</span>
+                </div>
+                <textarea id="f-nachricht" rows="5" maxLength="2000" value="{{ f.nachricht }}" onChange="{{ on.nachricht }}" placeholder="Anlass, Wunsch zur Gravur, Fragen zur Serie." style="width:100%;padding:12px 14px;font:400 17px/1.5 'Source Sans 3',sans-serif;color:#1c1e22;background:#ffffff;border:1px solid #7d848c;border-radius:2px;resize:vertical"></textarea>
+              </div>
+            </div>
+
+            <div hidden="{{ hide.s3 }}" style="flex-direction:column;gap:24px;display:{{ disp.s3 }}">
+              <h3 id="step-h-3" tabIndex="-1" style="margin:0;font-family:'Cormorant Garamond',Palatino,Georgia,serif;font-weight:500;font-size:clamp(1.65rem,2.5vw,2.25rem);outline:none">Kontakt</h3>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <label for="f-name" style="font-size:15px;font-weight:600">Name <span style="font-weight:400;color:#5c6570">(Pflicht)</span></label>
+                <input id="f-name" type="text" maxLength="80" autoComplete="name" value="{{ f.name }}" onChange="{{ on.name }}" aria-invalid="{{ inv.name }}" aria-describedby="{{ db.name }}" aria-required="true" style="width:100%;min-height:50px;padding:12px 14px;font:400 17px 'Source Sans 3',sans-serif;color:#1c1e22;background:#ffffff;border:1px solid {{ bd.name }};border-radius:2px">
+                <sc-if value="{{ er.name }}" hint-placeholder-val="{{ false }}"><p id="e-name" style="margin:0;font-size:14px;font-weight:600;color:#a13a2a">Fehler: {{ er.name }}</p></sc-if>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <label for="f-email" style="font-size:15px;font-weight:600">E-Mail <span style="font-weight:400;color:#5c6570">(Pflicht)</span></label>
+                <input id="f-email" type="email" maxLength="120" autoComplete="email" value="{{ f.email }}" onChange="{{ on.email }}" aria-invalid="{{ inv.email }}" aria-describedby="{{ db.email }}" aria-required="true" style="width:100%;min-height:50px;padding:12px 14px;font:400 17px 'Source Sans 3',sans-serif;color:#1c1e22;background:#ffffff;border:1px solid {{ bd.email }};border-radius:2px">
+                <sc-if value="{{ er.email }}" hint-placeholder-val="{{ false }}"><p id="e-email" style="margin:0;font-size:14px;font-weight:600;color:#a13a2a">Fehler: {{ er.email }}</p></sc-if>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <label for="f-tel" style="font-size:15px;font-weight:600">Telefon <span style="font-weight:400;color:#5c6570">(optional)</span></label>
+                <input id="f-tel" type="tel" maxLength="40" autoComplete="tel" value="{{ f.tel }}" onChange="{{ on.tel }}" style="width:100%;min-height:50px;padding:12px 14px;font:400 17px 'Source Sans 3',sans-serif;color:#1c1e22;background:#ffffff;border:1px solid #7d848c;border-radius:2px">
+              </div>
+              <p style="margin:0;font-size:15px;line-height:1.5;color:#5c6570">Diese Demo sendet keine Daten. Weitere Informationen findet ihr unter <a href="Datenschutz.dc.html" target="_blank" rel="noopener" style="font-weight:600">Datenschutz<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap"> (öffnet in neuem Fenster, eure Angaben bleiben erhalten)</span></a>.</p>
+            </div>
+
+            <div hidden="{{ hide.s4 }}" style="flex-direction:column;gap:24px;display:{{ disp.s4 }}">
+              <h3 id="step-h-4" tabIndex="-1" style="margin:0;font-family:'Cormorant Garamond',Palatino,Georgia,serif;font-weight:500;font-size:clamp(1.65rem,2.5vw,2.25rem);outline:none">Prüfen</h3>
+              <sc-for list="{{ review }}" as="r" hint-placeholder-count="3">
+                <div style="border-top:1px solid rgba(28,30,34,0.25);padding-top:16px;display:flex;flex-direction:column;gap:12px">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+                    <h4 style="margin:0;font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#28496f">{{ r.title }}</h4>
+                    <button type="button" onClick="{{ r.edit }}" aria-label="{{ r.editLabel }}" style="min-height:44px;padding:0 6px;background:none;border:0;color:#1f3a5f;font:600 14px 'Source Sans 3',sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer">Bearbeiten</button>
+                  </div>
+                  <dl style="margin:0;display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:8px 20px">
+                    <sc-for list="{{ r.rows }}" as="w" hint-placeholder-count="3">
+                      <dt style="font-size:15px;color:#5c6570">{{ w.k }}</dt>
+                      <dd style="margin:0;font-size:15px;overflow-wrap:anywhere;white-space:pre-wrap">{{ w.v }}</dd>
+                    </sc-for>
+                  </dl>
+                </div>
+              </sc-for>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid rgba(28,30,34,0.14);padding-top:24px">
+              <sc-if value="{{ canBack }}" hint-placeholder-val="{{ false }}">
+                <button type="button" onClick="{{ back }}" style="display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 20px;background:transparent;border:1px solid #7d848c;color:#1c1e22;border-radius:2px;font:600 15px 'Source Sans 3',sans-serif;cursor:pointer" style-hover="border-color:#1c1e22"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M16 5H2M6 1L2 5l4 4"></path></svg>Zurück</button>
+              </sc-if>
+              <span></span>
+              <sc-if value="{{ notLast }}" hint-placeholder-val="{{ true }}">
+                <button type="button" onClick="{{ next }}" style="display:inline-flex;align-items:center;gap:12px;min-height:50px;padding:0 24px;background:#1f3a5f;color:#f3f0e8;border:0;border-radius:2px;font:600 15px 'Source Sans 3',sans-serif;cursor:pointer;transition:background 200ms,gap 200ms" style-hover="background:#28496f;gap:16px">Weiter<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"></path></svg></button>
+              </sc-if>
+              <sc-if value="{{ isLast }}" hint-placeholder-val="{{ false }}">
+                <button type="button" onClick="{{ finish }}" style="display:inline-flex;align-items:center;gap:12px;min-height:50px;padding:0 24px;background:#1f3a5f;color:#f3f0e8;border:0;border-radius:2px;font:600 15px 'Source Sans 3',sans-serif;cursor:pointer" style-hover="background:#28496f">Demo-Anfrage abschliessen</button>
+              </sc-if>
+            </div>
+          </form>
+        </sc-if>
+
+        <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:20px">
+            <h3 id="done-h" tabIndex="-1" style="margin:0;font-family:'Cormorant Garamond',Palatino,Georgia,serif;font-weight:500;font-size:clamp(1.9rem,3vw,2.6rem);line-height:1.1;outline:none">Eure Gestaltung ist zusammengestellt</h3>
+            <p style="margin:0;font-size:17px;line-height:1.6;color:#1c1e22;max-width:38em">Die Angaben stehen nur in diesem Fenster. Es wurde keine E-Mail gesendet und nichts dauerhaft gespeichert. Auf der echten Website würde hier die Übermittlung an das Atelier folgen.</p>
+            <sc-for list="{{ review }}" as="r" hint-placeholder-count="3">
+              <div style="border-top:1px solid rgba(28,30,34,0.25);padding-top:14px;display:flex;flex-direction:column;gap:10px">
+                <h4 style="margin:0;font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#28496f">{{ r.title }}</h4>
+                <dl style="margin:0;display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:8px 20px">
+                  <sc-for list="{{ r.rows }}" as="w" hint-placeholder-count="3">
+                    <dt style="font-size:15px;color:#5c6570">{{ w.k }}</dt>
+                    <dd style="margin:0;font-size:15px;overflow-wrap:anywhere;white-space:pre-wrap">{{ w.v }}</dd>
+                  </sc-for>
+                </dl>
+              </div>
+            </sc-for>
+            <button type="button" onClick="{{ editAll }}" style="align-self:flex-start;min-height:50px;padding:0 20px;background:transparent;border:1px solid #1f3a5f;color:#1f3a5f;border-radius:2px;font:600 15px 'Source Sans 3',sans-serif;cursor:pointer" style-hover="background:#e6edf3">Angaben bearbeiten</button>
+          </div>
+        </sc-if>
+        <p aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">{{ formLive }}</p>
+      </div>
+
+      <aside aria-label="Eure Konfiguration" style="flex:4 1 300px;min-width:0;position:{{ asidePos }};top:100px;border:1px solid rgba(28,30,34,0.2);padding:clamp(24px,3vw,32px);display:flex;flex-direction:column;gap:20px">
+        <p style="margin:0;font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#28496f">Eure Konfiguration</p>
+        <sc-if value="{{ adopted }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;gap:20px;align-items:flex-start">
+            <svg viewBox="0 0 100 140" width="72" height="101" aria-hidden="true" style="flex:none">
+              <rect x="36" y="0" width="28" height="140" fill="{{ mini.strap }}"></rect>
+              <circle cx="50" cy="70" r="34" fill="{{ mini.case }}" stroke="rgba(0,0,0,0.3)" stroke-width="0.8"></circle>
+              <circle cx="50" cy="70" r="28" fill="{{ mini.dial }}"></circle>
+              <line x1="50" y1="70" x2="36" y2="60" stroke="{{ mini.hand }}" stroke-width="2.4" stroke-linecap="round"></line>
+              <line x1="50" y1="70" x2="68" y2="57" stroke="{{ mini.hand }}" stroke-width="1.6" stroke-linecap="round"></line>
+            </svg>
+            <dl style="margin:0;flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:6px 14px">
+              <sc-for list="{{ cfgRows }}" as="w" hint-placeholder-count="6">
+                <dt style="font-size:14px;color:#5c6570">{{ w.k }}</dt>
+                <dd style="margin:0;font-size:14px;overflow-wrap:anywhere">{{ w.v }}</dd>
+              </sc-for>
+            </dl>
+          </div>
+          <p role="status" style="margin:0;min-height:20px;font-size:14px;color:#1f3a5f;font-weight:600">{{ cfgNotice }}</p>
+          <a href="#konfigurator" style="align-self:flex-start;font-weight:600;font-size:15px">Konfiguration bearbeiten</a>
+        </sc-if>
+        <sc-if value="{{ notAdopted }}" hint-placeholder-val="{{ true }}">
+          <p style="margin:0;font-size:16px;line-height:1.55;color:#5c6570">Noch keine Konfiguration übernommen. Ihr könnt eure Wünsche auch ohne Skizze beschreiben.</p>
+          <a href="#konfigurator" style="align-self:flex-start;font-weight:600;font-size:15px">Zum Konfigurator</a>
+        </sc-if>
+      </aside>
+    </div>
+  </div>
+</section>

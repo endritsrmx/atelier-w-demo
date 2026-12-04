@@ -1,0 +1,35 @@
+{
+  "v": 1,
+  "mode": "omelette",
+  "root": "project/",
+  "title": "Missing project assets",
+  "entry": "Atelier W.dc.html",
+  "pages": [
+    {
+      "path": "Atelier W.dc.html",
+      "title": "Atelier W",
+      "kind": "page"
+    }
+  ],
+  "migratorVersion": "artifact-migrator (claude-design-backend ed667f7ac9c1)",
+  "createdAt": "2026-11-07T20:25:47.623Z",
+  "source": {
+    "v": 1,
+    "app": "claude-design",
+    "url": "https://claude.ai/design/p/dcf732cc-60e2-4cb1-919e-40a08803e65f",
+    "projectId": "dcf732cc-60e2-4cb1-919e-40a08803e65f",
+    "exportedAt": "2026-11-07T20:25:47.623Z"
+  },
+  "report": {
+    "itemsVersion": 2,
+    "pages": {
+      "total": 1,
+      "ok": 1,
+      "partial": 0,
+      "notMigrated": 0
+    },
+    "items": [],
+    "truncated": 0,
+    "truncatedLeftOut": 0
+  }
+}

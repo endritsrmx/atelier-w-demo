@@ -1,0 +1,42 @@
+/* ── Header: Metallblau mit Stahlkante ── */
+:root{--hd:84px}
+@media (max-width: 1119px){:root{--hd:72px}}
+.hd{position:sticky;top:0;z-index:50;height:var(--hd);
+  background:linear-gradient(100deg,rgba(255,255,255,0) 18%,rgba(255,255,255,0.055) 42%,rgba(255,255,255,0) 66%),linear-gradient(180deg,#27496f 0%,#1f3a5f 55%,#183352 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.08),0 8px 22px rgba(5,10,16,0.22)}
+.hd-in{position:relative;max-width:1280px;height:100%;margin:0 auto;padding:0 clamp(20px,4.5vw,64px);display:flex;align-items:center;justify-content:space-between;gap:40px}
+.hd .brand{display:flex;align-items:center;flex:none;padding:6px 0}
+.hd .brand img{display:block;height:54px;width:auto}
+@media (max-width: 1119px){.hd .brand img{height:46px}}
+.hd-nav{align-items:center;gap:40px}
+.hd-links{display:flex;gap:32px;list-style:none;margin:0;padding:0}
+.hd-links a{position:relative;display:block;padding:12px 0;color:#dfe7ef;text-decoration:none;font-size:14px;font-weight:600;letter-spacing:0.05em;transition:color 200ms}
+.hd-links a[aria-current="true"]{color:#ffffff}
+.hd .nav-line{position:absolute;left:0;right:0;bottom:5px;height:1px;background:linear-gradient(90deg,#9aa6b0,#f4f6f8 45%,#c5ced6);transform-origin:left;transform:scaleX(0);transition:transform 260ms cubic-bezier(0.22,1,0.36,1)}
+.hd-links a[aria-current="true"] .nav-line{transform:scaleX(1)}
+/* Stahl-Button: seitlich gebürstetes Licht, feine Querstruktur */
+.hd-cta{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 22px;color:#14283f;text-decoration:none;font-size:14px;font-weight:600;letter-spacing:0.02em;border-radius:2px;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,0.10) 0 1px,rgba(120,134,148,0.05) 1px 2px),linear-gradient(90deg,#b7c1ca 0%,#e9eef1 22%,#f9fbfc 38%,#d3dae0 58%,#eef2f5 78%,#bcc6ce 100%);
+  border:1px solid #8d99a3;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.85),inset 0 -1px 0 rgba(78,89,101,0.30),0 1px 2px rgba(5,10,16,0.40)}
+.hd-cta:hover,.hd-cta:active,.hd-cta:focus{color:#14283f}
+.hd-cta::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0.55) 45%,rgba(255,255,255,0) 90%);opacity:0;transition:opacity 260ms}
+.hd-cta span,.hd-cta svg{position:relative;z-index:1}
+.hd-cta svg,.hd-back svg{transition:transform 220ms cubic-bezier(0.22,1,0.36,1)}
+/* Gebürstete Stahlkante unten: dunkle Fase, Stahl, dunkle Fase */
+.hd-edge{position:absolute;left:0;right:0;bottom:0;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,#3e4954 0%,#7d8a97 8%,#c5ced6 18%,#f4f6f8 28%,#aab5c0 40%,#dfe5ea 55%,#f8fafb 63%,#9aa6b0 76%,#6f7c89 90%,#3e4954 100%);
+  box-shadow:0 -1px 0 rgba(5,10,16,0.55),0 1px 0 rgba(5,10,16,0.5)}
+.hd-menu{align-items:center;gap:10px;min-height:44px;padding:0 4px;background:none;border:0;color:#f3f0e8;font:600 14px "Source Sans 3",sans-serif;letter-spacing:0.05em;cursor:pointer}
+.hd-back{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 4px;color:#dfe7ef;text-decoration:none;font-size:14px;font-weight:600;letter-spacing:0.05em;transition:color 200ms}
+@media (hover: hover) and (pointer: fine){
+  .hd-links a:hover,.hd-back:hover{color:#ffffff}
+  .hd-links a:hover .nav-line{transform:scaleX(1)}
+  .hd-cta:hover::after{opacity:1}
+  .hd-cta:hover svg{transform:translateX(4px)}
+  .hd-back:hover svg{transform:translateX(-4px)}
+}
+@media (hover: none), (pointer: coarse){
+  .hd-cta:active::after{opacity:1}
+  .hd-back:active{color:#ffffff}
+}
