@@ -1,6 +1,6 @@
-/* No desktop overrides: additions are inert above 767px. */
+/* Schritt-Ansicht bis 899 px; ab 900 px läuft die Desktop-Vorschau mit (styles.css, .stage-inner sticky). */
 .km-tabs,.km-meta,.km-next,.km-note{display:none}
-@media(max-width:767px){
+@media(max-width:899px){
   #konfigurator > div{padding:36px 20px!important}
   #konfigurator > div > div:first-child{gap:14px!important;margin-bottom:24px!important}
   #konfigurator > div > div:first-child > p{font-size:16px!important;line-height:1.45!important}
@@ -45,7 +45,7 @@
   #cfg .km-panel > p{font-size:12px!important}
   @keyframes km-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 }
-@media(max-width:767px){
+@media(max-width:899px){
   #cfg .km-panel[hidden]{display:none!important}
   #cfg .opt .opt-sub{font-size:11px;line-height:1.2}
   #cfg .cfg-price-v{font-size:32px}
@@ -55,8 +55,18 @@
   #cfg .opt{flex:0 0 84px!important}
 }
 /* Mehrere Auswahlgruppen pro Schritt (z. B. Zifferblatt: Farbe, Ausführung, Indizes): Gruppentitel mobil sichtbar */
-@media(max-width:767px){
+@media(max-width:899px){
   #cfg fieldset.km-panel.km-active{margin-bottom:10px}
   #cfg fieldset legend{position:static!important;width:auto!important;height:auto!important;overflow:visible!important;clip-path:none!important;margin:6px 0 2px;font-size:11px}
   #cfg .opt > span.opt-img{width:52px!important;height:52px!important}
+}
+/* Wenig Höhe (Handy quer): Vorschau links mitlaufend, Schritte rechts */
+@media(max-width:899px) and (max-height:520px) and (min-width:560px){
+  #cfg{display:grid!important;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:start}
+  #cfg .km-preview{height:calc(100svh - var(--hd));min-height:0;max-height:none;box-shadow:none}
+  #cfg .stage-inner{grid-template-rows:44px minmax(0,1fr)}
+  #cfg .stage-inner > div:nth-last-child(2){display:none!important}
+  #cfg .stage-inner > div:first-child > p.cfg-price-stage{display:none!important}
+  #cfg .km-tabs{top:var(--hd)}
+  #cfg .km-options{min-height:calc(100svh - var(--hd))}
 }
