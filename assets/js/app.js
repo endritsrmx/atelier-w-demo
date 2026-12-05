@@ -204,7 +204,9 @@
     var p = {}; p[t.name] = t.value;
     if (t.name === 'model') p = modelPatch(t.value);
     if (t.name === 'rotor' && t.value === 'farbig' && cfg.back !== 'glas') p.back = 'glas';
-    if (t.name === 'rotor' || t.name === 'rcol') p.view = 'back';
+    // Ansicht folgt der Auswahl: Boden und Rotor zeigen den Gehäuseboden, Zifferblatt, Zeiger und Lünette die Vorderseite
+    if (t.name === 'back' || t.name === 'rotor' || t.name === 'rcol') p.view = 'back';
+    else if (['dial', 'finish', 'idx', 'hcol', 'hshape', 'bezel'].indexOf(t.name) > -1) p.view = 'front';
     setCfg(p);
   });
   function modelPatch(id) {

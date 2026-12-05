@@ -3,7 +3,7 @@
   'use strict';
   var cfg = document.getElementById('cfg');
   if (!cfg) return;
-  var mq = matchMedia('(max-width: 767px)');
+  var mq = matchMedia('(max-width: 899px)');
   var preview = cfg.children[0], options = cfg.children[1];
   preview.classList.add('km-preview'); options.classList.add('km-options');
   // Schritte; «Gravur» nur, wenn die Personalisierung im Konfigurator eingeschaltet ist (SHOW_PERSONALISATION in app.js)
