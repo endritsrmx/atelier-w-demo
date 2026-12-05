@@ -7,6 +7,8 @@
   #konfigurator > div > div:first-child > div > p{margin-bottom:10px!important}
   #cfg{display:block!important;position:relative}
   #cfg .km-preview{position:sticky!important;top:var(--hd);z-index:10;height:40svh;min-height:300px;max-height:390px;box-shadow:0 8px 18px #14283f12}
+  /* dekorative Ecken-Winkel überlagern sonst den Ansicht-Umschalter */
+  #cfg > div[data-dark] > span[aria-hidden="true"]{display:none}
   #cfg .stage-inner{height:100%;padding:12px 16px!important;gap:8px!important;position:static;display:grid!important;grid-template-rows:44px minmax(0,1fr) auto}
   #cfg .stage-inner > div:first-child{justify-content:center!important;gap:0!important}
   #cfg .stage-inner > div:first-child > p{display:none}
