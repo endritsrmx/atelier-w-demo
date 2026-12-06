@@ -15,7 +15,7 @@ Statische Demo-Website für «Atelier AW», ein Schweizer Atelier für personali
 
 | Pfad | Inhalt |
 |---|---|
-| `*.html` | Seiten: index, modelle, konfigurator, sofort-verfuegbar, projekte, zubehoer, ablauf, kontakt, impressum, datenschutz |
+| `*.html` | Seiten: index, modelle, konfigurator, sofort-verfuegbar, projekte, zubehoer, ablauf, kontakt, impressum, datenschutz, 404. SEO-Landingpages: uhren-mit-logo (Firmen), vereinsuhren, uhr-mit-gravur (privat), verlinkt über Startseite («Drei Anlässe», Textblock «Personalisierte Uhren aus der Schweiz») und Fusszeilen-Spalte «Anlässe» |
 | `assets/css/` | `styles.css` (Grundlagen, Header, Konfigurator-Modell, Hover-Regeln) plus `site.css`, `sections.css`, `hero-video.css`, `konfig-mobile.css` |
 | `assets/js/` | `app.js` (Menü, Konfigurator, Formular, FAQ), `intro.js` (Intro, Zeiten in Tabelle `T`), `slider.js`, `hero-video.js`, `konfig-mobile.js` |
 | `assets/img/` | Bilder als WebP (je volle Grösse und `-720`/`-480`). `echt/` und `modelle/` sind echte Fotos, der Rest sind erzeugte Bilder |
