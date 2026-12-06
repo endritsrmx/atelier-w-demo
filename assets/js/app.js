@@ -1,5 +1,5 @@
 /* Atelier AW – Seitenlogik (ohne Framework)
- * Menü, aktive Navigation, Ablauf-Linien, Konfigurator, Anfrageformular (Demo, kein Versand) und FAQ.
+ * Menü, aktive Navigation, Ablauf-Linien, Konfigurator, Anfrageformular (Versand über das E-Mail-Programm) und FAQ.
  * Alle Eingaben bleiben im Arbeitsspeicher der geöffneten Seite.
  */
 (function () {
@@ -556,7 +556,7 @@
     return [
       { title: 'Dein Anlass', step: 1, rows: [{ k: 'Anlass', v: dash(F.anlass.value) }, { k: 'Kundentyp', v: dash(F.kundentyp.value) }, { k: 'Stückzahl', v: dash(F.stueck.value) }, { k: 'Wunschtermin', v: dash(F.termin.value) }] },
       { title: 'Gestaltung & Wünsche', step: 2, rows: (adopted ? cfgRows() : [{ k: 'Konfiguration', v: 'Keine Konfiguration übernommen' }]).concat([
-        { k: 'Logo-Datei', v: st.file ? st.file.name + ' (nicht übertragen)' : 'Keine Datei gewählt' }, { k: 'Nachricht', v: dash(F.nachricht.value) }]) },
+        { k: 'Logo-Datei', v: st.file ? st.file.name + ' (bitte an die E-Mail anhängen)' : 'Keine Datei gewählt' }, { k: 'Nachricht', v: dash(F.nachricht.value) }]) },
       { title: 'Kontakt', step: 3, rows: [{ k: 'Name', v: dash(F.name.value) }, { k: 'E-Mail', v: dash(F.email.value) }, { k: 'Telefon', v: dash(F.tel.value) }] }
     ];
   }
@@ -622,6 +622,19 @@
     if (s === 4) renderReview($('[data-review="step"]'), true);
     if (st.done) renderReview($('[data-review="done"]'), false);
   }
+  // Anfrage als E-Mail: Betreff und Text werden aus der Zusammenfassung gebaut, gesendet wird über das E-Mail-Programm
+  var MAIL_TO = 'info@atelieraw.com';
+  function mailtoHref() {
+    var lines = ['Guten Tag', '', 'hier meine Anfrage über atelieraw.com:', ''];
+    reviewData().forEach(function (r) {
+      lines.push(r.title);
+      r.rows.forEach(function (w) { lines.push('- ' + w.k + ': ' + w.v); });
+      lines.push('');
+    });
+    lines.push('Freundliche Grüsse', F.name.value.trim());
+    var subject = 'Anfrage: ' + F.anlass.value + ' (' + F.stueck.value.trim() + ' Stück)';
+    return 'mailto:' + MAIL_TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\r\n'));
+  }
   function goStep(n, focus) {
     st.step = n; st.errors = {}; st.showErr = false; st.done = false;
     formLive('Schritt ' + n + ' von 4: ' + STEPS[n - 1]);
@@ -655,19 +668,22 @@
     var steps = [1, 3];
     for (var i = 0; i < steps.length; i++) { var e = validate(steps[i]); if (Object.keys(e).length) return failWith(steps[i], e); }
     st.done = true;
-    formLive('Demo-Anfrage abgeschlossen. Es wurde nichts gesendet.');
+    var href = mailtoHref();
+    d.getElementById('mail-again').setAttribute('href', href);
+    formLive('Dein E-Mail-Programm wird geöffnet. Bitte sende die E-Mail dort ab.');
     renderForm();
     focusLater('done-h', 60);
+    location.href = href;
   });
   d.getElementById('btn-edit-all').addEventListener('click', function () { goStep(4); });
 
-  // Logo-Datei: nur Name und Typ werden angezeigt, die Datei wird weder gelesen noch übertragen
+  // Logo-Datei: nur Name und Typ werden angezeigt; die Datei wird nicht gelesen, die Kundschaft hängt sie selbst an die E-Mail an
   d.getElementById('f-logo').addEventListener('click', function () { fileInput.click(); });
   fileInput.addEventListener('change', function () {
     var file = fileInput.files && fileInput.files[0]; if (!file) return;
     var ext = (file.name.split('.').pop() || '').toLowerCase();
     if (['svg', 'pdf', 'png'].indexOf(ext) < 0) { fileInput.value = ''; st.fileErr = 'Bitte eine SVG-, PDF- oder PNG-Datei wählen.'; return renderForm(); }
-    if (file.size > 10 * 1024 * 1024) { fileInput.value = ''; st.fileErr = 'Die Datei ist grösser als 10 MB (Demo-Grenze).'; return renderForm(); }
+    if (file.size > 10 * 1024 * 1024) { fileInput.value = ''; st.fileErr = 'Die Datei ist grösser als 10 MB.'; return renderForm(); }
     st.file = { name: file.name, type: ext.toUpperCase() }; st.fileErr = '';
     renderForm();
   });

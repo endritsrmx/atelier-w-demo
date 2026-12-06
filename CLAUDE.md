@@ -6,7 +6,7 @@ Statische Demo-Website für «Atelier AW», ein Schweizer Atelier für personali
 
 - Reines HTML, CSS und JavaScript. Kein Framework, kein Build-Schritt, keine externen Dienste oder CDNs.
 - Schriften lokal in `assets/fonts` (Cormorant Garamond, Source Sans 3, OFL).
-- Veröffentlichung: GitHub Pages aus `main`, Ordner `/` → https://endritsrmx.github.io/atelier-w-demo/
+- Veröffentlichung: Cloudflare Worker `atelier-w-demo` baut automatisch aus `main` → https://atelieraw.com (Ausschlüsse in `.assetsignore`). GitHub Pages läuft parallel weiter unter https://endritsrmx.github.io/atelier-w-demo/.
 - Testen: `index.html` direkt im Browser öffnen oder `python3 -m http.server` im Hauptordner.
 
 ## Struktur
@@ -28,7 +28,7 @@ Statische Demo-Website für «Atelier AW», ein Schweizer Atelier für personali
 - Markenname «Atelier AW». Das Logo in `assets/logo` unverändert verwenden.
 - Unbestätigte Firmen- und Kontaktdaten bleiben Platzhalter im Format `[[…]]`. Nichts erfinden.
 - Erzeugte Fotos als «Beispielbild» kennzeichnen. Keine fremden Markenlogos, keine geschützten Uhrendesigns nachbauen, kein «Swiss Made».
-- Das Anfrageformular ist eine Demo: kein Versand, keine Cookies, kein localStorage. `noindex, nofollow` ist gesetzt und wird erst vor einem Livegang bewusst geändert.
+- Das Anfrageformular sendet über das E-Mail-Programm (`mailto:` an info@atelieraw.com), ohne Server, Cookies oder localStorage. Seit dem Livegang (Dezember 2026) ohne `noindex`; `canonical`, `og:url` und `sitemap.xml` zeigen auf https://atelieraw.com.
 - Animationen nur über `transform` und `opacity`. Hover-Effekte nur bei `(hover: hover) and (pointer: fine)`. `prefers-reduced-motion` respektieren.
 
 ## Arbeitsweise
