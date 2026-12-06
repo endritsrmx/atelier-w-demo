@@ -1,5 +1,6 @@
-projekt/videos/
+projekt/
 README.md
 CLAUDE.md
 .git
 .gitignore
+.nojekyll
