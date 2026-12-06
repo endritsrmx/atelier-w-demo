@@ -29,7 +29,7 @@ Statische Demo-Website für «Atelier AW», ein Schweizer Atelier für personali
 - Anrede auf der Website: ihr/euch.
 - Markenname «Atelier AW». Das Logo in `assets/logo` unverändert verwenden.
 - Unbestätigte Firmen- und Kontaktdaten bleiben Platzhalter im Format `[[…]]`. Nichts erfinden.
-- Seit Dezember 2026 keine «Beispielbild»- oder «Demo»-Hinweise mehr auf der Website. Erzeugte Bilder nur als Ideen/Entwürfe einordnen (Bereich «Ideen» auf modelle.html, Hinweis im Impressum) und nach und nach durch echte Fotos ersetzen. Keine fremden Markenlogos, keine geschützten Uhrendesigns nachbauen, kein «Swiss Made».
+- Seit Dezember 2026 keine «Beispielbild»- oder «Demo»-Hinweise mehr auf der Website. Erzeugte Bilder nur als Ideen/Entwürfe einordnen (Hinweis im Impressum; die Galerie «Ideen für deine Uhr» auf modelle.html zeigt seit Dezember 2026 echte Fotos) und nach und nach durch echte Fotos ersetzen. Keine fremden Markenlogos, keine geschützten Uhrendesigns nachbauen, kein «Swiss Made».
 - Das Anfrageformular sendet über das E-Mail-Programm (`mailto:` an info@atelieraw.com), ohne Server, Cookies oder localStorage. Seit dem Livegang (Dezember 2026) ohne `noindex`; `canonical`, `og:url` und `sitemap.xml` zeigen auf https://atelieraw.com.
 - Animationen nur über `transform` und `opacity`. Hover-Effekte nur bei `(hover: hover) and (pointer: fine)`. `prefers-reduced-motion` respektieren.
 
