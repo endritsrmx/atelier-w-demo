@@ -67,8 +67,17 @@ button{touch-action:manipulation}
 .opt.is-checked{border-color:#1c1e22;background:#ffffff}
 .opt-t{font-weight:400}
 .opt.is-checked .opt-t{font-weight:600}
-.opt-ck{display:none}
+/* Häkchen fest rechts in der Karte, mit reserviertem Platz. Mindestbreite je nach Inhalt (140, mit Untertitel 156, mit Bildmuster 172 px) und kleinere Bildmuster,
+   damit auch fett gesetzte Wörter wie «Sonnenschliff» oder «Rechteckig» ohne Trennung hineinpassen (geprüft 900–1440 px). */
+.opt-ck{display:none;position:absolute;top:calc(50% - 5px);right:12px;pointer-events:none}
 .opt.is-checked .opt-ck{display:block}
+@media (min-width: 900px){
+  .opt{flex:1 1 140px!important;padding:10px 28px 10px 12px!important;gap:8px!important}
+  .opt:has(.opt-sub){flex-basis:156px!important}
+  .opt:has(.opt-img){flex-basis:172px!important}
+  .opt-img{width:32px!important;height:32px!important}
+  .opt-t{min-width:0}
+}
 
 /* ── Anfrage ── */
 [aria-invalid="true"]{border-color:#a13a2a!important}
