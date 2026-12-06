@@ -49,7 +49,10 @@
   #cfg .km-panel[hidden]{display:none!important}
   #cfg .opt .opt-sub{font-size:11px;line-height:1.2}
   #cfg .cfg-price-v{font-size:32px}
-  #cfg .stage-inner > div:first-child{justify-content:space-between!important}
+  #cfg .stage-inner > div:first-child{justify-content:space-between!important;flex-wrap:nowrap!important;gap:10px!important;min-width:0}
+  #cfg .stage-inner > div:first-child > div[role=group]{flex:none}
+  #cfg .cfg-price-stage strong{white-space:nowrap}
+  #cfg #watch-img{position:relative;z-index:1;overflow:hidden}
   #cfg .stage-inner > div:first-child > p.cfg-price-stage{display:block;font-size:12px!important;text-align:right;max-width:46%}
   #cfg .stage-inner > div:first-child .vbtn{padding:0 12px!important;font-size:13px!important}
   #cfg .opt{flex:0 0 84px!important}

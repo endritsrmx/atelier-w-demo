@@ -54,12 +54,12 @@ button{touch-action:manipulation}
   .stage-inner{position:-webkit-sticky;position:sticky;top:var(--hd)}
   .watch-box{width:min(100%,420px,max(240px,calc((100vh - 388px) * 0.7)));width:min(100%,420px,max(240px,calc((100svh - 388px) * 0.7)))}
 }
-.flip{transform:rotateY(0deg)}
-#cfg[data-view="back"] .flip{transform:rotateY(180deg)}
-.face-front{visibility:visible}
-.face-back{visibility:hidden}
-#cfg[data-view="back"] .face-front{visibility:hidden}
-#cfg[data-view="back"] .face-back{visibility:visible}
+/* Ansicht Zifferblatt/Gehäuseboden: flache Überblendung statt 3D-Drehung. 3D-Ebenen (preserve-3d, perspective)
+   ragten während der Drehung über den Umschalter und werden in Safari beim Antippen unzuverlässig ausgewertet. */
+.face-front,.face-back{transition:opacity 220ms cubic-bezier(0.23,1,0.32,1),transform 320ms cubic-bezier(0.23,1,0.32,1),filter 220ms ease,visibility 0s linear 0s}
+.face-back,#cfg[data-view="back"] .face-front{opacity:0;transform:scale(0.96);filter:blur(3px);visibility:hidden;pointer-events:none;transition:opacity 180ms ease,transform 180ms ease,filter 180ms ease,visibility 0s linear 180ms}
+#cfg[data-view="back"] .face-back{opacity:1;transform:none;filter:none;visibility:visible;pointer-events:auto}
+@media (prefers-reduced-motion: reduce){.face-front,.face-back{transform:none!important;filter:none!important}}
 .vbtn{background:transparent;color:#f3f0e8}
 .vbtn[aria-pressed="true"]{background:#f3f0e8;color:#14283f}
 #glow{opacity:0;transition:opacity 300ms}
