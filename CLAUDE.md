@@ -16,7 +16,7 @@ Statische Demo-Website für «Atelier AW», ein Schweizer Atelier für personali
 | `*.html` | Seiten: index, modelle, konfigurator, sofort-verfuegbar, projekte, zubehoer, ablauf, kontakt, impressum, datenschutz |
 | `assets/css/` | `styles.css` (Grundlagen, Header, Konfigurator-Modell, Hover-Regeln) plus `site.css`, `sections.css`, `hero-video.css`, `konfig-mobile.css` |
 | `assets/js/` | `app.js` (Menü, Konfigurator, Formular, FAQ), `intro.js` (Intro, Zeiten in Tabelle `T`), `slider.js`, `hero-video.js`, `konfig-mobile.js` |
-| `assets/img/` | Bilder als WebP (je volle Grösse und `-720`/`-480`). `echt/` und `modelle/` sind echte Kundenfotos, der Rest sind Beispielbilder |
+| `assets/img/` | Bilder als WebP (je volle Grösse und `-720`/`-480`). `echt/` und `modelle/` sind echte Fotos, der Rest sind erzeugte Bilder |
 | `assets/video/` | Hero-Hintergrundvideo (Loop, 12 s) mit Poster |
 | `README.md` | Intro-Zeiten und Konfigurator-Modell im Detail. Die Dateiliste dort beschreibt noch die frühere Onepage-Fassung |
 | `projekt/` | Material ausserhalb der Website: Design-Leinwand, Werkzeuge, Videos, Bildprompts (siehe `projekt/README.md`). Wird von Pages mit ausgeliefert, ist aber nirgends verlinkt |
@@ -27,7 +27,7 @@ Statische Demo-Website für «Atelier AW», ein Schweizer Atelier für personali
 - Anrede auf der Website: ihr/euch.
 - Markenname «Atelier AW». Das Logo in `assets/logo` unverändert verwenden.
 - Unbestätigte Firmen- und Kontaktdaten bleiben Platzhalter im Format `[[…]]`. Nichts erfinden.
-- Erzeugte Fotos als «Beispielbild» kennzeichnen. Keine fremden Markenlogos, keine geschützten Uhrendesigns nachbauen, kein «Swiss Made».
+- Seit Dezember 2026 keine «Beispielbild»- oder «Demo»-Hinweise mehr auf der Website. Erzeugte Bilder nur als Ideen/Entwürfe einordnen (Bereich «Ideen» auf modelle.html, Hinweis im Impressum) und nach und nach durch echte Fotos ersetzen. Keine fremden Markenlogos, keine geschützten Uhrendesigns nachbauen, kein «Swiss Made».
 - Das Anfrageformular sendet über das E-Mail-Programm (`mailto:` an info@atelieraw.com), ohne Server, Cookies oder localStorage. Seit dem Livegang (Dezember 2026) ohne `noindex`; `canonical`, `og:url` und `sitemap.xml` zeigen auf https://atelieraw.com.
 - Animationen nur über `transform` und `opacity`. Hover-Effekte nur bei `(hover: hover) and (pointer: fine)`. `prefers-reduced-motion` respektieren.
 
