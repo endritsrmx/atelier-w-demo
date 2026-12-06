@@ -515,7 +515,7 @@
     var data = { rows: cfgRows(), mini: { strap: STRAPS[cfg.strap].c, kase: isPvd() ? '#2b2f34' : cfg.model === 'classico' ? '#a9a6a0' : '#c5ced6', bezel: cfg.model === 'wsport' ? (cfg.bezel === 'keramik' ? '#0e1013' : '#26303b') : '#b9b6b0', dial: dial().c, light: !!dial().light, hands: byId(HCOL, cfg.hcol).c } };
     try { sessionStorage.setItem('aw-cfg', JSON.stringify(data)); } catch (e) {}
     showNotice('Konfiguration übernommen');
-    location.href = 'kontakt.html?konfig=1#anfrage';
+    location.href = 'kontakt?konfig=1#anfrage';
   });
   $$('a[data-model]').forEach(function (a) { a.addEventListener('click', function (ev) { ev.preventDefault(); window.awSetModel(a.getAttribute('data-model')); scrollToId('cfg'); }); });
   if (location.hash === '#grp-dial') setTimeout(function () { scrollToId('grp-dial'); }, 300);

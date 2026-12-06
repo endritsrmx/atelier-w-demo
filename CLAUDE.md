@@ -7,7 +7,9 @@ Statische Demo-Website für «Atelier AW», ein Schweizer Atelier für personali
 - Reines HTML, CSS und JavaScript. Kein Framework, kein Build-Schritt, keine externen Dienste oder CDNs.
 - Schriften lokal in `assets/fonts` (Cormorant Garamond, Source Sans 3, OFL).
 - Veröffentlichung: Cloudflare Worker `atelier-w-demo` baut automatisch aus `main` → https://atelieraw.com (Ausschlüsse in `.assetsignore`). GitHub Pages läuft parallel weiter unter https://endritsrmx.github.io/atelier-w-demo/.
-- Testen: `index.html` direkt im Browser öffnen oder `python3 -m http.server` im Hauptordner.
+- Interne Links ohne `.html` (relativ, z. B. `href="modelle"`, Startseite `./`), weil `/x.html` sonst mit 307 auf `/x` umleitet. In `404.html` absolute Pfade (`/modelle`), da sie unter beliebigen Pfaden ausgeliefert wird.
+- Testen: `npx wrangler dev` im Hauptordner (liefert `/modelle` wie Cloudflare aus). `python3 -m http.server` kennt die Links ohne `.html` nicht.
+- SEO: Jede Seite hat eigenen `<title>` (max. ~60 Zeichen), `description`, `canonical`, Open-Graph- und Twitter-Tags sowie JSON-LD (Start: LocalBusiness + WebSite; Unterseiten: BreadcrumbList; ablauf: FAQPage aus den sichtbaren Fragen; modelle: Produkte mit Ab-Preis). Bei Text- oder Preisänderungen das JSON-LD mitziehen. `www` leitet per Cloudflare-Redirect-Regel (301) auf atelieraw.com.
 
 ## Struktur
 
