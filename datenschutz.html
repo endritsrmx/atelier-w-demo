@@ -24,14 +24,11 @@
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/source-sans-3-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 document.documentElement.className = 'js';
-if (location.protocol !== 'file:') {
-  ['source-sans-3-latin-400-normal', 'source-sans-3-latin-600-normal', 'cormorant-garamond-latin-500-normal'].forEach(function (f) {
-    var l = document.createElement('link'); l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2';
-    l.crossOrigin = 'anonymous'; l.href = 'assets/fonts/' + f + '.woff2'; document.head.appendChild(l);
-  });
-}
 </script>
 <link rel="stylesheet" href="assets/css/styles.css">
 <link rel="stylesheet" href="assets/css/sections.css">
@@ -39,7 +36,7 @@ if (location.protocol !== 'file:') {
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://atelieraw.com/"}, {"@type": "ListItem", "position": 2, "name": "Datenschutz", "item": "https://atelieraw.com/datenschutz"}]}</script>
 </head>
 <body>
-<a href="#inhalt" style="position:fixed;left:16px;top:-80px;z-index:100;background:#f3f0e8;color:#14283f;padding:12px 16px;font-weight:600;transition:top 160ms" data-fc="0">Zum Inhalt</a>
+<a href="#inhalt" style="position:fixed;left:16px;top:-80px;z-index:100;background:#f3f0e8;color:#14283f;padding:12px 16px;font-weight:500;transition:top 160ms" data-fc="0">Zum Inhalt</a>
 
 <header class="hd" data-dark="">
   <div class="hd-in">
@@ -59,9 +56,9 @@ if (location.protocol !== 'file:') {
   <div id="aw-menu" hidden style="position:fixed;top:var(--hd);left:0;right:0;bottom:0;background:#14283f;overflow-y:auto;overscroll-behavior:contain;padding:32px clamp(20px,4.5vw,64px) calc(32px + env(safe-area-inset-bottom))">
     <nav aria-label="Mobile Navigation">
       <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column">
-          <li style="border-bottom:1px solid rgba(197,212,228,0.18)"><a href="./" style="display:flex;justify-content:space-between;align-items:center;padding:18px 0;color:#f3f0e8;text-decoration:none;font-family:'Cormorant Garamond',Palatino,Georgia,serif;font-size:30px;font-weight:500">Start<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"></path></svg></a></li><li style="border-bottom:1px solid rgba(197,212,228,0.18)"><a href="modelle" style="display:flex;justify-content:space-between;align-items:center;padding:18px 0;color:#f3f0e8;text-decoration:none;font-family:'Cormorant Garamond',Palatino,Georgia,serif;font-size:30px;font-weight:500">Modelle<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"></path></svg></a></li><li style="border-bottom:1px solid rgba(197,212,228,0.18)"><a href="konfigurator" style="display:flex;justify-content:space-between;align-items:center;padding:18px 0;color:#f3f0e8;text-decoration:none;font-family:'Cormorant Garamond',Palatino,Georgia,serif;font-size:30px;font-weight:500">Konfigurator<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"></path></svg></a></li><li style="border-bottom:1px solid rgba(197,212,228,0.18)"><a href="sofort-verfuegbar" style="display:flex;justify-content:space-between;align-items:center;padding:18px 0;color:#f3f0e8;text-decoration:none;font-family:'Cormorant Garamond',Palatino,Georgia,serif;font-size:30px;font-weight:500">Sofort verfügbar<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"></path></svg></a></li><li style="border-bottom:1px solid rgba(197,212,228,0.18)"><a href="projekte" style="display:flex;justify-content:space-between;align-items:center;padding:18px 0;color:#f3f0e8;text-decoration:none;font-family:'Cormorant Garamond',Palatino,Georgia,serif;font-size:30px;font-weight:500">Projekte<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"></path></svg></a></li><li style="border-bottom:1px solid rgba(197,212,228,0.18)"><a href="zubehoer" style="display:flex;justify-content:space-between;align-items:center;padding:18px 0;color:#f3f0e8;text-decoration:none;font-family:'Cormorant Garamond',Palatino,Georgia,serif;font-size:30px;font-weight:500">Zubehör<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"></path></svg></a></li><li style="border-bottom:1px solid rgba(197,212,228,0.18)"><a href="ablauf" style="display:flex;justify-content:space-between;align-items:center;padding:18px 0;color:#f3f0e8;text-decoration:none;font-family:'Cormorant Garamond',Palatino,Georgia,serif;font-size:30px;font-weight:500">Ablauf<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"></path></svg></a></li><li style="border-bottom:1px solid rgba(197,212,228,0.18)"><a href="kontakt" style="display:flex;justify-content:space-between;align-items:center;padding:18px 0;color:#f3f0e8;text-decoration:none;font-family:'Cormorant Garamond',Palatino,Georgia,serif;font-size:30px;font-weight:500">Kontakt<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"></path></svg></a></li>
+          <li class="mn-li"><a href="./" class="mn-a">Start<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"></path></svg></a></li><li class="mn-li"><a href="modelle" class="mn-a">Modelle<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"></path></svg></a></li><li class="mn-li"><a href="konfigurator" class="mn-a">Konfigurator<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"></path></svg></a></li><li class="mn-li"><a href="sofort-verfuegbar" class="mn-a">Sofort verfügbar<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"></path></svg></a></li><li class="mn-li"><a href="projekte" class="mn-a">Projekte<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"></path></svg></a></li><li class="mn-li"><a href="zubehoer" class="mn-a">Zubehör<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"></path></svg></a></li><li class="mn-li"><a href="ablauf" class="mn-a">Ablauf<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"></path></svg></a></li><li class="mn-li"><a href="kontakt" class="mn-a">Kontakt<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"></path></svg></a></li>
         </ul>
-      <a href="kontakt" style="margin-top:32px;display:flex;justify-content:center;align-items:center;min-height:52px;background:#f3f0e8;color:#14283f;text-decoration:none;font-weight:600;font-size:16px;border-radius:2px">Uhr anfragen</a>
+      <a href="kontakt" style="margin-top:32px;display:flex;justify-content:center;align-items:center;min-height:52px;background:#f3f0e8;color:#14283f;text-decoration:none;font-weight:500;font-size:16px;border-radius:2px">Uhr anfragen</a>
     </nav>
   </div>
 </header>
@@ -69,55 +66,54 @@ if (location.protocol !== 'file:') {
 <main id="inhalt" tabindex="-1" style="scroll-margin-top:var(--hd);outline:none;background:#f3f0e8">
   <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,8vw,120px) clamp(20px,4.5vw,64px) clamp(64px,9vw,136px);display:flex;flex-wrap:wrap;gap:40px clamp(40px,6vw,96px)">
     <div style="flex:4 1 280px;min-width:0;display:flex;flex-direction:column;gap:24px">
-      <p style="margin:0;font-size:14px;font-weight:500;letter-spacing:0.01em;color:#28496f">Rechtliches</p>
-      <h1 style="margin:0;font-family:'Cormorant Garamond',Palatino,'Palatino Linotype',Georgia,serif;font-weight:500;font-size:clamp(2.75rem,5.6vw,5rem);line-height:1.02;letter-spacing:-0.01em">Datenschutz</h1>
+      <h1 style="margin:0;font-family:'Cormorant Garamond','Cormorant Fallback',Georgia,serif;font-weight:500;font-size:clamp(2.5rem,5.6vw,4.5rem);line-height:1.02;letter-spacing:-0.01em">Datenschutz</h1>
     </div>
 
     <div style="flex:7 1 460px;min-width:0;max-width:46em;display:flex;flex-direction:column;gap:40px">
       <section aria-labelledby="h-stelle" style="border-top:1px solid #1c1e22;padding-top:24px;display:flex;flex-direction:column;gap:12px">
-        <h2 id="h-stelle" style="margin:0;font-family:'Cormorant Garamond',Palatino,Georgia,serif;font-weight:500;font-size:clamp(1.65rem,2.4vw,2.1rem);line-height:1.12">Verantwortliche Stelle</h2>
-        <p style="margin:0;font-size:17px;line-height:1.6;overflow-wrap:anywhere;text-wrap:pretty">Atelier AW, Simone Andrianello, Einzelunternehmen, Dorfstrasse 114, 8912 Obfelden, Schweiz. E-Mail: <a href="mailto:info@atelieraw.com" style="color:#1f3a5f">info@atelieraw.com</a>, Telefon: <a href="tel:+41796367481" style="color:#1f3a5f">+41 79 636 74 81</a>. Datenschutzkontakt: Simone Andrianello, info@atelieraw.com.</p>
+        <h2 id="h-stelle" style="margin:0;font-family:'Cormorant Garamond','Cormorant Fallback',Georgia,serif;font-weight:500;font-size:clamp(1.5rem,2.2vw,2rem);line-height:1.12">Verantwortliche Stelle</h2>
+        <p style="margin:0;font-size:18px;line-height:1.6;overflow-wrap:anywhere;text-wrap:pretty">Atelier AW, Simone Andrianello, Einzelunternehmen, Dorfstrasse 114, 8912 Obfelden, Schweiz. E-Mail: <a href="mailto:info@atelieraw.com" style="color:#1f3a5f">info@atelieraw.com</a>, Telefon: <a href="tel:+41796367481" style="color:#1f3a5f">+41 79 636 74 81</a>. Datenschutzkontakt: Simone Andrianello, info@atelieraw.com.</p>
       </section>
 
       <section aria-labelledby="h-aufruf" style="border-top:1px solid #1c1e22;padding-top:24px;display:flex;flex-direction:column;gap:12px">
-        <h2 id="h-aufruf" style="margin:0;font-family:'Cormorant Garamond',Palatino,Georgia,serif;font-weight:500;font-size:clamp(1.65rem,2.4vw,2.1rem);line-height:1.12">Aufruf der Website</h2>
-        <p style="margin:0;font-size:17px;line-height:1.6;overflow-wrap:anywhere;text-wrap:pretty">Beim Aufruf werden technisch notwendige Verbindungsdaten an den Hostinganbieter übermittelt, insbesondere IP-Adresse, Zeitpunkt und angeforderte Datei. Hostinganbieter ist Cloudflare, Inc., USA. Die Website wird über das weltweite Netzwerk von Cloudflare ausgeliefert; dabei können Daten auch in den USA bearbeitet werden. Cloudflare ist nach dem Swiss-U.S. Data Privacy Framework zertifiziert. Verbindungsprotokolle dienen dem sicheren Betrieb und der Fehlersuche und werden nach wenigen Tagen gelöscht.</p>
+        <h2 id="h-aufruf" style="margin:0;font-family:'Cormorant Garamond','Cormorant Fallback',Georgia,serif;font-weight:500;font-size:clamp(1.5rem,2.2vw,2rem);line-height:1.12">Aufruf der Website</h2>
+        <p style="margin:0;font-size:18px;line-height:1.6;overflow-wrap:anywhere;text-wrap:pretty">Beim Aufruf werden technisch notwendige Verbindungsdaten an den Hostinganbieter übermittelt, insbesondere IP-Adresse, Zeitpunkt und angeforderte Datei. Hostinganbieter ist Cloudflare, Inc., USA. Die Website wird über das weltweite Netzwerk von Cloudflare ausgeliefert; dabei können Daten auch in den USA bearbeitet werden. Cloudflare ist nach dem Swiss-U.S. Data Privacy Framework zertifiziert. Verbindungsprotokolle dienen dem sicheren Betrieb und der Fehlersuche und werden nach wenigen Tagen gelöscht.</p>
       </section>
 
       <section aria-labelledby="h-schriften" style="border-top:1px solid #1c1e22;padding-top:24px;display:flex;flex-direction:column;gap:12px">
-        <h2 id="h-schriften" style="margin:0;font-family:'Cormorant Garamond',Palatino,Georgia,serif;font-weight:500;font-size:clamp(1.65rem,2.4vw,2.1rem);line-height:1.12">Schriften, Bilder und Analyse</h2>
-        <p style="margin:0;font-size:17px;line-height:1.6;text-wrap:pretty">Schriften und Bilder werden von derselben Website geladen. Es werden keine externen Schriftdienste oder Content-Delivery-Netzwerke verwendet.</p>
-        <p style="margin:0;font-size:17px;line-height:1.6;text-wrap:pretty">Die Website verwendet kein Analytics, kein Werbetracking, keine eingebetteten Kartendienste und keine nicht notwendigen Cookies. Es gibt kein Benutzerkonto und keinen Warenkorb.</p>
+        <h2 id="h-schriften" style="margin:0;font-family:'Cormorant Garamond','Cormorant Fallback',Georgia,serif;font-weight:500;font-size:clamp(1.5rem,2.2vw,2rem);line-height:1.12">Schriften, Bilder und Analyse</h2>
+        <p style="margin:0;font-size:18px;line-height:1.6;text-wrap:pretty">Schriften und Bilder werden von derselben Website geladen. Es werden keine externen Schriftdienste oder Content-Delivery-Netzwerke verwendet.</p>
+        <p style="margin:0;font-size:18px;line-height:1.6;text-wrap:pretty">Die Website verwendet kein Analytics, kein Werbetracking, keine eingebetteten Kartendienste und keine nicht notwendigen Cookies. Es gibt kein Benutzerkonto und keinen Warenkorb.</p>
       </section>
 
       <section aria-labelledby="h-konfigurator" style="border-top:1px solid #1c1e22;padding-top:24px;display:flex;flex-direction:column;gap:12px">
-        <h2 id="h-konfigurator" style="margin:0;font-family:'Cormorant Garamond',Palatino,Georgia,serif;font-weight:500;font-size:clamp(1.65rem,2.4vw,2.1rem);line-height:1.12">Konfigurator</h2>
-        <p style="margin:0;font-size:17px;line-height:1.6;text-wrap:pretty">Die Auswahl von Gehäuse, Zifferblatt, Zeigern und Band werden nur in deinem Browser verarbeitet und für die Dauer der Sitzung im Sitzungsspeicher (sessionStorage) gehalten. Sie dienen der Vorschau und, nach Übernahme, der Anfragezusammenfassung. An Atelier AW gelangen sie erst, wenn du sie mit deiner Anfrage per E-Mail sendest.</p>
+        <h2 id="h-konfigurator" style="margin:0;font-family:'Cormorant Garamond','Cormorant Fallback',Georgia,serif;font-weight:500;font-size:clamp(1.5rem,2.2vw,2rem);line-height:1.12">Konfigurator</h2>
+        <p style="margin:0;font-size:18px;line-height:1.6;text-wrap:pretty">Die Auswahl von Gehäuse, Zifferblatt, Zeigern und Band werden nur in deinem Browser verarbeitet und für die Dauer der Sitzung im Sitzungsspeicher (sessionStorage) gehalten. Sie dienen der Vorschau und, nach Übernahme, der Anfragezusammenfassung. An Atelier AW gelangen sie erst, wenn du sie mit deiner Anfrage per E-Mail sendest.</p>
       </section>
 
       <section aria-labelledby="h-formular" style="border-top:1px solid #1c1e22;padding-top:24px;display:flex;flex-direction:column;gap:12px">
-        <h2 id="h-formular" style="margin:0;font-family:'Cormorant Garamond',Palatino,Georgia,serif;font-weight:500;font-size:clamp(1.65rem,2.4vw,2.1rem);line-height:1.12">Anfrage per E-Mail und Logo-Datei</h2>
-        <p style="margin:0;font-size:17px;line-height:1.6;text-wrap:pretty">Die Website selbst speichert die Formularangaben nicht und sendet sie an keinen Server. Mit «Anfrage per E-Mail senden» öffnet sich dein E-Mail-Programm mit einer vorbereiteten Nachricht an info@atelieraw.com; erst wenn du sie dort absendest, erhält Atelier AW deine Angaben (Anlass, Gestaltung, Name, E-Mail, Telefon, Nachricht). Atelier AW verwendet sie, um deine Anfrage zu beantworten und gegebenenfalls einen Auftrag abzuwickeln, und bewahrt sie so lange auf, wie es dafür und für gesetzliche Aufbewahrungspflichten nötig ist. Die E-Mails werden über den E-Mail-Dienst von Hostpoint AG, Schweiz, empfangen. Eine Logo-Datei wird von der Website nicht gelesen oder hochgeladen; du hängst sie selbst an die E-Mail an.</p>
+        <h2 id="h-formular" style="margin:0;font-family:'Cormorant Garamond','Cormorant Fallback',Georgia,serif;font-weight:500;font-size:clamp(1.5rem,2.2vw,2rem);line-height:1.12">Anfrage per E-Mail und Logo-Datei</h2>
+        <p style="margin:0;font-size:18px;line-height:1.6;text-wrap:pretty">Die Website selbst speichert die Formularangaben nicht und sendet sie an keinen Server. Mit «Anfrage per E-Mail senden» öffnet sich dein E-Mail-Programm mit einer vorbereiteten Nachricht an info@atelieraw.com; erst wenn du sie dort absendest, erhält Atelier AW deine Angaben (Anlass, Gestaltung, Name, E-Mail, Telefon, Nachricht). Atelier AW verwendet sie, um deine Anfrage zu beantworten und gegebenenfalls einen Auftrag abzuwickeln, und bewahrt sie so lange auf, wie es dafür und für gesetzliche Aufbewahrungspflichten nötig ist. Die E-Mails werden über den E-Mail-Dienst von Hostpoint AG, Schweiz, empfangen. Eine Logo-Datei wird von der Website nicht gelesen oder hochgeladen; du hängst sie selbst an die E-Mail an.</p>
       </section>
 
       <section aria-labelledby="h-dauer" style="border-top:1px solid #1c1e22;padding-top:24px;display:flex;flex-direction:column;gap:12px">
-        <h2 id="h-dauer" style="margin:0;font-family:'Cormorant Garamond',Palatino,Georgia,serif;font-weight:500;font-size:clamp(1.65rem,2.4vw,2.1rem);line-height:1.12">Dauer</h2>
-        <p style="margin:0;font-size:17px;line-height:1.6;text-wrap:pretty">Formularangaben werden beim Neuladen oder Schliessen der Seite verworfen, der Konfiguratorzustand spätestens beim Schliessen des Browserfensters. Browser können unabhängig davon eigene Autofill-Funktionen anbieten.</p>
+        <h2 id="h-dauer" style="margin:0;font-family:'Cormorant Garamond','Cormorant Fallback',Georgia,serif;font-weight:500;font-size:clamp(1.5rem,2.2vw,2rem);line-height:1.12">Dauer</h2>
+        <p style="margin:0;font-size:18px;line-height:1.6;text-wrap:pretty">Formularangaben werden beim Neuladen oder Schliessen der Seite verworfen, der Konfiguratorzustand spätestens beim Schliessen des Browserfensters. Browser können unabhängig davon eigene Autofill-Funktionen anbieten.</p>
       </section>
 
       <section aria-labelledby="h-rechte" style="border-top:1px solid #1c1e22;padding-top:24px;display:flex;flex-direction:column;gap:12px">
-        <h2 id="h-rechte" style="margin:0;font-family:'Cormorant Garamond',Palatino,Georgia,serif;font-weight:500;font-size:clamp(1.65rem,2.4vw,2.1rem);line-height:1.12">Rechte und Kontakt</h2>
-        <p style="margin:0;font-size:17px;line-height:1.6;overflow-wrap:anywhere;text-wrap:pretty">Nach dem schweizerischen Datenschutzgesetz bestehen je nach Voraussetzungen Rechte, insbesondere auf Auskunft und Berichtigung sowie weitere gesetzliche Ansprüche. Für Datenschutzanliegen wende dich an Simone Andrianello, <a href="mailto:info@atelieraw.com" style="color:#1f3a5f">info@atelieraw.com</a>. Zudem kannst du dich beim Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB) beschweren.</p>
+        <h2 id="h-rechte" style="margin:0;font-family:'Cormorant Garamond','Cormorant Fallback',Georgia,serif;font-weight:500;font-size:clamp(1.5rem,2.2vw,2rem);line-height:1.12">Rechte und Kontakt</h2>
+        <p style="margin:0;font-size:18px;line-height:1.6;overflow-wrap:anywhere;text-wrap:pretty">Nach dem schweizerischen Datenschutzgesetz bestehen je nach Voraussetzungen Rechte, insbesondere auf Auskunft und Berichtigung sowie weitere gesetzliche Ansprüche. Für Datenschutzanliegen wende dich an Simone Andrianello, <a href="mailto:info@atelieraw.com" style="color:#1f3a5f">info@atelieraw.com</a>. Zudem kannst du dich beim Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB) beschweren.</p>
       </section>
 
       <section aria-labelledby="h-stand" style="border-top:1px solid #1c1e22;padding-top:24px;display:flex;flex-direction:column;gap:12px">
-        <h2 id="h-stand" style="margin:0;font-family:'Cormorant Garamond',Palatino,Georgia,serif;font-weight:500;font-size:clamp(1.65rem,2.4vw,2.1rem);line-height:1.12">Stand</h2>
-        <p style="margin:0;font-size:17px;line-height:1.6;overflow-wrap:anywhere">Dezember 2026.</p>
+        <h2 id="h-stand" style="margin:0;font-family:'Cormorant Garamond','Cormorant Fallback',Georgia,serif;font-weight:500;font-size:clamp(1.5rem,2.2vw,2rem);line-height:1.12">Stand</h2>
+        <p style="margin:0;font-size:18px;line-height:1.6;overflow-wrap:anywhere">Dezember 2026.</p>
       </section>
 
       <div style="border-top:1px solid rgba(28,30,34,0.25);padding-top:24px;display:flex;flex-wrap:wrap;gap:12px 24px">
-        <a href="impressum" style="display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 22px;background:#1f3a5f;color:#f3f0e8;text-decoration:none;font-weight:600;font-size:15px;border-radius:2px;transition:background 200ms,gap 200ms" data-hv="3">Zum Impressum<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"></path></svg></a>
-        <a href="./" style="display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 4px;color:#1f3a5f;text-decoration:none;font-weight:600;font-size:15px;transition:gap 200ms" data-hv="12"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M16 5H2M6 1L2 5l4 4"></path></svg>Zur Website</a>
+        <a href="impressum" style="display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 22px;background:#1f3a5f;color:#f3f0e8;text-decoration:none;font-weight:500;font-size:15px;border-radius:2px;transition:background 200ms,gap 200ms" data-hv="3">Zum Impressum<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"></path></svg></a>
+        <a href="./" style="display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 4px;color:#1f3a5f;text-decoration:none;font-weight:500;font-size:15px;transition:gap 200ms" data-hv="12"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M16 5H2M6 1L2 5l4 4"></path></svg>Zur Website</a>
       </div>
     </div>
   </div>
@@ -131,7 +127,7 @@ if (location.protocol !== 'file:') {
         <p style="margin:0;font-size:15px;line-height:1.6;color:#c5d4e4;max-width:24em">Watches and More. Wir gestalten deine Uhr.</p>
       </div>
       <nav aria-label="Fusszeile">
-        <p style="margin:0 0 14px;font-size:14px;font-weight:500;letter-spacing:0.01em;color:#c5d4e4">Navigation</p>
+        <p style="margin:0 0 14px;font-size:13px;font-weight:500;color:#c5d4e4">Navigation</p>
         <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px">
           <li><a href="./" style="display:inline-block;padding:6px 0;color:#f3f0e8;text-decoration:none;font-size:15px" data-hv="11">Start</a></li>
           <li><a href="modelle" style="display:inline-block;padding:6px 0;color:#f3f0e8;text-decoration:none;font-size:15px" data-hv="11">Modelle</a></li>
@@ -144,7 +140,7 @@ if (location.protocol !== 'file:') {
         </ul>
       </nav>
       <nav aria-label="Anlässe">
-        <p style="margin:0 0 14px;font-size:14px;font-weight:500;letter-spacing:0.01em;color:#c5d4e4">Anlässe</p>
+        <p style="margin:0 0 14px;font-size:13px;font-weight:500;color:#c5d4e4">Anlässe</p>
         <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px">
           <li><a href="uhren-mit-logo" style="display:inline-block;padding:6px 0;color:#f3f0e8;text-decoration:none;font-size:15px" data-hv="11">Uhren mit Logo</a></li>
           <li><a href="vereinsuhren" style="display:inline-block;padding:6px 0;color:#f3f0e8;text-decoration:none;font-size:15px" data-hv="11">Vereinsuhren</a></li>
@@ -152,13 +148,13 @@ if (location.protocol !== 'file:') {
         </ul>
       </nav>
       <div>
-        <p style="margin:0 0 14px;font-size:14px;font-weight:500;letter-spacing:0.01em;color:#c5d4e4">Kontakt</p>
+        <p style="margin:0 0 14px;font-size:13px;font-weight:500;color:#c5d4e4">Kontakt</p>
         <address style="font-style:normal;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.5;overflow-wrap:anywhere">
           <span>Simone Andrianello</span><span>Dorfstrasse 114</span><span>8912 Obfelden</span><span>Schweiz</span><a href="mailto:info@atelieraw.com" style="margin-top:8px;color:#f3f0e8;text-decoration:none;border-bottom:1px solid rgba(197,212,228,0.35);align-self:flex-start" data-hv="11">info@atelieraw.com</a><a href="tel:+41796367481" style="color:#f3f0e8;text-decoration:none;border-bottom:1px solid rgba(197,212,228,0.35);align-self:flex-start" data-hv="11">+41 79 636 74 81</a><a href="https://www.instagram.com/atelieraw_watches/" target="_blank" rel="noopener noreferrer" aria-label="Atelier AW auf Instagram: @atelieraw_watches (öffnet in neuem Tab)" style="color:#f3f0e8;text-decoration:none;border-bottom:1px solid rgba(197,212,228,0.35);align-self:flex-start" data-hv="11">Instagram</a><span style="margin-top:8px;color:#c5d4e4">Nur mit Voranmeldung</span>
         </address>
       </div>
       <div>
-        <p style="margin:0 0 14px;font-size:14px;font-weight:500;letter-spacing:0.01em;color:#c5d4e4">Rechtliches</p>
+        <p style="margin:0 0 14px;font-size:13px;font-weight:500;color:#c5d4e4">Rechtliches</p>
         <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px">
           <li><a href="impressum" style="display:inline-block;padding:6px 0;color:#f3f0e8;font-size:15px" data-hv="11">Impressum</a></li>
           <li><a href="datenschutz" style="display:inline-block;padding:6px 0;color:#f3f0e8;font-size:15px" data-hv="11">Datenschutz</a></li>

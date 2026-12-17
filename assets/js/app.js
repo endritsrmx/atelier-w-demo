@@ -568,7 +568,7 @@
       var h4 = mk('h4', 'margin:0;font-size:14px;font-weight:500;letter-spacing:0.01em;color:#28496f', r.title);
       if (withEdit) {
         var head = mk('div', 'display:flex;justify-content:space-between;align-items:center;gap:12px');
-        var btn = mk('button', 'min-height:44px;padding:0 6px;background:none;border:0;color:#1f3a5f;font:600 14px \'Source Sans 3\',sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer', 'Bearbeiten');
+        var btn = mk('button', 'min-height:44px;padding:0 6px;background:none;border:0;color:#1f3a5f;font:500 14px \'Source Sans 3\',sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer', 'Bearbeiten');
         btn.type = 'button'; btn.setAttribute('aria-label', r.title + ' bearbeiten');
         btn.addEventListener('click', function () { goStep(r.step); });
         head.appendChild(h4); head.appendChild(btn); box.appendChild(head);
