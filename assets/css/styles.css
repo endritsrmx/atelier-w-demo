@@ -10,10 +10,14 @@
 @font-face{font-family:"Source Sans 3";font-style:normal;font-weight:500;font-display:swap;src:url("../fonts/source-sans-3-latin-500-normal.woff2") format("woff2")}
 @font-face{font-family:"Source Sans 3";font-style:normal;font-weight:600;font-display:swap;src:url("../fonts/source-sans-3-latin-600-normal.woff2") format("woff2")}
 
+/* Ersatzschriften mit angepassten Massen: Titel und Text springen nicht, wenn die Webschrift nachlädt */
+@font-face{font-family:"Cormorant Fallback";src:local("Georgia");size-adjust:87.3%;ascent-override:105.4%;descent-override:33.2%;line-gap-override:0%}
+@font-face{font-family:"Source Sans Fallback";src:local("Arial"),local("ArialMT");size-adjust:92.7%;ascent-override:110.1%;descent-override:43.2%;line-gap-override:0%}
 /* ── Grundlagen ── */
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;scrollbar-gutter:stable}
-body{margin:0;background:#f3f0e8;color:#1c1e22;font-family:"Source Sans 3","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+body{margin:0;background:#f3f0e8;color:#1c1e22;font-family:"Source Sans 3","Source Sans Fallback",Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-x:clip}
 *,*::before,*::after{box-sizing:border-box}
+h1,h2,h3,h4,h5,h6,dt,strong,b,th{font-weight:500}
 [hidden]{display:none!important}
 a{color:#1f3a5f;text-underline-offset:3px}
 @media (hover: hover) and (pointer: fine){a:hover{color:#2e5a88}}
@@ -66,7 +70,7 @@ button{touch-action:manipulation}
 .opt{border-color:rgba(28,30,34,0.22);background:transparent}
 .opt.is-checked{border-color:#1c1e22;background:#ffffff}
 .opt-t{font-weight:400}
-.opt.is-checked .opt-t{font-weight:600}
+.opt.is-checked .opt-t{font-weight:500}
 /* Häkchen fest rechts in der Karte, mit reserviertem Platz. Mindestbreite je nach Inhalt (140, mit Untertitel 156, mit Bildmuster 172 px) und kleinere Bildmuster,
    damit auch fett gesetzte Wörter wie «Sonnenschliff» oder «Rechteckig» ohne Trennung hineinpassen (geprüft 900–1440 px). */
 .opt-ck{display:none;position:absolute;top:calc(50% - 5px);right:12px;pointer-events:none}
@@ -82,7 +86,7 @@ button{touch-action:manipulation}
 /* ── Anfrage ── */
 [aria-invalid="true"]{border-color:#a13a2a!important}
 .step-li{font-weight:400;color:#5c6570}
-.step-li[aria-current="step"]{font-weight:600;color:#1c1e22}
+.step-li[aria-current="step"]{font-weight:500;color:#1c1e22}
 @media (min-width: 1120px){.cfg-aside{position:-webkit-sticky;position:sticky;top:calc(var(--hd) + 24px)}}
 
 /* ── FAQ: Inhalt blendet weich ein (nur Transform/Opacity) ── */
@@ -115,12 +119,12 @@ html[data-intro="full"] .brand img{opacity:0}
 @media (max-width: 1119px){.hd .brand img{height:46px}}
 .hd-nav{align-items:center;gap:40px}
 .hd-links{display:flex;gap:32px;list-style:none;margin:0;padding:0}
-.hd-links a{position:relative;display:block;padding:12px 0;color:#dfe7ef;text-decoration:none;font-size:14px;font-weight:600;letter-spacing:0.05em;transition:color 200ms}
+.hd-links a{position:relative;display:block;padding:12px 0;color:#dfe7ef;text-decoration:none;font-size:14px;font-weight:500;transition:color 200ms}
 .hd-links a[aria-current="true"]{color:#ffffff}
 .hd .nav-line{position:absolute;left:0;right:0;bottom:5px;height:1px;background:linear-gradient(90deg,#9aa6b0,#f4f6f8 45%,#c5ced6);transform-origin:left;transform:scaleX(0);transition:transform 260ms cubic-bezier(0.22,1,0.36,1)}
 .hd-links a[aria-current="true"] .nav-line{transform:scaleX(1)}
 /* Stahl-Button: seitlich gebürstetes Licht, feine Querstruktur */
-.hd-cta{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 22px;color:#14283f;text-decoration:none;font-size:14px;font-weight:600;letter-spacing:0.02em;border-radius:2px;
+.hd-cta{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 22px;color:#14283f;text-decoration:none;font-size:14px;font-weight:500;border-radius:2px;
   background:repeating-linear-gradient(0deg,rgba(255,255,255,0.10) 0 1px,rgba(120,134,148,0.05) 1px 2px),linear-gradient(90deg,#b7c1ca 0%,#e9eef1 22%,#f9fbfc 38%,#d3dae0 58%,#eef2f5 78%,#bcc6ce 100%);
   border:1px solid #8d99a3;
   box-shadow:inset 0 1px 0 rgba(255,255,255,0.85),inset 0 -1px 0 rgba(78,89,101,0.30),0 1px 2px rgba(5,10,16,0.40)}
@@ -132,8 +136,8 @@ html[data-intro="full"] .brand img{opacity:0}
 .hd-edge{position:absolute;left:0;right:0;bottom:0;height:2px;pointer-events:none;
   background:linear-gradient(90deg,#3e4954 0%,#7d8a97 8%,#c5ced6 18%,#f4f6f8 28%,#aab5c0 40%,#dfe5ea 55%,#f8fafb 63%,#9aa6b0 76%,#6f7c89 90%,#3e4954 100%);
   box-shadow:0 -1px 0 rgba(5,10,16,0.55),0 1px 0 rgba(5,10,16,0.5)}
-.hd-menu{align-items:center;gap:10px;min-height:44px;padding:0 4px;background:none;border:0;color:#f3f0e8;font:600 14px "Source Sans 3",sans-serif;letter-spacing:0.05em;cursor:pointer}
-.hd-back{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 4px;color:#dfe7ef;text-decoration:none;font-size:14px;font-weight:600;letter-spacing:0.05em;transition:color 200ms}
+.hd-menu{align-items:center;gap:10px;min-height:44px;padding:0 4px;background:none;border:0;color:#f3f0e8;font:500 15px "Source Sans 3",sans-serif;cursor:pointer}
+.hd-back{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 4px;color:#dfe7ef;text-decoration:none;font-size:14px;font-weight:500;transition:color 200ms}
 @media (hover: hover) and (pointer: fine){
   .hd-links a:hover,.hd-back:hover{color:#ffffff}
   .hd-links a:hover .nav-line{transform:scaleX(1)}
@@ -256,7 +260,7 @@ html[data-intro="full"] .brand img{opacity:0}
 .sl-frame{position:relative;aspect-ratio:16/9;background:#14283f;overflow:hidden}
 .sl-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.06);transition:transform 7s cubic-bezier(.25,.1,.25,1)}
 .sl-slide.is-active .sl-frame img{transform:scale(1)}
-.sl-badge{position:absolute;top:14px;left:14px;pointer-events:none;padding:4px 8px;background:rgba(16,24,32,0.86);color:#f3f0e8;font-size:12px;font-weight:600;letter-spacing:0.06em}
+.sl-badge{position:absolute;top:14px;left:14px;pointer-events:none;padding:4px 8px;background:rgba(16,24,32,0.86);color:#f3f0e8;font-size:12px;font-weight:500;}
 .sl-text{flex:5 1 320px;min-width:0;max-width:520px}
 .sl-text>*{opacity:0;transform:translateY(14px);transition:opacity 700ms ease,transform 700ms cubic-bezier(.2,.7,.2,1)}
 .sl-slide.is-active .sl-text>*{opacity:1;transform:none}
@@ -267,7 +271,7 @@ html[data-intro="full"] .brand img{opacity:0}
 .sl-nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
 .sl-tabs{display:flex;flex:1 1 auto;gap:clamp(12px,2vw,28px);min-width:0}
 .sl-tab{flex:1 1 0;min-width:0;min-height:44px;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:0;background:none;border:0;cursor:pointer;text-align:left;font:inherit;color:#5c6570}
-.sl-tab-l{font-size:14px;font-weight:500;letter-spacing:0.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color 250ms}
+.sl-tab-l{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color 250ms}
 .sl-tab.is-active .sl-tab-l,.sl-tab:hover .sl-tab-l{color:#1f3a5f}
 .sl-bar{display:block;height:2px;background:rgba(28,30,34,0.14);overflow:hidden;border-radius:2px}
 .sl-bar span{display:block;height:100%;width:100%;background:#1f3a5f;transform:scaleX(0);transform-origin:left}
@@ -277,5 +281,5 @@ html[data-intro="full"] .brand img{opacity:0}
 .sl-prev svg{transform:rotate(180deg)}
 .sl-tab:focus-visible,.sl-arrow:focus-visible{outline:2px solid #1f3a5f;outline-offset:4px}
 @media (hover:hover) and (pointer:fine){.sl-arrow:hover{background:#1f3a5f;color:#f3f0e8;border-color:#1f3a5f}}
-@media (max-width:640px){.sl-arrows{display:none}.sl-tab-l{font-size:11px;letter-spacing:0.06em}.sl-slide{gap:24px}}
+@media (max-width:640px){.sl-arrows{display:none}.sl-tab-l{font-size:11px;}.sl-slide{gap:24px}}
 @media (prefers-reduced-motion:reduce){.sl-slide,.sl-slide.is-active,.sl-text>*,.sl-frame img{transition:none!important;transform:none!important}}
