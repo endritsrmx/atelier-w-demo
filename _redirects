@@ -1,0 +1,27 @@
+# Kanonische URLs ohne .html und ohne Schrägstrich am Ende, dauerhaft (301)
+/index.html  /  301
+/index  /  301
+/ablauf.html  /ablauf  301
+/ablauf/  /ablauf  301
+/datenschutz.html  /datenschutz  301
+/datenschutz/  /datenschutz  301
+/impressum.html  /impressum  301
+/impressum/  /impressum  301
+/konfigurator.html  /konfigurator  301
+/konfigurator/  /konfigurator  301
+/kontakt.html  /kontakt  301
+/kontakt/  /kontakt  301
+/modelle.html  /modelle  301
+/modelle/  /modelle  301
+/projekte.html  /projekte  301
+/projekte/  /projekte  301
+/sofort-verfuegbar.html  /sofort-verfuegbar  301
+/sofort-verfuegbar/  /sofort-verfuegbar  301
+/uhr-mit-gravur.html  /uhr-mit-gravur  301
+/uhr-mit-gravur/  /uhr-mit-gravur  301
+/uhren-mit-logo.html  /uhren-mit-logo  301
+/uhren-mit-logo/  /uhren-mit-logo  301
+/vereinsuhren.html  /vereinsuhren  301
+/vereinsuhren/  /vereinsuhren  301
+/zubehoer.html  /zubehoer  301
+/zubehoer/  /zubehoer  301

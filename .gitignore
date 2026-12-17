@@ -16,3 +16,6 @@ projekt/videos/promo-quelle/assets/*.npy
 projekt/videos/promo-quelle/assets/p2-*
 
 .DS_Store
+
+# lokaler Zustand von wrangler dev
+.wrangler/
