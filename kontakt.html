@@ -124,13 +124,13 @@ document.documentElement.className = 'js';
               <div style="display:flex;flex-wrap:wrap;gap:24px">
                 <div style="flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:8px">
                   <label for="f-stueck" style="font-size:15px;font-weight:500">Stückzahl <span style="font-weight:400;color:#5c6570">(Pflicht)</span></label>
-                  <input id="f-stueck" type="number" inputmode="numeric" min="1" max="9999" step="1" value="1" aria-invalid="false" aria-describedby="h-stueck" aria-required="true" style="width:100%;min-height:50px;padding:12px 14px;font:400 17px 'Source Sans 3',sans-serif;color:#1c1e22;background:#ffffff;border:1px solid #7d848c;border-radius:2px;font-variant-numeric:tabular-nums">
+                  <input id="f-stueck" enterkeyhint="next" type="number" inputmode="numeric" min="1" max="9999" step="1" value="1" aria-invalid="false" aria-describedby="h-stueck" aria-required="true" style="width:100%;min-height:50px;padding:12px 14px;font:400 17px 'Source Sans 3',sans-serif;color:#1c1e22;background:#ffffff;border:1px solid #7d848c;border-radius:2px;font-variant-numeric:tabular-nums">
                   <p id="h-stueck" style="margin:0;font-size:15px;line-height:1.5;color:#5c6570">Wunschstückzahl – die mögliche Mindestmenge wird persönlich geklärt.</p>
                   <div data-if="er.stueck" style="display:contents" hidden><p id="e-stueck" style="margin:0;font-size:15px;font-weight:500;color:#a13a2a">Fehler: <span data-t="er.stueck"></span></p></div>
                 </div>
                 <div style="flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:8px">
                   <label for="f-termin" style="font-size:15px;font-weight:500">Wunschtermin <span style="font-weight:400;color:#5c6570">(optional)</span></label>
-                  <input id="f-termin" type="text" maxlength="80" placeholder="z. B. Juni 2027" style="width:100%;min-height:50px;padding:12px 14px;font:400 17px 'Source Sans 3',sans-serif;color:#1c1e22;background:#ffffff;border:1px solid #7d848c;border-radius:2px">
+                  <input id="f-termin" enterkeyhint="next" type="text" maxlength="80" placeholder="z. B. Juni 2027" style="width:100%;min-height:50px;padding:12px 14px;font:400 17px 'Source Sans 3',sans-serif;color:#1c1e22;background:#ffffff;border:1px solid #7d848c;border-radius:2px">
                 </div>
               </div>
             </div>
@@ -174,17 +174,17 @@ document.documentElement.className = 'js';
               <h3 id="step-h-3" tabindex="-1" style="margin:0;font-family:'Cormorant Garamond','Cormorant Fallback',Georgia,serif;font-weight:500;font-size:clamp(1.5rem,2.2vw,2rem);outline:none">Kontakt</h3>
               <div style="display:flex;flex-direction:column;gap:8px">
                 <label for="f-name" style="font-size:15px;font-weight:500">Name <span style="font-weight:400;color:#5c6570">(Pflicht)</span></label>
-                <input id="f-name" type="text" maxlength="80" autocomplete="name" aria-invalid="false" aria-required="true" style="width:100%;min-height:50px;padding:12px 14px;font:400 17px 'Source Sans 3',sans-serif;color:#1c1e22;background:#ffffff;border:1px solid #7d848c;border-radius:2px">
+                <input id="f-name" enterkeyhint="next" type="text" maxlength="80" autocomplete="name" aria-invalid="false" aria-required="true" style="width:100%;min-height:50px;padding:12px 14px;font:400 17px 'Source Sans 3',sans-serif;color:#1c1e22;background:#ffffff;border:1px solid #7d848c;border-radius:2px">
                 <div data-if="er.name" style="display:contents" hidden><p id="e-name" style="margin:0;font-size:15px;font-weight:500;color:#a13a2a">Fehler: <span data-t="er.name"></span></p></div>
               </div>
               <div style="display:flex;flex-direction:column;gap:8px">
                 <label for="f-email" style="font-size:15px;font-weight:500">E-Mail <span style="font-weight:400;color:#5c6570">(Pflicht)</span></label>
-                <input id="f-email" type="email" maxlength="120" autocomplete="email" aria-invalid="false" aria-required="true" style="width:100%;min-height:50px;padding:12px 14px;font:400 17px 'Source Sans 3',sans-serif;color:#1c1e22;background:#ffffff;border:1px solid #7d848c;border-radius:2px">
+                <input id="f-email" enterkeyhint="next" type="email" maxlength="120" autocomplete="email" aria-invalid="false" aria-required="true" style="width:100%;min-height:50px;padding:12px 14px;font:400 17px 'Source Sans 3',sans-serif;color:#1c1e22;background:#ffffff;border:1px solid #7d848c;border-radius:2px">
                 <div data-if="er.email" style="display:contents" hidden><p id="e-email" style="margin:0;font-size:15px;font-weight:500;color:#a13a2a">Fehler: <span data-t="er.email"></span></p></div>
               </div>
               <div style="display:flex;flex-direction:column;gap:8px">
                 <label for="f-tel" style="font-size:15px;font-weight:500">Telefon <span style="font-weight:400;color:#5c6570">(optional)</span></label>
-                <input id="f-tel" type="tel" maxlength="40" autocomplete="tel" style="width:100%;min-height:50px;padding:12px 14px;font:400 17px 'Source Sans 3',sans-serif;color:#1c1e22;background:#ffffff;border:1px solid #7d848c;border-radius:2px">
+                <input id="f-tel" enterkeyhint="next" type="tel" maxlength="40" autocomplete="tel" style="width:100%;min-height:50px;padding:12px 14px;font:400 17px 'Source Sans 3',sans-serif;color:#1c1e22;background:#ffffff;border:1px solid #7d848c;border-radius:2px">
               </div>
               <p style="margin:0;font-size:15px;line-height:1.5;color:#5c6570">Deine Angaben gehen erst an das Atelier, wenn du die E-Mail absendest. Weitere Informationen findest du unter <a href="datenschutz" target="_blank" rel="noopener" style="font-weight:500">Datenschutz<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap"> (öffnet in neuem Fenster, deine Angaben bleiben erhalten)</span></a>.</p>
             </div>

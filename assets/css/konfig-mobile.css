@@ -15,12 +15,12 @@
   #cfg #watch-img{padding:6px 0!important;min-height:0;align-items:center}
   #cfg .watch-box{height:100%;width:auto;max-width:100%;aspect-ratio:7/10}
   #cfg .stage-inner > div:nth-last-child(2){padding-top:8px!important;gap:0!important}
-  #cfg .stage-inner > div:nth-last-child(2) > p:first-child{font-size:11px!important;line-height:1.4}
+  #cfg .stage-inner > div:nth-last-child(2) > p:first-child{font-size:12px!important;line-height:1.4}
   #cfg .stage-inner > div:nth-last-child(2) > p:not(:first-child){display:none}
   #cfg .km-options{padding:0 16px 18px!important;gap:0!important;background:#f3f0e8!important;min-height:326px}
   #cfg .km-tabs{position:sticky;top:calc(var(--hd) + clamp(300px,40svh,390px));z-index:11;background:#f3f0e8;display:flex;flex:none;gap:18px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #1f3a5f25;white-space:nowrap;margin:0 -16px;padding:0 16px}
   .km-tabs::-webkit-scrollbar{display:none}
-  #cfg .km-tabs button{flex:none;min-height:52px;padding:0 1px;border:0;border-bottom:2px solid transparent;background:none;color:#727b84;font:500 15px 'Source Sans 3',sans-serif;transition:color 240ms,border-color 240ms}
+  #cfg .km-tabs button{flex:none;min-height:52px;min-width:44px;padding:0 1px;border:0;border-bottom:2px solid transparent;background:none;color:#727b84;font:500 15px 'Source Sans 3',sans-serif;transition:color 240ms,border-color 240ms}
   #cfg .km-tabs button[aria-selected=true]{color:#1f3a5f;border-bottom-color:#1f3a5f}
   #cfg .km-meta{display:block;margin:18px 0 12px;font-size:13px;font-weight:500;color:#28496f}
   #cfg .km-panel{display:none!important}
@@ -40,14 +40,14 @@
   #cfg .km-actions{display:none!important;margin-top:4px;padding-top:0!important;border:0!important;gap:0!important}
   #cfg[data-km-last="1"] .km-actions{display:flex!important}
   #cfg[data-km-last="1"] .km-next{display:none}
-  #cfg .km-note{display:block;font-size:11px;line-height:1.45;color:#65717c;margin:14px 0 0}
+  #cfg .km-note{display:block;font-size:12px;line-height:1.45;color:#65717c;margin:14px 0 0}
   #cfg .km-panel input[type=text]{font-size:16px!important}
   #cfg .km-panel > p{font-size:12px!important}
   @keyframes km-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 }
 @media(max-width:899px){
   #cfg .km-panel[hidden]{display:none!important}
-  #cfg .opt .opt-sub{font-size:11px;line-height:1.2}
+  #cfg .opt .opt-sub{font-size:12px;line-height:1.25}
   #cfg .cfg-price-v{font-size:32px}
   #cfg .stage-inner > div:first-child{justify-content:space-between!important;flex-wrap:nowrap!important;gap:10px!important;min-width:0}
   #cfg .stage-inner > div:first-child > div[role=group]{flex:none}
@@ -60,7 +60,7 @@
 /* Mehrere Auswahlgruppen pro Schritt (z. B. Zifferblatt: Farbe, Ausführung, Indizes): Gruppentitel mobil sichtbar */
 @media(max-width:899px){
   #cfg fieldset.km-panel.km-active{margin-bottom:10px}
-  #cfg fieldset legend{position:static!important;width:auto!important;height:auto!important;overflow:visible!important;clip-path:none!important;margin:6px 0 2px;font-size:11px}
+  #cfg fieldset legend{position:static!important;width:auto!important;height:auto!important;overflow:visible!important;clip-path:none!important;margin:6px 0 2px;font-size:12px}
   #cfg .opt > span.opt-img{width:52px!important;height:52px!important}
 }
 /* Wenig Höhe (Handy quer): Vorschau links mitlaufend, Schritte rechts */
