@@ -23,7 +23,7 @@
 .mod-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(28px,3vw,40px)}
 .mod-card{display:flex;flex-direction:column;gap:22px;min-width:0}
 .mod-fig{margin:0;display:flex;flex-direction:column;gap:10px}
-.mod-fig figcaption{font-size:13px;color:#5c6570}
+.mod-fig figcaption{font-size:14px;color:#5c6570}
 .mod-ph,.lg-ph{position:relative;aspect-ratio:4/5;background:#e7e2d6;overflow:hidden}
 .mod-ph img,.lg-ph img,.prj-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 900ms cubic-bezier(.22,1,.36,1)}
 .mod-body{display:flex;flex-direction:column;gap:14px;flex:1}
@@ -49,7 +49,7 @@
 /* Projekte */
 .prj{flex-direction:row;flex-wrap:wrap;align-items:center;gap:clamp(40px,6vw,104px)}
 .prj-fig{flex:6 1 420px;min-width:0;margin:0;display:flex;flex-direction:column;gap:12px}
-.prj-fig figcaption{font-size:13px;color:#c5d4e4}
+.prj-fig figcaption{font-size:14px;color:#c5d4e4}
 .prj-ph{position:relative;aspect-ratio:1/1;max-height:640px;background:#14283f;overflow:hidden}
 .prj-body{flex:5 1 340px;min-width:0;max-width:520px;display:flex;flex-direction:column;gap:24px}
 .prj-lead{margin:0;font-size:18px;line-height:1.6;color:#e6edf3;text-wrap:pretty}
@@ -97,7 +97,7 @@
 /* Projekte: zwei Tourbillon-Fotos nebeneinander (mobil untereinander) */
 .prj-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
 .prj-pair figure{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
-.prj-pair figcaption{font-size:13px;color:#c5d4e4}
+.prj-pair figcaption{font-size:14px;color:#c5d4e4}
 @media (max-width:639px){.prj-pair{grid-template-columns:1fr}}
 .prj-list li span:last-child{text-align:right}
 /* Zubehör: Produktkarten mit Bildern */
@@ -106,7 +106,7 @@
 .zb-fig{margin:0 0 4px;display:flex;flex-direction:column;gap:8px}
 .zb-ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:#e7e2d6}
 .zb-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 900ms cubic-bezier(.22,1,.36,1)}
-.zb-cap,.zb-thumbs figcaption,.zb-variants figcaption,.zb-detail figcaption{font-size:13px;line-height:1.4;color:#5c6570}
+.zb-cap,.zb-thumbs figcaption,.zb-variants figcaption,.zb-detail figcaption{font-size:14px;line-height:1.4;color:#5c6570}
 .zb-thumbs,.zb-variants{list-style:none;margin:0;padding:0;display:flex;gap:12px}
 .zb-thumbs figure,.zb-variants figure,.zb-detail{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
 .zb-th{width:96px;aspect-ratio:1/1;overflow:hidden;background:#e7e2d6;border:1px solid rgba(31,58,95,.1)}

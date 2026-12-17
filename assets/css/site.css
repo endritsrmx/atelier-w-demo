@@ -7,19 +7,17 @@
 .mn-a{display:flex;justify-content:space-between;align-items:center;padding:18px 0;color:#f3f0e8;text-decoration:none;font-family:'Cormorant Garamond','Cormorant Fallback',Georgia,serif;font-size:30px;font-weight:500}
 .hd-cta[aria-current="page"]{box-shadow:0 0 0 1px rgba(255,255,255,.6)}
 /* Seitenkopf */
-.ph{position:relative;overflow:hidden;background:radial-gradient(120% 140% at 85% 0%,#2c587f 0%,#1a3354 45%,#101820 100%);color:#f3f0e8;scroll-margin-top:var(--hd);outline:none}
-.ph::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 1px,transparent 1px 7px);pointer-events:none}
+.ph{position:relative;overflow:hidden;background:linear-gradient(180deg,#1c3858 0%,#14283f 100%);color:#f3f0e8;scroll-margin-top:var(--hd);outline:none}
 .ph-in{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:clamp(48px,7vw,104px) clamp(20px,4.5vw,64px) clamp(44px,6vw,88px);display:flex;flex-direction:column;gap:18px}
 .ph-crumb{display:flex;gap:10px;font-size:13px;font-weight:500;color:#c5d4e4}
 .ph-crumb a{color:#c5d4e4;text-decoration:none;border-bottom:1px solid rgba(197,212,228,.35)}
 .ph-crumb span[aria-hidden]{opacity:.5}
 .ph-h{margin:0;font-family:'Cormorant Garamond','Cormorant Fallback',Georgia,serif;font-weight:500;font-size:clamp(2.5rem,5.6vw,4.5rem);line-height:1.02;letter-spacing:-.01em;text-wrap:balance;max-width:16em}
 .ph-lead{margin:0;max-width:36em;font-size:clamp(18px,1.6vw,20px);line-height:1.55;color:#e6edf3;text-wrap:pretty}
-.ph-line{position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(197,212,228,.6),transparent);transform-origin:left;animation:ph-line 1.4s cubic-bezier(.22,1,.36,1) .2s both}
+.ph-line{position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(197,212,228,.24)}
 .ph-in>*{animation:ph-up .8s cubic-bezier(.22,1,.36,1) both}
 .ph-in>*:nth-child(2){animation-delay:.08s}.ph-in>*:nth-child(3){animation-delay:.16s}
 @keyframes ph-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes ph-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce){.ph-in>*,.ph-line{animation:none}}
 /* Teaser auf der Startseite */
 .tz-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:clamp(20px,2.5vw,32px)}
