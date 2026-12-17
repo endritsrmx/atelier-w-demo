@@ -111,7 +111,8 @@ html[data-intro="full"] .brand img{opacity:0}
 :root{--hd:84px}
 @media (max-width: 1119px){:root{--hd:72px}}
 .hd{position:sticky;top:0;z-index:50;height:var(--hd);
-  background:linear-gradient(100deg,rgba(255,255,255,0) 18%,rgba(255,255,255,0.055) 42%,rgba(255,255,255,0) 66%),linear-gradient(180deg,#27496f 0%,#1f3a5f 55%,#183352 100%);
+  /* nur deckender Verlauf: eine halbtransparente Ebene darüber lässt iOS-Safari die Statusleiste creme statt blau färben */
+  background:linear-gradient(180deg,#27496f 0%,#1f3a5f 55%,#183352 100%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,0.08),0 8px 22px rgba(5,10,16,0.22)}
 .hd-in{position:relative;max-width:1280px;height:100%;margin:0 auto;padding:0 clamp(20px,4.5vw,64px);display:flex;align-items:center;justify-content:space-between;gap:40px}
 .hd .brand{display:flex;align-items:center;flex:none;padding:6px 0}
@@ -272,7 +273,8 @@ html[data-intro="full"] .brand img{opacity:0}
 .sl-tabs{display:flex;flex:1 1 auto;gap:clamp(12px,2vw,28px);min-width:0}
 .sl-tab{flex:1 1 0;min-width:0;min-height:44px;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:0;background:none;border:0;cursor:pointer;text-align:left;font:inherit;color:#5c6570}
 .sl-tab-l{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color 250ms}
-.sl-tab.is-active .sl-tab-l,.sl-tab:hover .sl-tab-l{color:#1f3a5f}
+.sl-tab.is-active .sl-tab-l{color:#1f3a5f}
+@media (hover:hover) and (pointer:fine){.sl-tab:hover .sl-tab-l{color:#1f3a5f}}
 .sl-bar{display:block;height:2px;background:rgba(28,30,34,0.14);overflow:hidden;border-radius:2px}
 .sl-bar span{display:block;height:100%;width:100%;background:#1f3a5f;transform:scaleX(0);transform-origin:left}
 .sl-tab.is-done .sl-bar span{transform:scaleX(1)}
@@ -283,3 +285,16 @@ html[data-intro="full"] .brand img{opacity:0}
 @media (hover:hover) and (pointer:fine){.sl-arrow:hover{background:#1f3a5f;color:#f3f0e8;border-color:#1f3a5f}}
 @media (max-width:640px){.sl-arrows{display:none}.sl-tab-l{font-size:11px;}.sl-slide{gap:24px}}
 @media (prefers-reduced-motion:reduce){.sl-slide,.sl-slide.is-active,.sl-text>*,.sl-frame img{transition:none!important;transform:none!important}}
+
+/* ── Touch ── */
+/* sofortiger Klick ohne Doppeltipp-Verzögerung */
+a,button,[role=button],[role=tab],label,summary,select,input[type=radio],input[type=checkbox]{touch-action:manipulation}
+/* Bedienelemente: kein Markieren des Labels und kein Callout bei langem Drücken (Fliesstext bleibt markierbar) */
+button,[role=button],[role=tab],.opt,.vbtn,.sl-tab,.hd-cta,.km-next{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media (pointer:coarse){
+  /* Tap-Flächen mindestens 44 px */
+  #aw-footer ul a{padding:12px 0!important}
+  #aw-footer ul{gap:0!important}
+  .aw-hero-pause{min-height:44px;min-width:44px}
+  .sl-tab-l{font-size:13px!important}
+}

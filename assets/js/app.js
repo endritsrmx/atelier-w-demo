@@ -5,6 +5,8 @@
 (function () {
   'use strict';
   var d = document;
+  // iOS Safari zeigt :active nur, wenn ein touchstart-Listener existiert; leer und passiv, kostet nichts
+  d.addEventListener('touchstart', function () {}, { passive: true });
   function $(s, r) { return (r || d).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); }
   function mq(q) { return window.matchMedia ? window.matchMedia(q) : { matches: false }; }
