@@ -28,7 +28,7 @@
   root.querySelector('.sl-next').addEventListener('click',function(){show(cur+1,true);});
   root.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){show(cur+1,true);}else if(e.key==='ArrowLeft'){show(cur-1,true);}});
   var sx=null,sy=null;
-  stage.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+  stage.addEventListener('touchstart',function(e){if(e.touches.length>1){sx=null;return;}sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
   stage.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3){show(cur+(dx<0?1:-1),true);}sx=null;},{passive:true});
   inView=true; restart();
   document.addEventListener('visibilitychange',function(){ if(document.hidden) pause(); else resume(); });

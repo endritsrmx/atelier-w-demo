@@ -2,10 +2,10 @@
 <html lang="de-CH" class="no-js">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Personalisierte Uhren mit Logo und Gravur | Atelier AW</title>
 <meta name="description" content="Atelier AW aus Obfelden ZH gestaltet personalisierte Uhren für Vereine, Firmen und private Anlässe: mit Logo, Gravur und Automatikwerk, ab CHF 495.–.">
-<meta name="theme-color" content="#1f3a5f">
+<meta name="theme-color" content="#27496f">
 <link rel="canonical" href="https://atelieraw.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Atelier AW">
@@ -51,7 +51,7 @@ document.documentElement.className = 'js';
 </head>
 <body>
 <div id="aw-intro"><div class="intro-bg" aria-hidden="true"></div></div>
-<a href="#inhalt" style="position:fixed;left:16px;top:-80px;z-index:100;background:#f3f0e8;color:#14283f;padding:12px 16px;font-weight:500;transition:top 160ms" data-fc="0">Zum Inhalt</a>
+<a href="#inhalt" style="position:fixed;left:max(16px,env(safe-area-inset-left));top:-80px;z-index:100;background:#f3f0e8;color:#14283f;padding:12px 16px;font-weight:500;transition:top 160ms" data-fc="0">Zum Inhalt</a>
 
 <header class="hd" data-dark="">
   <div class="hd-in">
@@ -68,7 +68,7 @@ document.documentElement.className = 'js';
     </button>
   </div>
   <span class="hd-edge" aria-hidden="true"></span>
-  <div id="aw-menu" hidden style="position:fixed;top:var(--hd);left:0;right:0;bottom:0;background:#14283f;overflow-y:auto;overscroll-behavior:contain;padding:32px clamp(20px,4.5vw,64px) calc(32px + env(safe-area-inset-bottom))">
+  <div id="aw-menu" hidden style="position:fixed;top:var(--hd);left:0;right:0;bottom:0;background:#14283f;overflow-y:auto;overscroll-behavior:contain;padding:32px var(--gx) calc(32px + env(safe-area-inset-bottom))">
     <nav aria-label="Mobile Navigation">
       <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column">
           <li class="mn-li"><a href="./" class="mn-a">Start<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"></path></svg></a></li><li class="mn-li"><a href="modelle" class="mn-a">Modelle<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"></path></svg></a></li><li class="mn-li"><a href="konfigurator" class="mn-a">Konfigurator<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"></path></svg></a></li><li class="mn-li"><a href="sofort-verfuegbar" class="mn-a">Sofort verfügbar<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"></path></svg></a></li><li class="mn-li"><a href="projekte" class="mn-a">Projekte<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"></path></svg></a></li><li class="mn-li"><a href="zubehoer" class="mn-a">Zubehör<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"></path></svg></a></li><li class="mn-li"><a href="ablauf" class="mn-a">Ablauf<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"></path></svg></a></li><li class="mn-li"><a href="kontakt" class="mn-a">Kontakt<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"></path></svg></a></li>
@@ -88,7 +88,7 @@ document.documentElement.className = 'js';
     <div class="aw-hero-shade"></div>
   </div>
   <button type="button" class="aw-hero-pause" id="aw-hero-pause" aria-pressed="false" hidden><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path class="i-pause" d="M3 1.5v9M9 1.5v9" stroke="currentColor" stroke-width="1.6" fill="none"/><path class="i-play" d="M3 1.5l7 4.5-7 4.5z" fill="currentColor"/></svg><span>Video anhalten</span></button>
-  <div class="aw-hero-in" style="position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:clamp(48px,7vw,112px) clamp(20px,4.5vw,64px) clamp(56px,7vw,112px);display:flex;flex-wrap:wrap;align-items:center;gap:clamp(40px,5vw,80px)">
+  <div class="aw-hero-in" style="position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:clamp(48px,7vw,112px) var(--gx) clamp(56px,7vw,112px);display:flex;flex-wrap:wrap;align-items:center;gap:clamp(40px,5vw,80px)">
     <div style="flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:28px">
       <p style="margin:0;font-size:13px;font-weight:500;color:#c5d4e4">Watches and More aus Obfelden, Schweiz</p>
       <h1 id="hero-h" style="margin:0;font-family:'Cormorant Garamond','Cormorant Fallback',Georgia,serif;font-weight:500;font-size:clamp(2.5rem,5.6vw,4.5rem);line-height:1.04;letter-spacing:-0.01em;text-wrap:balance">Personalisierte Uhren mit Logo und Gravur</h1>
@@ -134,7 +134,7 @@ document.documentElement.className = 'js';
 </section>
 
 <section id="anlaesse" aria-labelledby="anl-h" style="scroll-margin-top:var(--hd);background:#f3f0e8">
-  <div style="max-width:1280px;margin:0 auto;padding:clamp(64px,9vw,136px) clamp(20px,4.5vw,64px)">
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(64px,9vw,136px) var(--gx)">
     <div style="display:flex;flex-wrap:wrap;gap:24px 64px;align-items:end;margin-bottom:clamp(40px,5vw,72px)">
       <div style="flex:1 1 420px;min-width:0">
         <h2 id="anl-h" style="margin:0;font-family:'Cormorant Garamond','Cormorant Fallback',Georgia,serif;font-weight:500;font-size:clamp(2rem,3.6vw,3rem);line-height:1.06;text-wrap:balance">Für Clubs, Firmen und einzelne Menschen</h2>
@@ -162,7 +162,7 @@ document.documentElement.className = 'js';
 </section>
 
 <section id="atelier" data-dark="" aria-labelledby="at-h" style="scroll-margin-top:var(--hd);background:#101820;color:#f3f0e8">
-  <div style="max-width:1440px;margin:0 auto;padding:clamp(64px,9vw,136px) clamp(20px,4.5vw,64px);display:flex;flex-wrap:wrap;align-items:center;gap:clamp(40px,6vw,104px)">
+  <div style="max-width:1440px;margin:0 auto;padding:clamp(64px,9vw,136px) var(--gx);display:flex;flex-wrap:wrap;align-items:center;gap:clamp(40px,6vw,104px)">
     <figure style="flex:7 1 480px;min-width:0;margin:0;display:flex;flex-direction:column;gap:12px">
       <div class="ph-frame" style="position:relative;aspect-ratio:5/4;background:#14283f;overflow:hidden">
         <img width="1440" height="1152" src="assets/img/echt/atelier-kollektion-5x4.webp" srcset="assets/img/echt/atelier-kollektion-5x4-720.webp 720w, assets/img/echt/atelier-kollektion-5x4.webp 1440w" sizes="(min-width: 1000px) 56vw, 100vw" alt="Uhren von Atelier AW nebeneinander in einer Holzbox mit Wildlederkissen" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
@@ -179,7 +179,7 @@ document.documentElement.className = 'js';
   </div>
 </section>
 <section id="personalisierte-uhren" aria-labelledby="pu-h" style="scroll-margin-top:var(--hd);background:#fbfaf6">
-  <div style="max-width:1280px;margin:0 auto;padding:clamp(64px,8vw,120px) clamp(20px,4.5vw,64px);display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,80px)">
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(64px,8vw,120px) var(--gx);display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,80px)">
     <div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:16px">
       <h2 id="pu-h" style="margin:0;font-family:'Cormorant Garamond','Cormorant Fallback',Georgia,serif;font-weight:500;font-size:clamp(2rem,3.6vw,3rem);line-height:1.08;text-wrap:balance">Personalisierte Uhren aus der Schweiz</h2>
     </div>
@@ -191,7 +191,7 @@ document.documentElement.className = 'js';
   </div>
 </section>
 <section id="haeufige-fragen" aria-labelledby="hf-h" style="scroll-margin-top:var(--hd);background:#f3f0e8">
-  <div style="max-width:1280px;margin:0 auto;padding:clamp(64px,8vw,120px) clamp(20px,4.5vw,64px);display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,80px)">
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(64px,8vw,120px) var(--gx);display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,80px)">
     <div style="flex:1 1 320px;min-width:0">
       <h2 id="hf-h" style="margin:0;font-family:'Cormorant Garamond','Cormorant Fallback',Georgia,serif;font-weight:500;font-size:clamp(2rem,3.6vw,3rem);line-height:1.08;text-wrap:balance">Häufige Fragen</h2>
     </div>
@@ -226,7 +226,7 @@ document.documentElement.className = 'js';
 </main>
 
 <footer id="aw-footer" data-dark="" style="background:#101820;color:#f3f0e8">
-  <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,7vw,96px) clamp(20px,4.5vw,64px) calc(32px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:48px">
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,7vw,96px) var(--gx) calc(32px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:48px">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:40px 32px">
       <div style="display:flex;flex-direction:column;gap:20px">
         <img src="assets/logo/atelier-w-logo-white.svg" alt="Atelier AW" width="104" height="70" style="display:block;height:70px;width:auto;align-self:flex-start">

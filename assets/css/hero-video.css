@@ -10,7 +10,7 @@
 .aw-hero-media video.is-on{opacity:1}
 .aw-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,24,32,.96) 0%,rgba(16,24,32,.86) 40%,rgba(16,24,32,.3) 64%,rgba(16,24,32,0) 82%),linear-gradient(180deg,rgba(16,24,32,0) 58%,rgba(16,24,32,.92) 100%)}
 .aw-hero .aw-hero-in{min-height:min(78svh,760px)}
-.aw-hero-pause{position:absolute;z-index:2;right:clamp(20px,4.5vw,64px);top:clamp(16px,2.4vw,28px);display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;background:rgba(16,24,32,.55);color:#c5d4e4;border:1px solid rgba(197,212,228,.35);border-radius:2px;font:500 13px 'Source Sans 3',sans-serif;cursor:pointer;transition:color 200ms,border-color 200ms,background 200ms}
+.aw-hero-pause{position:absolute;z-index:2;right:var(--gx);top:clamp(16px,2.4vw,28px);display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;background:rgba(16,24,32,.55);color:#c5d4e4;border:1px solid rgba(197,212,228,.35);border-radius:2px;font:500 13px 'Source Sans 3',sans-serif;cursor:pointer;transition:color 200ms,border-color 200ms,background 200ms}
 .aw-hero-pause .i-play{display:none}
 .aw-hero-pause[aria-pressed="true"] .i-play{display:inline}.aw-hero-pause[aria-pressed="true"] .i-pause{display:none}
 .aw-hero-pause:focus-visible{outline:2px solid #f3f0e8;outline-offset:3px}
