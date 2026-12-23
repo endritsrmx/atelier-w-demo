@@ -2,11 +2,11 @@
 <html lang="de-CH" class="no-js">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Seite nicht gefunden – Atelier AW</title>
 <meta name="description" content="Diese Seite gibt es nicht. Weiter zur Startseite oder zu den Modellen von Atelier AW.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#1f3a5f">
+<meta name="theme-color" content="#27496f">
 <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
@@ -21,7 +21,7 @@ document.documentElement.className = 'js';
 <link rel="stylesheet" href="/assets/css/site.css">
 </head>
 <body>
-<a href="#inhalt" style="position:fixed;left:16px;top:-80px;z-index:100;background:#f3f0e8;color:#14283f;padding:12px 16px;font-weight:500;transition:top 160ms" data-fc="0">Zum Inhalt</a>
+<a href="#inhalt" style="position:fixed;left:max(16px,env(safe-area-inset-left));top:-80px;z-index:100;background:#f3f0e8;color:#14283f;padding:12px 16px;font-weight:500;transition:top 160ms" data-fc="0">Zum Inhalt</a>
 
 <header class="hd" data-dark="">
   <div class="hd-in">
@@ -38,7 +38,7 @@ document.documentElement.className = 'js';
     </button>
   </div>
   <span class="hd-edge" aria-hidden="true"></span>
-  <div id="aw-menu" hidden style="position:fixed;top:var(--hd);left:0;right:0;bottom:0;background:#14283f;overflow-y:auto;overscroll-behavior:contain;padding:32px clamp(20px,4.5vw,64px) calc(32px + env(safe-area-inset-bottom))">
+  <div id="aw-menu" hidden style="position:fixed;top:var(--hd);left:0;right:0;bottom:0;background:#14283f;overflow-y:auto;overscroll-behavior:contain;padding:32px var(--gx) calc(32px + env(safe-area-inset-bottom))">
     <nav aria-label="Mobile Navigation">
       <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column">
           <li class="mn-li"><a href="/" class="mn-a">Start<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"></path></svg></a></li><li class="mn-li"><a href="/modelle" class="mn-a">Modelle<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"></path></svg></a></li><li class="mn-li"><a href="/konfigurator" class="mn-a">Konfigurator<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"></path></svg></a></li><li class="mn-li"><a href="/sofort-verfuegbar" class="mn-a">Sofort verfügbar<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"></path></svg></a></li><li class="mn-li"><a href="/projekte" class="mn-a">Projekte<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"></path></svg></a></li><li class="mn-li"><a href="/zubehoer" class="mn-a">Zubehör<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"></path></svg></a></li><li class="mn-li"><a href="/ablauf" class="mn-a">Ablauf<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"></path></svg></a></li><li class="mn-li"><a href="/kontakt" class="mn-a">Kontakt<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"></path></svg></a></li>
@@ -50,7 +50,7 @@ document.documentElement.className = 'js';
 
 
 <main id="inhalt" tabindex="-1" style="scroll-margin-top:var(--hd);outline:none;background:#f3f0e8">
-  <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,8vw,120px) clamp(20px,4.5vw,64px) clamp(64px,9vw,136px);display:flex;flex-wrap:wrap;gap:40px clamp(40px,6vw,96px)">
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,8vw,120px) var(--gx) clamp(64px,9vw,136px);display:flex;flex-wrap:wrap;gap:40px clamp(40px,6vw,96px)">
     <div style="flex:4 1 280px;min-width:0;display:flex;flex-direction:column;gap:24px">
       <p style="margin:0;font-size:13px;font-weight:500;color:#28496f">404</p>
       <h1 style="margin:0;font-family:'Cormorant Garamond','Cormorant Fallback',Georgia,serif;font-weight:500;font-size:clamp(2.5rem,5.6vw,4.5rem);line-height:1.02;letter-spacing:-0.01em">Diese Seite gibt es nicht (mehr).</h1>
@@ -68,7 +68,7 @@ document.documentElement.className = 'js';
 </main>
 
 <footer id="aw-footer" data-dark="" style="background:#101820;color:#f3f0e8">
-  <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,7vw,96px) clamp(20px,4.5vw,64px) calc(32px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:48px">
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,7vw,96px) var(--gx) calc(32px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:48px">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:40px 32px">
       <div style="display:flex;flex-direction:column;gap:20px">
         <img src="/assets/logo/atelier-w-logo-white.svg" alt="Atelier AW" width="104" height="70" style="display:block;height:70px;width:auto;align-self:flex-start">

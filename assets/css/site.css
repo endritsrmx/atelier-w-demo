@@ -8,7 +8,7 @@
 .hd-cta[aria-current="page"]{box-shadow:0 0 0 1px rgba(255,255,255,.6)}
 /* Seitenkopf */
 .ph{position:relative;overflow:hidden;background:linear-gradient(180deg,#1c3858 0%,#14283f 100%);color:#f3f0e8;scroll-margin-top:var(--hd);outline:none}
-.ph-in{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:clamp(48px,7vw,104px) clamp(20px,4.5vw,64px) clamp(44px,6vw,88px);display:flex;flex-direction:column;gap:18px}
+.ph-in{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:clamp(48px,7vw,104px) var(--gx) clamp(44px,6vw,88px);display:flex;flex-direction:column;gap:18px}
 .ph-crumb{display:flex;gap:10px;font-size:13px;font-weight:500;color:#c5d4e4}
 .ph-crumb a{color:#c5d4e4;text-decoration:none;border-bottom:1px solid rgba(197,212,228,.35)}
 .ph-crumb span[aria-hidden]{opacity:.5}

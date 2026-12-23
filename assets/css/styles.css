@@ -107,13 +107,14 @@ html[data-intro="full"] .brand img{opacity:0}
 @media (hover: hover) and (pointer: fine){#aw-intro-skip:hover{color:#f3f0e8!important;border-color:rgba(197,212,228,0.55)!important}}
 
 /* ── Header: Metallblau mit Stahlkante ── */
-:root{--hd:84px}
-@media (max-width: 1119px){:root{--hd:72px}}
-.hd{position:sticky;top:0;z-index:50;height:var(--hd);
+/* --sat: Aussparung oben (Notch); --gx: seitlicher Rand, im Querformat mindestens so breit wie die Aussparung */
+:root{--sat:env(safe-area-inset-top,0px);--hd:calc(84px + var(--sat));--gx:max(clamp(20px,4.5vw,64px),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
+@media (max-width: 1119px){:root{--hd:calc(72px + var(--sat))}}
+.hd{position:sticky;top:0;z-index:50;height:var(--hd);box-sizing:border-box;padding-top:var(--sat);
   /* nur deckender Verlauf: eine halbtransparente Ebene darüber lässt iOS-Safari die Statusleiste creme statt blau färben */
   background:linear-gradient(180deg,#27496f 0%,#1f3a5f 55%,#183352 100%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,0.08),0 8px 22px rgba(5,10,16,0.22)}
-.hd-in{position:relative;max-width:1280px;height:100%;margin:0 auto;padding:0 clamp(20px,4.5vw,64px);display:flex;align-items:center;justify-content:space-between;gap:40px}
+.hd-in{position:relative;max-width:1280px;height:100%;margin:0 auto;padding:0 var(--gx);display:flex;align-items:center;justify-content:space-between;gap:40px}
 .hd .brand{display:flex;align-items:center;flex:none;padding:6px 0}
 .hd .brand img{display:block;height:54px;width:auto}
 @media (max-width: 1119px){.hd .brand img{height:46px}}
@@ -249,7 +250,7 @@ html[data-intro="full"] .brand img{opacity:0}
 
 /* Geschichten-Slider */
 .sl{display:flex;flex-direction:column;gap:clamp(24px,3vw,40px)}
-.sl-stage{display:grid;touch-action:pan-y}
+.sl-stage{display:grid;touch-action:pan-y pinch-zoom}
 .sl-slide{grid-area:1/1;display:flex;flex-wrap:wrap;align-items:center;gap:clamp(28px,5vw,88px);opacity:0;visibility:hidden;transition:opacity 900ms cubic-bezier(.4,0,.2,1),visibility 0s linear 900ms;scroll-margin-top:calc(var(--hd) + 24px)}
 .sl-slide.is-active{opacity:1;visibility:visible;transition:opacity 900ms cubic-bezier(.4,0,.2,1),visibility 0s}
 .sl-fig{flex:7 1 460px;min-width:0;margin:0;display:flex;flex-direction:column;gap:12px}
@@ -286,7 +287,7 @@ html[data-intro="full"] .brand img{opacity:0}
 /* sofortiger Klick ohne Doppeltipp-Verzögerung */
 a,button,[role=button],[role=tab],label,summary,select,input[type=radio],input[type=checkbox]{touch-action:manipulation}
 /* Bedienelemente: kein Markieren des Labels und kein Callout bei langem Drücken (Fliesstext bleibt markierbar) */
-button,[role=button],[role=tab],.opt,.vbtn,.sl-tab,.hd-cta,.km-next{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button,[role=button],[role=tab],.opt,.vbtn,.sl-tab,.hd-cta,.km-next,.sx-btn,.cta-ghost,.mn-a,a[data-hv="0"],a[data-hv="1"],a[data-hv="3"]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 @media (pointer:coarse){
   /* Tap-Flächen mindestens 44 px */
   #aw-footer ul a{padding:12px 0!important}
@@ -294,3 +295,18 @@ button,[role=button],[role=tab],.opt,.vbtn,.sl-tab,.hd-cta,.km-next{-webkit-user
   .aw-hero-pause{min-height:44px;min-width:44px}
   .sl-tab-l{font-size:13px!important}
 }
+/* Druck-Feedback für alles, was sonst nur einen Hover-Zustand hat: beim Aufsetzen sofort, beim Loslassen weich */
+@media (hover:none),(pointer:coarse){
+  .sx-btn:active,.km-next:active{background:#28496f!important}
+  .sx-btn.sx-btn-l:active{background:#ffffff!important;color:#14283f}
+  .sx-link:active{border-color:#1f3a5f}
+  .cta-ghost.cta-ghost:active{background:rgba(243,240,232,.1)!important}
+  .aw-hero-pause:active,#aw-intro-skip:active{color:#f3f0e8!important;border-color:rgba(197,212,228,.7)!important;background:rgba(16,24,32,.8)!important}
+  .sl-arrow:active{background:#1f3a5f;color:#f3f0e8;border-color:#1f3a5f}
+  .mn-a,.hd-menu,.hd .brand{transition:opacity 160ms ease-out}
+  .tz-a:active,.mn-a:active,.hd-menu:active,.hd .brand:active,.vbtn:active,.opt:active,.sl-tab:active,.km-tabs button:active{opacity:.62}
+  .sx-btn:active,.km-next:active,.cta-ghost:active,.aw-hero-pause:active,.sl-arrow:active,.tz-a:active,.mn-a:active,.hd-menu:active,.hd .brand:active,.vbtn:active,.opt:active,.sl-tab:active,.km-tabs button:active,.hd-cta:active,[data-hv]:active{transition-duration:0s!important}
+}
+/* Offenes Menü: Safari färbt den Bereich hinter der Adressleiste nach dem Element am unteren Rand. Ohne diesen Streifen
+   trifft es den hellen Knopf «Uhr anfragen», und unter dem Menü erscheint ein cremefarbener Balken. */
+#aw-menu::after{content:"";position:fixed;left:0;right:0;bottom:0;height:max(16px,env(safe-area-inset-bottom,0px));background:#14283f;pointer-events:none}

@@ -1,7 +1,7 @@
 /* Schritt-Ansicht bis 899 px; ab 900 px läuft die Desktop-Vorschau mit (styles.css, .stage-inner sticky). */
 .km-tabs,.km-meta,.km-next,.km-note{display:none}
 @media(max-width:899px){
-  #konfigurator > div{padding:36px 20px!important}
+  #konfigurator > div{padding:36px max(20px,env(safe-area-inset-left),env(safe-area-inset-right))!important}
   #konfigurator > div > div:first-child{gap:14px!important;margin-bottom:24px!important}
   #konfigurator > div > div:first-child > p{font-size:16px!important;line-height:1.45!important}
   #konfigurator > div > div:first-child > div > p{margin-bottom:10px!important}
@@ -18,7 +18,7 @@
   #cfg .stage-inner > div:nth-last-child(2) > p:first-child{font-size:12px!important;line-height:1.4}
   #cfg .stage-inner > div:nth-last-child(2) > p:not(:first-child){display:none}
   #cfg .km-options{padding:0 16px 18px!important;gap:0!important;background:#f3f0e8!important;min-height:326px}
-  #cfg .km-tabs{position:sticky;top:calc(var(--hd) + clamp(300px,40svh,390px));z-index:11;background:#f3f0e8;display:flex;flex:none;gap:18px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #1f3a5f25;white-space:nowrap;margin:0 -16px;padding:0 16px}
+  #cfg .km-tabs{position:sticky;top:calc(var(--hd) + clamp(300px,40svh,390px));z-index:11;background:#f3f0e8;display:flex;flex:none;gap:18px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;border-bottom:1px solid #1f3a5f25;white-space:nowrap;margin:0 -16px;padding:0 16px}
   .km-tabs::-webkit-scrollbar{display:none}
   #cfg .km-tabs button{flex:none;min-height:52px;min-width:44px;padding:0 1px;border:0;border-bottom:2px solid transparent;background:none;color:#727b84;font:500 15px 'Source Sans 3',sans-serif;transition:color 240ms,border-color 240ms}
   #cfg .km-tabs button[aria-selected=true]{color:#1f3a5f;border-bottom-color:#1f3a5f}
@@ -27,7 +27,7 @@
   #cfg .km-panel.km-active{display:block!important;animation:km-in 240ms ease-out}
   #cfg div.km-panel.km-active{display:flex!important;margin:0 0 18px}
   #cfg fieldset legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  #cfg fieldset > div{flex-wrap:nowrap!important;gap:8px!important;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 8px;margin:0 -4px;scrollbar-width:thin}
+  #cfg fieldset > div{flex-wrap:nowrap!important;gap:8px!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:4px 4px 8px;margin:0 -4px;scrollbar-width:thin}
   #cfg .opt{flex:0 0 78px!important;min-height:93px!important;padding:0 2px!important;border:0!important;gap:10px!important;flex-direction:column;justify-content:flex-start;background:transparent!important;scroll-snap-align:start}
   #cfg .opt > span[aria-hidden]{width:52px!important;height:52px!important;margin:0;outline:2px solid transparent;outline-offset:3px;transition:outline-color 240ms}
   #cfg .opt.is-checked > span[aria-hidden]{outline-color:#1f3a5f}
