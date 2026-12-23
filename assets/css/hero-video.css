@@ -1,14 +1,13 @@
-/* Startseite, Hero: ruhiger Bildwechsel aus echten Fotos (Liste in assets/js/hero-video.js).
-   Desktop: Bilder in der rechten Hälfte, nach links weich in den dunklen Grund auslaufend; Text links.
-   Mobil: Bild oben über die ganze Breite, Text darüber mit kräftigem Verlauf. */
+/* Startseite, Hero: Tourbillon-Video als Loop (14 s, ohne Ton), geladen von assets/js/hero-video.js.
+   Desktop: Video rechts, nach links weich in den dunklen Grund auslaufend; Text links.
+   Mobil: quadratischer Ausschnitt oben über die ganze Breite, Text darüber mit kräftigem Verlauf. */
 .aw-hero>div:not(.aw-hero-bg){position:relative;z-index:1}
 .aw-hero-bg{position:absolute;inset:0;z-index:0;background:#101820}
-.aw-hero-slides{position:absolute;top:0;right:0;bottom:0;width:min(62%,1040px);overflow:hidden;
+.aw-hero-media{position:absolute;top:0;right:0;bottom:0;width:78%;overflow:hidden;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%);mask-image:linear-gradient(90deg,transparent 0,#000 34%)}
-.aw-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
-.aw-slide.is-on{opacity:1}
-.aw-slide img,.aw-slide video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;transform:scale(1);transition:transform 7.4s linear}
-.aw-slide.is-on img,.aw-slide.is-on video{transform:scale(1.045)}
+.aw-hero-media img,.aw-hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:20% 50%;display:block}
+.aw-hero-media video{opacity:0;transition:opacity 600ms ease}
+.aw-hero-media video.is-on{opacity:1}
 .aw-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,24,32,.96) 0%,rgba(16,24,32,.86) 40%,rgba(16,24,32,.3) 64%,rgba(16,24,32,0) 82%),linear-gradient(180deg,rgba(16,24,32,0) 58%,rgba(16,24,32,.92) 100%)}
 .aw-hero .aw-hero-in{min-height:min(78svh,760px)}
 .aw-hero-pause{position:absolute;z-index:2;right:clamp(20px,4.5vw,64px);top:clamp(16px,2.4vw,28px);display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;background:rgba(16,24,32,.55);color:#c5d4e4;border:1px solid rgba(197,212,228,.35);border-radius:2px;font:500 13px 'Source Sans 3',sans-serif;cursor:pointer;transition:color 200ms,border-color 200ms,background 200ms}
@@ -17,9 +16,9 @@
 .aw-hero-pause:focus-visible{outline:2px solid #f3f0e8;outline-offset:3px}
 @media (hover:hover) and (pointer:fine){.aw-hero-pause:hover{color:#f3f0e8;border-color:rgba(197,212,228,.7);background:rgba(16,24,32,.75)}}
 @media (max-width:760px){
- .aw-hero-slides{left:0;width:auto;bottom:auto;height:min(100vw,72svh);-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}
- .aw-hero-shade{background:linear-gradient(180deg,rgba(16,24,32,.5) 0%,rgba(16,24,32,.78) 38%,rgba(16,24,32,.94) 62%,#101820 100%)}
+ .aw-hero-media{left:0;width:auto;bottom:auto;height:min(100vw,72svh);-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}
+ .aw-hero-shade{background:linear-gradient(180deg,rgba(16,24,32,.08) 0%,rgba(16,24,32,.16) 18%,rgba(16,24,32,.74) 34%,rgba(16,24,32,.8) 42%,rgba(16,24,32,.94) 62%,#101820 100%)}
  .aw-hero .aw-hero-in{min-height:auto;padding-top:min(52vw,320px)!important}
  .aw-hero-pause span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 }
-@media (prefers-reduced-motion:reduce){.aw-slide,.aw-slide img,.aw-slide video{transition:none}.aw-slide.is-on img{transform:none}}
+@media (prefers-reduced-motion:reduce){.aw-hero-media video{display:none}}
