@@ -51,23 +51,18 @@ assets/icons/                Favicon und Apple-Touch-Icon
 
 ## Hero (Startseite)
 
-Gesteuert von **`assets/js/hero-video.js`**. Oben in der Datei steht die Liste `SLIDES`:
+Tourbillon-Video als Loop (14 s, ohne Ton), gesteuert von **`assets/js/hero-video.js`**.
 
-```js
-var SLIDES = [
-  { img: 'hero-tourbillon-1x1', ... },   // erstes Bild, steht auch direkt im HTML (schnelles Laden)
-  { img: 'hero-aw-sport-1x1', ... },
-  { img: 'hero-oktagon-blau-1x1', ... },
-  { img: 'hero-rotor-1x1', ... },
-  { video: 'assets/video/hero-fraesen-1x1', poster: 'assets/video/hero-fraesen-poster', ... }
-];
-var HOLD = 5500, FADE = 1400;   // Standzeit und Überblendung in ms
-```
+| Datei in `assets/video/` | Zweck |
+|---|---|
+| `hero-tourbillon.webm`, `hero-tourbillon.mp4` | Desktop, 1920×1080 (WebM zuerst, MP4 als Ersatz) |
+| `hero-tourbillon-720.mp4` | Handy bis 760 px, 720×720 |
+| `hero-tourbillon-poster.webp`, `hero-tourbillon-poster-720.webp` | Standbild (Bild 0 des Videos), steht direkt im HTML |
 
-- Weiteres Bild: Datei `name.webp` (1440 px, quadratisch) und `name-720.webp` unter `assets/img/echt/` ablegen, Eintrag in `SLIDES` ergänzen.
-- Handy (bis 760 px) lädt nur die 720-px-Versionen. Das nächste Bild wird jeweils vorgeladen.
-- Der Bildwechsel startet erst nach dem Intro, pausiert im Hintergrund-Tab und über den Knopf «Bildwechsel anhalten».
-- «Bewegung reduzieren»: nur das erste Bild, kein Zoom, kein Wechsel.
+- Das Video lädt erst nach dem Intro und pausiert im Hintergrund-Tab, ausserhalb des Sichtbereichs und über den Knopf «Video anhalten».
+- «Bewegung reduzieren» oder Datensparmodus: nur das Standbild, das Video wird nicht geladen.
+- Cloudflare beantwortet Range-Anfragen nicht mit 206, Safari braucht das aber für `<video>`. Darum lädt das Skript die ganze Datei und spielt sie aus dem Speicher ab.
+- Der frühere Bildwechsel (Fotos und Fräsvideo) liegt in der Git-Historie. Seine Dateien `hero-*-1x1` und `hero-fraesen-*` sind noch vorhanden, aber nicht mehr eingebunden.
 
 ## Intro
 

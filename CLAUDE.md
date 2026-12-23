@@ -19,7 +19,7 @@ Statische Demo-Website für «Atelier AW», ein Schweizer Atelier für personali
 | `assets/css/` | `styles.css` (Grundlagen, Header, Konfigurator-Modell, Hover-Regeln) plus `site.css`, `sections.css`, `hero-video.css`, `konfig-mobile.css` |
 | `assets/js/` | `app.js` (Menü, Konfigurator, Formular, FAQ), `intro.js` (Intro, Zeiten in Tabelle `T`), `slider.js`, `hero-video.js`, `konfig-mobile.js` |
 | `assets/img/` | Bilder als WebP (je volle Grösse und `-720`/`-480`). `echt/` und `modelle/` sind echte Fotos, der Rest sind erzeugte Bilder |
-| `assets/video/` | Hero-Hintergrundvideo (Loop, 12 s) mit Poster |
+| `assets/video/` | Hero-Video Tourbillon (Loop, 14 s; Desktop und Handy) mit Standbild |
 | `README.md` | Intro-Zeiten und Konfigurator-Modell im Detail. Die Dateiliste dort beschreibt noch die frühere Onepage-Fassung |
 | `projekt/` | Material ausserhalb der Website: Design-Leinwand, Werkzeuge, Videos, Bildprompts (siehe `projekt/README.md`). Wird von Pages mit ausgeliefert, ist aber nirgends verlinkt |
 
