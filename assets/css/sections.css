@@ -93,7 +93,13 @@
 .is-paused .w-sec{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.w-rotor,.w-sec{animation:none}}
 .w-fade{transition:opacity 320ms}
-.lg-grid-2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));max-width:900px}
+/* Sofort verfügbar: drei Spalten, Tablet zwei, Handy eine */
+.lg-grid-3{grid-template-columns:minmax(0,1fr)}
+@media (min-width:640px){.lg-grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1000px){.lg-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.lg-ph-leer{display:grid;place-items:center}
+.lg-ph-leer p{margin:0;font-size:16px;color:#5c6570}
+.lg-pl{display:block;font-size:13px;font-weight:400;color:#5c6570}
 /* Projekte: zwei Tourbillon-Fotos nebeneinander (mobil untereinander) */
 .prj-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
 .prj-pair figure{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
