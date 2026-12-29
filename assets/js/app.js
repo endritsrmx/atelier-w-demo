@@ -43,7 +43,7 @@
   var MODEL_OPTS = [{ id: 'classicostahl', label: 'AW-Classico', sub: 'Edelstahl · 36 / 40 mm' }, { id: 'classico', label: 'AW-Classico Titanio', sub: 'Titan T2 · 36 / 39 mm' }, { id: 'wsport', label: 'AW-Sport', sub: 'Stahl oder PVD · 40 mm · Lünette' }];
   var KASE = [{ id: 'stahl', label: 'Stahl', sub: 'gebürstet und poliert' }, { id: 'pvd', label: 'Schwarz PVD', sub: 'beschichtet' }]; // nur AW-Sport
   var BEZEL = [{ id: 'alu', label: 'Aluminium', sub: 'matt' }, { id: 'keramik', label: 'Keramik', sub: 'glänzend' }];
-  var FINISH = [{ id: 'sonnenschliff', label: 'Sonnenschliff', img: 'finish-sonnenschliff' }, { id: 'struktur', label: 'Struktur', sub: 'gehämmert', img: 'finish-struktur' }];
+  var FINISH = [{ id: 'sonnenschliff', label: 'Sonnenschliff', img: 'finish-sonnenschliff' }, { id: 'verlauf', label: 'Farbverlauf', sub: 'Rand schwarz' }, { id: 'struktur', label: 'Struktur', sub: 'gehämmert', img: 'finish-struktur' }];
   var IDX = [{ id: 'rund', label: 'Rund', img: 'index-rund' }, { id: 'rechteckig', label: 'Rechteckig', img: 'index-rechteckig' }, { id: 'roemisch', label: 'Römische Ziffern', img: 'index-roemisch' }];
   var HCOL = [{ id: 'silber', label: 'Silber', c: '#e6eaee', s: '#8f9aa5' }, { id: 'gold', label: 'Gold', c: '#d6b06a', s: '#8a6a32' }, { id: 'schwarz', label: 'Schwarz', c: '#1b1d20', s: '#c5ced6' }];
   var HSHAPE = [{ id: 'stab', label: 'Stab' }, { id: 'dauphine', label: 'Dauphine' }, { id: 'schwert', label: 'Schwert' }]; // Namen als Vorschlag
@@ -165,6 +165,7 @@
       '<svg class="opt-ck" aria-hidden="true" width="14" height="10" viewBox="0 0 14 10" fill="none" stroke="#1f3a5f" stroke-width="1.5" style="margin-left:auto;flex:none"><path d="M1 5l4 4 8-8"></path></svg></label>';
   }
   function imgSw(name) { return '<span aria-hidden="true" class="opt-img" style="flex:none;width:40px;height:40px;border-radius:50%;background:#1c1e22 url(assets/img/konfigurator/' + name + '.webp) center/cover no-repeat;box-shadow:inset 0 0 0 1px rgba(28,30,34,0.25)"></span>'; }
+  function verlaufSw() { return '<span aria-hidden="true" class="opt-img" style="flex:none;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle,rgba(8,9,11,0) 38%,#08090b 72%),conic-gradient(#5f8fb4,#28496f 12%,#5f8fb4 25%,#28496f 38%,#5f8fb4 50%,#28496f 62%,#5f8fb4 75%,#28496f 88%,#5f8fb4);box-shadow:inset 0 0 0 1px rgba(28,30,34,0.25)"></span>'; }
   function handSw(id) {
     var p = id === 'stab' ? 'M10 20V4.5a1 1 0 0 1 2 0V20z' : id === 'dauphine' ? 'M11 2 13.2 18 11 21 8.8 18z' : 'M11 1.5 12.8 5 12.4 18H9.6L9.2 5z';
     return '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" style="flex:none"><circle cx="11" cy="11" r="10.5" fill="#1f3a5f"/><path d="' + p + '" fill="#e6eaee"/></svg>';
@@ -178,7 +179,7 @@
       fill('model', MODEL_OPTS, function (o) { return sw(o.id === 'classico' ? 'linear-gradient(135deg,#c9c6c0,#8d8a85 55%,#b9b6b0)' : 'linear-gradient(135deg,#eef2f5,#9aa6b0 50%,#d8dee3)'); });
       fill('size', m.sizes.map(function (s) { return { id: s.id, label: m.metal + ' ' + s.label, sub: s.sub + ', Armband ' + s.strapW + ' mm' }; }), function () { return sw(cfg.model === 'classico' ? 'linear-gradient(135deg,#c9c6c0,#8d8a85)' : 'linear-gradient(135deg,#eef2f5,#9aa6b0)'); });
       fill('kase', KASE, function (o) { return sw(o.id === 'pvd' ? 'linear-gradient(135deg,#4a4f56,#16181b 55%,#2b2f34)' : 'linear-gradient(135deg,#eef2f5,#9aa6b0 50%,#d8dee3)'); });
-      fill('finish', FINISH, function (o) { return imgSw(o.img); });
+      fill('finish', FINISH, function (o) { return o.img ? imgSw(o.img) : verlaufSw(); });
       fill('idx', IDX, function (o) { return imgSw(o.img); });
       fill('hcol', HCOL, function (o) { return sw('linear-gradient(135deg,' + shade(o.c, 0.35) + ',' + o.c + ' 55%,' + o.s + ')'); });
       fill('hshape', HSHAPE, function (o) { return handSw(o.id); });
@@ -295,7 +296,7 @@
     return o;
   }
   function dialSvg() {
-    var dr = size().dr, dl = dial(), light = !!dl.light, o = '';
+    var dr = size().dr, dl = dial(), light = !!dl.light && cfg.finish !== 'verlauf', o = '';
     var ink = light ? '#24303c' : '#f2f5f7', hc0 = byId(HCOL, cfg.hcol), idx = cfg.hcol === 'gold' ? hc0.c : (light ? 'url(#g-steel)' : '#eef1f4');
     o += '<circle cx="' + CX + '" cy="' + CY + '" r="' + dr + '" fill="url(#g-dial)"/>';
     if (cfg.finish === 'struktur') {
@@ -306,9 +307,10 @@
         o += '<ellipse cx="' + f1(p[0]) + '" cy="' + f1(p[1]) + '" rx="' + f1(sz) + '" ry="' + f1(sz * 0.8) + '" transform="rotate(' + f1(aa) + ' ' + f1(p[0]) + ' ' + f1(p[1]) + ')" fill="url(#g-cell)" opacity="0.55"/>';
       }
     } else {
-      for (var j = 0; j < 90; j++) { var q = polar(dr, j * 4); o += '<line x1="' + CX + '" y1="' + CY + '" x2="' + f1(q[0]) + '" y2="' + f1(q[1]) + '" stroke="' + (light ? 'rgba(255,255,255,0.35)' : 'rgba(255,255,255,0.05)') + '" stroke-width="1"/>'; }
+      for (var j = 0; j < 90; j++) { var q = polar(dr, j * 4); o += '<line x1="' + CX + '" y1="' + CY + '" x2="' + f1(q[0]) + '" y2="' + f1(q[1]) + '" stroke="' + (dl.light ? 'rgba(255,255,255,0.35)' : 'rgba(255,255,255,0.05)') + '" stroke-width="1"/>'; }
     }
     o += '<circle cx="' + CX + '" cy="' + CY + '" r="' + dr + '" fill="url(#g-dialshine)"/>';
+    if (cfg.finish === 'verlauf') o += '<circle cx="' + CX + '" cy="' + CY + '" r="' + dr + '" fill="url(#g-verlauf)"/>'; // Farbverlauf zum schwarzen Rand
     // Minuterie
     for (var mm = 0; mm < 60; mm++) { if (mm % 5 === 0) continue; var a = polar(dr - 3, mm * 6), b = polar(dr - 8, mm * 6); o += '<line x1="' + f1(a[0]) + '" y1="' + f1(a[1]) + '" x2="' + f1(b[0]) + '" y2="' + f1(b[1]) + '" stroke="' + ink + '" stroke-opacity="0.55" stroke-width="1"/>'; }
     // Indizes: rund, rechteckig oder römische Ziffern
@@ -367,6 +369,7 @@
       metalDefs('g-steel', false) + '<linearGradient id="g-steel2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9aa6b0"/><stop offset="0.5" stop-color="#f4f7f9"/><stop offset="1" stop-color="#9aa6b0"/></linearGradient>' +
       '<linearGradient id="g-bezel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + (cer ? '#3d4550' : '#2f3945') + '"/><stop offset="0.5" stop-color="' + (cer ? '#0b0d10' : '#1b222b') + '"/><stop offset="1" stop-color="' + (cer ? '#2a3038' : '#27303b') + '"/></linearGradient>' +
       '<radialGradient id="g-dial" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="' + shade(dl.c, 0.28) + '"/><stop offset="0.6" stop-color="' + dl.c + '"/><stop offset="1" stop-color="' + shade(dl.c, -0.4) + '"/></radialGradient>' +
+      '<radialGradient id="g-verlauf" cx="0.5" cy="0.5" r="0.5"><stop offset="0.42" stop-color="#08090b" stop-opacity="0"/><stop offset="0.78" stop-color="#08090b" stop-opacity="0.8"/><stop offset="1" stop-color="#08090b"/></radialGradient>' +
       '<radialGradient id="g-cell" cx="0.35" cy="0.3" r="0.7"><stop offset="0" stop-color="#ffffff" stop-opacity="0.45"/><stop offset="0.6" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity="0.25"/></radialGradient>' +
       '<linearGradient id="g-dialshine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.18"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity="0.25"/></linearGradient>' +
       '<radialGradient id="g-glass" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffffff" stop-opacity="0.2"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>' +
