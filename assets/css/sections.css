@@ -97,8 +97,6 @@
 .lg-grid-3{grid-template-columns:minmax(0,1fr)}
 @media (min-width:640px){.lg-grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1000px){.lg-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.lg-ph-leer{display:grid;place-items:center}
-.lg-ph-leer p{margin:0;font-size:16px;color:#5c6570}
 .lg-pl{display:block;font-size:13px;font-weight:400;color:#5c6570}
 /* Projekte: zwei Tourbillon-Fotos nebeneinander (mobil untereinander) */
 .prj-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
